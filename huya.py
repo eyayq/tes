@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""
-Test: GET .ts → 302 → m3u8
-python test_ts.py
-"""
+"""Test: GET .ts via proxy residential"""
 
 from curl_cffi import requests
 from urllib.parse import urlparse
 
-# ── ISI DARI HASIL POST ────────────────────────────────
+PROXY = "http://svr00000:bhns0000@64.137.96.74:6641"
 PLDM = "dervlin.me"
 TS_URL = (
     "https://s-a3.mhys.ink/pavel/"
@@ -17,7 +14,6 @@ TS_URL = (
     "0ccae93ecc4e6502db140bf7fc7ff377/"
     "manifest.ts?u_id=stlev-91d9e2834fd49835932cdba7088e56bf313bc4ab3976a2935def0bb072048eab"
 )
-# ────────────────────────────────────────────────────────
 
 UA = (
     "Mozilla/5.0 (Linux; Android 10; K) "
@@ -25,58 +21,34 @@ UA = (
     "Chrome/158.0.0.0 Mobile Safari/537.36"
 )
 
-def resolve_redirect(url, pldm):
-    """GET .ts → 302 → absolute m3u8 URL"""
-    s = requests.Session(impersonate="chrome")
-    s.headers.update({"User-Agent": UA})
+s = requests.Session(impersonate="chrome")
+s.headers.update({"User-Agent": UA})
+s.proxies = {"https": PROXY, "http": PROXY}
 
-    hdrs = {
-        "Origin": f"https://{pldm}",
-        "Referer": f"https://{pldm}/",
-        "Accept": "*/*",
-        "sec-fetch-site": "cross-site",
-        "sec-fetch-mode": "cors",
-        "sec-fetch-dest": "empty",
-    }
+hdrs = {
+    "Origin": f"https://{PLDM}",
+    "Referer": f"https://{PLDM}/",
+    "Accept": "*/*",
+}
 
-    print(f"GET {url[:70]}...")
-    print(f"  Origin:  https://{pldm}")
-    print(f"  Referer: https://{pldm}/")
-    print()
+print(f"GET via proxy: {TS_URL[:60]}...")
+r = s.get(TS_URL, headers=hdrs, timeout=20,
+          allow_redirects=False)
 
-    r = s.get(url, headers=hdrs, timeout=15,
-              allow_redirects=False)
+print(f"Status: {r.status_code}")
 
-    print(f"Status: {r.status_code}")
-
-    if r.status_code in (301, 302, 307, 308):
-        loc = r.headers["Location"]
-        print(f"Location: {loc[:100]}")
-
-        # Resolve relative → absolute
-        if loc.startswith("/"):
-            parsed = urlparse(url)
-            final = f"{parsed.scheme}://{parsed.netloc}{loc}"
-        else:
-            final = loc
-
-        print(f"\n✓ M3U8: {final}")
-        return final
-
-    elif r.status_code == 200:
-        ct = r.headers.get("content-type", "")
-        print(f"200, CT={ct}")
-        print(f"Body: {r.text[:200]}")
-        return url
-
+if r.status_code in (301, 302, 307, 308):
+    loc = r.headers["Location"]
+    if loc.startswith("/"):
+        p = urlparse(TS_URL)
+        final = f"{p.scheme}://{p.netloc}{loc}"
     else:
-        print(f"FAIL: {r.status_code}")
-        print(f"Body: {r.text[:200]}")
-        return None
-
-
-if __name__ == "__main__":
-    result = resolve_redirect(TS_URL, PLDM)
-    if result:
-        print(f"\n\n=== FINAL URL untuk M3U ===")
-        print(result)   
+        final = loc
+    print(f"✓ M3U8: {final}")
+elif r.status_code == 401:
+    print("401 — CF masih block (proxy IP sudah dipakai?)")
+elif r.status_code == 200:
+    print(f"200, CT={r.headers.get('content-type')}")
+    print(f"Body: {r.text[:200]}")
+else:
+    print(f"Body: {r.text[:200]}")   
