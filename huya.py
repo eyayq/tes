@@ -3,9 +3,9 @@
 VIPBox M3U Generator v10.3
 + SecKeyPlayerConfig (brace-matching)
 + seckyes.cc authorize
-+ .ts → 302 → m3u8 (fix: urlparse path check)
++ .ts → 302 → m3u8 (urlparse path check)
 + DRM key dari #EXT-X-KEY
-+ .mpd → direct DASH
++ Proxy residential (semua request)
 + Playwright fallback
 """
 
@@ -40,6 +40,9 @@ IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
 PW_TIMEOUT = 30000
+
+# Proxy residential (semua request)
+PROXY = "http://svr00000:bhns0000@64.137.96.74:6641"
 
 HEADERS = {
     "User-Agent": (
@@ -144,7 +147,6 @@ def extract_json_block(text, var_name):
 
 
 def is_ts_url(url):
-    """Check .ts di path (bukan endswith, karena ada query string)"""
     return ".ts" in urlparse(url).path
 
 
@@ -301,6 +303,11 @@ class VIPBox:
                 impersonate=IMPERSONATE
             )
             self._local.s.headers.update(HEADERS)
+            # Semua request via proxy
+            self._local.s.proxies = {
+                "https": PROXY,
+                "http": PROXY,
+            }
         return self._local.s
 
     def __del__(self):
@@ -374,7 +381,8 @@ class VIPBox:
                     "name": ev["title"], "group": group,
                     "logo": ev["logo"], "time": ev["time"],
                     "player": lk.get("player", "?"),
-                    "lang": lk.get("lang", ""), "hd": lk.get("hd", 0),
+                    "lang": lk.get("lang", ""),
+                    "hd": lk.get("hd", 0),
                     "live_uri": live_uri,
                     "onair_uri": ev["onair_uri"],
                     "eid": ev_id, "link_no": i, "gc": append_gc,
@@ -412,20 +420,28 @@ class VIPBox:
             etime = None
             if t_el and t_el.get("content"):
                 try:
-                    etime = datetime.fromisoformat(t_el["content"])
+                    etime = datetime.fromisoformat(
+                        t_el["content"]
+                    )
                 except Exception:
                     pass
 
-            icon = d.find("i", class_=re.compile(r"vip-box-icon"))
+            icon = d.find(
+                "i", class_=re.compile(r"vip-box-icon")
+            )
             icon_cls = ""
             if icon:
                 for c in icon.get("class", []):
-                    if c not in ("align-bottom", "me-2", "vip-box-icon"):
+                    if c not in (
+                        "align-bottom",
+                        "me-2", "vip-box-icon"
+                    ):
                         icon_cls = c.strip()
                         break
 
             events.append({
-                "title": title, "id": eid, "time": etime,
+                "title": title, "id": eid,
+                "time": etime,
                 "onair_uri": onair_uri, "gc": gc,
                 "logo": self._icon_to_logo(icon_cls),
             })
@@ -447,13 +463,16 @@ class VIPBox:
             "bahrain": "football", "qatar": "football",
             "romania": "football", "serbia": "football",
             "slovenia": "football", "bulgaria": "football",
-            "russia": "hockey", "czech-republic": "hockey",
+            "russia": "hockey",
+            "czech-republic": "hockey",
             "finland": "hockey",
             "australia": "basketball",
             "south-korea": "basketball",
-            "italy": "basketball", "television": "nfl",
+            "italy": "basketball",
+            "television": "nfl",
         }
-        key = m.get(icon_cls, icon_cls) if icon_cls else "football"
+        key = m.get(icon_cls, icon_cls) \
+            if icon_cls else "football"
         return f"{STATIC_URL}/img/home/{key}.webp"
 
     # ── 2. EKSTRAK PARAM VIDEO ───────────────────────────
@@ -464,13 +483,20 @@ class VIPBox:
 
         all_params = []
         if e["onair_uri"]:
-            params = self._extract_all_from_page(e["onair_uri"])
+            params = self._extract_all_from_page(
+                e["onair_uri"]
+            )
             if params:
                 all_params.extend(params)
 
-        params_live = self._extract_all_from_page(e["live_uri"])
+        params_live = self._extract_all_from_page(
+            e["live_uri"]
+        )
         if params_live:
-            existing = {(p["pldm"], p["play"]) for p in all_params}
+            existing = {
+                (p["pldm"], p["play"])
+                for p in all_params
+            }
             for p in params_live:
                 key = (p["pldm"], p["play"])
                 if key not in existing:
@@ -479,7 +505,8 @@ class VIPBox:
 
         if all_params:
             with self._lock:
-                self.onair_cache[e["eid"]] = list(all_params)
+                self.onair_cache[e["eid"]] = \
+                    list(all_params)
         return all_params
 
     def _extract_all_from_page(self, uri):
@@ -496,31 +523,50 @@ class VIPBox:
             )
             html = r.text
             debug_save(
-                f"player_{uri.strip('/').replace('/', '_')}.html",
-                html
+                f"player_{uri.strip('/').replace('/','_')}"
+                f".html", html
             )
-            log.info(f"    GET {uri} → {r.status_code}, {len(html)}B")
+            log.info(
+                f"    GET {uri} → {r.status_code},"
+                f" {len(html)}B"
+            )
             soup = BeautifulSoup(html, "html.parser")
             cfg = self._extract_site_config(soup) or {}
 
-            result.extend(self._extract_data_attrs(soup, cfg))
-            result.extend(self._extract_window_vars(html, cfg))
-            result.extend(self._extract_iframe_players(soup, cfg))
-            result.extend(self._extract_direct_urls(html))
-            result.extend(self._extract_data_url_attrs(soup, cfg))
+            result.extend(
+                self._extract_data_attrs(soup, cfg)
+            )
+            result.extend(
+                self._extract_window_vars(html, cfg)
+            )
+            result.extend(
+                self._extract_iframe_players(soup, cfg)
+            )
+            result.extend(
+                self._extract_direct_urls(html)
+            )
+            result.extend(
+                self._extract_data_url_attrs(soup, cfg)
+            )
 
             if not result:
-                domain = self._extract_domain_from_scripts(soup)
+                domain = self._extract_domain_from_scripts(
+                    soup
+                )
                 if domain:
-                    log.info(f"    [FALLBACK] domain: {domain}")
+                    log.info(
+                        f"    [FALLBACK] domain: {domain}"
+                    )
                     result.append({
                         "pldm": domain, "play": "",
                         "pid": "6", "player": "jw",
                         "gc": "american-football",
                         "csrf": cfg.get("csrf", ""),
                         "csrf_ip": cfg.get("csrf_ip", ""),
-                        "sec_expires": cfg.get("sec_expires", ""),
-                        "sec_hash": cfg.get("sec_hash", ""),
+                        "sec_expires":
+                            cfg.get("sec_expires", ""),
+                        "sec_hash":
+                            cfg.get("sec_hash", ""),
                         "_domain_only": True,
                     })
         except Exception as ex:
@@ -534,7 +580,10 @@ class VIPBox:
                 seen.add(key)
                 unique.append(p)
 
-        log.info(f"    Extracted {len(unique)} params from {uri}")
+        log.info(
+            f"    Extracted {len(unique)}"
+            f" params from {uri}"
+        )
         if not unique:
             log.warning(f"    NO PLAYER DATA in {uri}")
 
@@ -554,7 +603,9 @@ class VIPBox:
 
     def _extract_data_attrs(self, soup, cfg):
         result = []
-        for el in soup.find_all(attrs={"data-pldm": True}):
+        for el in soup.find_all(
+            attrs={"data-pldm": True}
+        ):
             pldm = el.get("data-pldm", "")
             play = el.get("data-play", "")
             if not pldm or not play:
@@ -563,10 +614,13 @@ class VIPBox:
                 "pldm": pldm, "play": play,
                 "pid": el.get("data-pid", "6"),
                 "player": el.get("data-player", "jw"),
-                "gc": el.get("data-gc", "american-football"),
+                "gc": el.get(
+                    "data-gc", "american-football"
+                ),
                 "csrf": cfg.get("csrf", ""),
                 "csrf_ip": cfg.get("csrf_ip", ""),
-                "sec_expires": cfg.get("sec_expires", ""),
+                "sec_expires":
+                    cfg.get("sec_expires", ""),
                 "sec_hash": cfg.get("sec_hash", ""),
             })
         return result
@@ -576,18 +630,23 @@ class VIPBox:
         matches = self._find_window_vars(html)
         seen_vars = set()
         for var_name, val in matches:
-            if var_name in seen_vars or len(val) < 20:
+            if var_name in seen_vars \
+                    or len(val) < 20:
                 continue
             seen_vars.add(var_name)
             if not self._is_valid_b64_json(val):
                 continue
             try:
                 decoded = base64.b64decode(val)
-                text = decoded.decode("utf-8", errors="ignore")
+                text = decoded.decode(
+                    "utf-8", errors="ignore"
+                )
                 data = json.loads(text)
             except Exception:
                 continue
-            result.extend(self._parse_decoded_player(data, cfg))
+            result.extend(
+                self._parse_decoded_player(data, cfg)
+            )
         return result
 
     def _is_valid_b64_json(self, s):
@@ -607,7 +666,8 @@ class VIPBox:
             r"['\"]([^'\"]{20,})['\"]", html
         )
         multi = re.findall(
-            r"window\[['\"]([A-Za-z0-9_\-]+)['\"]\]\s*=\s*"
+            r"window\[['\"]([A-Za-z0-9_\-]+)['\"]\]"
+            r"\s*=\s*"
             r"['\"]((?:[^'\"\\]|\\.)*?)['\"]",
             html, re.DOTALL
         )
@@ -616,7 +676,8 @@ class VIPBox:
             if len(val) >= 20:
                 matches.append((name, val))
         for m in re.findall(
-            r"(?:var|let|const)\s+([A-Za-z0-9_\-]+)\s*=\s*"
+            r"(?:var|let|const)\s+"
+            r"([A-Za-z0-9_\-]+)\s*=\s*"
             r"['\"]([^'\"]{50,})['\"]", html
         ):
             name, val = m
@@ -631,16 +692,20 @@ class VIPBox:
                 iframe.get("data-src", "")
             if not src:
                 continue
-            full = src if "://" in src else f"https://{src}"
+            full = src if "://" in src \
+                else f"https://{src}"
             parsed = urlparse(full)
-            if parsed.netloc and "vipbox" not in parsed.netloc:
+            if parsed.netloc \
+                    and "vipbox" not in parsed.netloc:
                 result.append({
-                    "pldm": parsed.netloc, "play": full,
+                    "pldm": parsed.netloc,
+                    "play": full,
                     "pid": "6", "player": "iframe",
                     "gc": "american-football",
                     "csrf": cfg.get("csrf", ""),
                     "csrf_ip": cfg.get("csrf_ip", ""),
-                    "sec_expires": cfg.get("sec_expires", ""),
+                    "sec_expires":
+                        cfg.get("sec_expires", ""),
                     "sec_hash": cfg.get("sec_hash", ""),
                 })
         return result
@@ -648,13 +713,20 @@ class VIPBox:
     def _extract_direct_urls(self, html):
         result = []
         patterns = [
-            r'(https?://[^\s"\'<>\\]+\.(?:m3u8|mpd|flv|ts)(?:[^\s"\'<>\\]*)?)',
-            r'(https?://[^\s"\'<>\\]*/live/[^\s"\'<>\\]+)',
-            r'(https?://[^\s"\'<>\\]*/hls/[^\s"\'<>\\]+)',
-            r'(https?://[^\s"\'<>\\]*/stream/[^\s"\'<>\\]+)',
-            r'(https?://[^\s"\'<>\\]*/vod/[^\s"\'<>\\]+)',
-            r'(https?://[^\s"\'<>\\]*/play/[^\s"\'<>\\]+)',
-            r'(https?://[^\s"\'<>\\]*/video/[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]+\.(?:'
+            r'm3u8|mpd|flv|ts)(?:[^\s"\'<>\\]*)?)',
+            r'(https?://[^\s"\'<>\\]*/live/'
+            r'[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]*/hls/'
+            r'[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]*/stream/'
+            r'[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]*/vod/'
+            r'[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]*/play/'
+            r'[^\s"\'<>\\]+)',
+            r'(https?://[^\s"\'<>\\]*/video/'
+            r'[^\s"\'<>\\]+)',
         ]
         seen = set()
         for pat in patterns:
@@ -665,34 +737,45 @@ class VIPBox:
                 parsed = urlparse(m)
                 result.append({
                     "pldm": parsed.netloc or "vipbox.ga",
-                    "play": m, "pid": "6", "player": "direct",
+                    "play": m, "pid": "6",
+                    "player": "direct",
                     "gc": "american-football",
                     "csrf": "", "csrf_ip": "",
-                    "sec_expires": "", "sec_hash": "",
+                    "sec_expires": "",
+                    "sec_hash": "",
                     "_direct_url": m,
                 })
         return result
 
     def _extract_data_url_attrs(self, soup, cfg):
         result = []
-        for attr in ("data-src", "data-url", "data-href",
-                     "data-stream", "data-video", "data-file"):
-            for el in soup.find_all(attrs={attr: True}):
+        for attr in ("data-src", "data-url",
+                     "data-href", "data-stream",
+                     "data-video", "data-file"):
+            for el in soup.find_all(
+                attrs={attr: True}
+            ):
                 url = el.get(attr, "")
-                if not url or not url.startswith("http"):
+                if not url or \
+                        not url.startswith("http"):
                     continue
                 if "vipbox.ga" in url:
                     continue
                 parsed = urlparse(url)
                 if parsed.netloc:
                     result.append({
-                        "pldm": parsed.netloc, "play": url,
-                        "pid": "6", "player": "data_attr",
+                        "pldm": parsed.netloc,
+                        "play": url,
+                        "pid": "6",
+                        "player": "data_attr",
                         "gc": "american-football",
                         "csrf": cfg.get("csrf", ""),
-                        "csrf_ip": cfg.get("csrf_ip", ""),
-                        "sec_expires": cfg.get("sec_expires", ""),
-                        "sec_hash": cfg.get("sec_hash", ""),
+                        "csrf_ip":
+                            cfg.get("csrf_ip", ""),
+                        "sec_expires":
+                            cfg.get("sec_expires", ""),
+                        "sec_hash":
+                            cfg.get("sec_hash", ""),
                         "_direct_url": url,
                     })
         return result
@@ -706,11 +789,18 @@ class VIPBox:
                     if p:
                         result.append(p)
         elif isinstance(data, dict):
-            for key in ("players", "sources", "streams"):
-                if key in data and isinstance(data[key], list):
+            for key in (
+                "players", "sources", "streams"
+            ):
+                if key in data \
+                        and isinstance(
+                            data[key], list
+                        ):
                     for item in data[key]:
                         if isinstance(item, dict):
-                            p = self._dict_to_params(item, cfg)
+                            p = self._dict_to_params(
+                                item, cfg
+                            )
                             if p:
                                 result.append(p)
                     break
@@ -722,15 +812,21 @@ class VIPBox:
 
     def _dict_to_params(self, data, cfg):
         pldm = (
-            data.get("pldm", "") or data.get("domain", "") or
-            data.get("server", "") or data.get("host", "") or
-            data.get("pldm_domain", "") or data.get("embed_domain", "")
+            data.get("pldm", "")
+            or data.get("domain", "")
+            or data.get("server", "")
+            or data.get("host", "")
+            or data.get("pldm_domain", "")
+            or data.get("embed_domain", "")
         )
         play = (
-            data.get("play", "") or data.get("vimg", "") or
-            data.get("source", "") or data.get("file", "") or
-            data.get("url", "") or data.get("embed_url", "") or
-            data.get("iframe_src", "")
+            data.get("play", "")
+            or data.get("vimg", "")
+            or data.get("source", "")
+            or data.get("file", "")
+            or data.get("url", "")
+            or data.get("embed_url", "")
+            or data.get("iframe_src", "")
         )
         if not pldm and play.startswith("http"):
             pldm = urlparse(play).netloc
@@ -740,15 +836,28 @@ class VIPBox:
             "pldm": pldm, "play": play,
             "pid": str(data.get("pid", "6")),
             "player": data.get("player", "jw"),
-            "gc": data.get("gc",
-                   data.get("category", "american-football")),
-            "csrf": data.get("csrf", cfg.get("csrf", "")),
-            "csrf_ip": data.get("csrf_ip",
-                         cfg.get("csrf_ip", "")),
-            "sec_expires": data.get("sec_expires",
-                             cfg.get("sec_expires", "")),
-            "sec_hash": data.get("sec_hash",
-                          cfg.get("sec_hash", "")),
+            "gc": data.get(
+                "gc",
+                data.get(
+                    "category",
+                    "american-football"
+                )
+            ),
+            "csrf": data.get(
+                "csrf", cfg.get("csrf", "")
+            ),
+            "csrf_ip": data.get(
+                "csrf_ip",
+                cfg.get("csrf_ip", "")
+            ),
+            "sec_expires": data.get(
+                "sec_expires",
+                cfg.get("sec_expires", "")
+            ),
+            "sec_hash": data.get(
+                "sec_hash",
+                cfg.get("sec_hash", "")
+            ),
         }
 
     # ── 3. ACTIVATE + RESOLVE .ts → m3u8 + DRM ──────────
@@ -765,7 +874,9 @@ class VIPBox:
 
         try:
             # ── STEP 1: Authorize via seckyes.cc ──
-            sec_url_b64 = cfg.get("secTokenUrl", "")
+            sec_url_b64 = cfg.get(
+                "secTokenUrl", ""
+            )
             if sec_url_b64:
                 sec_url = base64.b64decode(
                     sec_url_b64
@@ -776,13 +887,18 @@ class VIPBox:
             auth_params = {
                 "scode": cfg.get("sCode", ""),
                 "stream": cfg.get("strUnqId", ""),
-                "expires": str(cfg.get("expireTs", "")),
+                "expires": str(
+                    cfg.get("expireTs", "")
+                ),
                 "u_id": cfg.get("device_id", ""),
-                "session_id": cfg.get("session_id", ""),
-                "host_id": cfg.get("edgeHostId", ""),
+                "session_id":
+                    cfg.get("session_id", ""),
+                "host_id":
+                    cfg.get("edgeHostId", ""),
             }
             auth_hdrs = {
-                "X-CSRF-Auth": cfg.get("csrf_token", ""),
+                "X-CSRF-Auth":
+                    cfg.get("csrf_token", ""),
                 "Origin": f"https://{pldm}",
                 "Referer": f"https://{pldm}/",
                 "Accept": "application/json",
@@ -792,7 +908,10 @@ class VIPBox:
                 sec_url, params=auth_params,
                 headers=auth_hdrs, timeout=10,
             )
-            log.info(f"    [SECKEY] auth {r_auth.status_code}")
+            log.info(
+                f"    [SECKEY] auth "
+                f"{r_auth.status_code}"
+            )
 
             if r_auth.status_code == 200:
                 try:
@@ -820,19 +939,26 @@ class VIPBox:
 
             r = self._get_session().get(
                 url, headers=ts_hdrs,
-                timeout=15, allow_redirects=False,
+                timeout=15,
+                allow_redirects=False,
             )
 
-            if r.status_code in (301, 302, 307, 308):
+            if r.status_code in (
+                301, 302, 307, 308
+            ):
                 loc = r.headers["Location"]
                 if loc.startswith("/"):
                     p = urlparse(url)
                     m3u8_url = (
-                        f"{p.scheme}://{p.netloc}{loc}"
+                        f"{p.scheme}://"
+                        f"{p.netloc}{loc}"
                     )
                 else:
                     m3u8_url = loc
-                log.info(f"    [TS→M3U8] {m3u8_url[:80]}")
+                log.info(
+                    f"    [TS→M3U8] "
+                    f"{m3u8_url[:80]}"
+                )
             else:
                 reason = r.headers.get(
                     "X-Seckey-Reason", ""
@@ -843,7 +969,7 @@ class VIPBox:
                 )
                 return url, pldm, None
 
-            # ── STEP 3: GET m3u8 → parse #EXT-X-KEY ──
+            # ── STEP 3: GET m3u8 → #EXT-X-KEY ──
             drm_key = None
             r_m3u8 = self._get_session().get(
                 m3u8_url,
@@ -871,27 +997,35 @@ class VIPBox:
                         key_uri
                     )
                     kid = (
-                        kid_m.group(1).replace("-", "")
+                        kid_m.group(1)
+                        .replace("-", "")
                         if kid_m else ""
                     )
 
                     # ── STEP 4: GET DRM key ──
                     if kid:
-                        r_key = self._get_session().get(
-                            key_uri,
-                            headers={
-                                "Origin": f"https://{pldm}",
-                                "Referer": f"https://{pldm}/",
-                            },
-                            timeout=10,
-                        )
+                        r_key = \
+                            self._get_session().get(
+                                key_uri,
+                                headers={
+                                    "Origin":
+                                        f"https://{pldm}",
+                                    "Referer":
+                                        f"https://{pldm}/",
+                                },
+                                timeout=10,
+                            )
                         if (r_key.status_code == 200
-                                and len(r_key.content) == 16):
-                            key_hex = r_key.content.hex()
-                            drm_key = f"{kid}:{key_hex}"
+                                and len(
+                                    r_key.content
+                                ) == 16):
+                            key_hex = \
+                                r_key.content.hex()
+                            drm_key = \
+                                f"{kid}:{key_hex}"
                             log.info(
-                                f"    [DRM] {kid}:"
-                                f"{key_hex[:8]}..."
+                                f"    [DRM] "
+                                f"{kid}:{key_hex[:8]}..."
                             )
 
             return m3u8_url, pldm, drm_key
@@ -905,10 +1039,17 @@ class VIPBox:
         if params.get("_direct_url"):
             url = params["_direct_url"]
             parsed = urlparse(url)
-            return [(url, parsed.netloc or params["pldm"], None)]
+            return [(
+                url,
+                parsed.netloc or params["pldm"],
+                None
+            )]
 
-        if params.get("_domain_only") or not params.get("play"):
-            return self._try_direct_get(params["pldm"], params)
+        if params.get("_domain_only") \
+                or not params.get("play"):
+            return self._try_direct_get(
+                params["pldm"], params
+            )
 
         pldm = params["pldm"]
         gc = params["gc"]
@@ -916,7 +1057,9 @@ class VIPBox:
 
         with self._lock:
             if cache_key in self.play_cache:
-                return list(self.play_cache[cache_key])
+                return list(
+                    self.play_cache[cache_key]
+                )
             if cache_key in self._processing:
                 is_worker = False
             else:
@@ -927,11 +1070,13 @@ class VIPBox:
             for _ in range(60):
                 time.sleep(0.5)
                 with self._lock:
-                    if cache_key in self.play_cache:
+                    if cache_key in \
+                            self.play_cache:
                         return list(
                             self.play_cache[cache_key]
                         )
-                    if cache_key not in self._processing:
+                    if cache_key not in \
+                            self._processing:
                         break
             with self._lock:
                 if cache_key in self.play_cache:
@@ -946,8 +1091,12 @@ class VIPBox:
             # Pre-GET untuk cookie
             try:
                 self._get_session().get(
-                    f"https://{pldm}/", timeout=10,
-                    headers={"Referer": f"{BASE_URL}/"}
+                    f"https://{pldm}/",
+                    timeout=10,
+                    headers={
+                        "Referer":
+                            f"{BASE_URL}/"
+                    }
                 )
             except Exception:
                 pass
@@ -959,12 +1108,15 @@ class VIPBox:
                 "player": params["player"],
                 "csrf": params["csrf"],
                 "csrf_ip": params["csrf_ip"],
-                "expires": params["sec_expires"],
-                "sec_hash": params["sec_hash"],
+                "expires":
+                    params["sec_expires"],
+                "sec_hash":
+                    params["sec_hash"],
             }
             payload_b64 = base64.b64encode(
                 json.dumps(
-                    payload_dict, separators=(",", ":")
+                    payload_dict,
+                    separators=(",", ":")
                 ).encode()
             ).decode()
 
@@ -977,34 +1129,48 @@ class VIPBox:
             for post_url in post_urls:
                 if stream_urls:
                     break
-                for attempt in range(MAX_RETRIES):
+                for attempt in range(
+                    MAX_RETRIES
+                ):
                     try:
-                        r = self._get_session().post(
-                            post_url,
-                            data={"payload": payload_b64},
-                            headers={
-                                "Content-Type":
-                                    "application/"
-                                    "x-www-form-urlencoded",
-                                "Origin": BASE_URL,
-                                "Referer": f"{BASE_URL}/",
-                                "Sec-Fetch-Site": "cross-site",
-                                "Sec-Fetch-Mode": "navigate",
-                                "Sec-Fetch-Dest": "iframe",
-                            },
-                            timeout=TIMEOUT,
-                            allow_redirects=True,
-                        )
+                        r = \
+                            self._get_session().post(
+                                post_url,
+                                data={
+                                    "payload":
+                                        payload_b64
+                                },
+                                headers={
+                                    "Content-Type":
+                                        "application/"
+                                        "x-www-form-"
+                                        "urlencoded",
+                                    "Origin":
+                                        BASE_URL,
+                                    "Referer":
+                                        f"{BASE_URL}/",
+                                    "Sec-Fetch-Site":
+                                        "cross-site",
+                                    "Sec-Fetch-Mode":
+                                        "navigate",
+                                    "Sec-Fetch-Dest":
+                                        "iframe",
+                                },
+                                timeout=TIMEOUT,
+                                allow_redirects=True,
+                            )
                         html = r.text
                         debug_save(
                             f"post_{pldm}_{gc}"
                             f"_a{attempt+1}.html",
                             f"URL: {post_url}\n"
-                            f"Status: {r.status_code}\n\n{html}"
+                            f"Status: {r.status_code}"
+                            f"\n\n{html}"
                         )
                         log.info(
                             f"    POST {post_url} → "
-                            f"{r.status_code}, {len(html)}B"
+                            f"{r.status_code},"
+                            f" {len(html)}B"
                         )
 
                         raw_urls = \
@@ -1012,132 +1178,203 @@ class VIPBox:
                                 html, pldm
                             )
 
-                        for url, domain, drm, cfg in raw_urls:
+                        for url, domain, drm, cfg \
+                                in raw_urls:
                             if not url:
                                 continue
                             if is_ts_url(url):
-                                final, dom, drm_k = \
+                                final, dom, \
+                                    drm_k = \
                                     self._activate_and_resolve(
-                                        url, cfg, domain
+                                        url,
+                                        cfg,
+                                        domain
                                     )
                                 stream_urls.append(
-                                    (final, dom, drm_k)
+                                    (
+                                        final,
+                                        dom,
+                                        drm_k
+                                    )
                                 )
                             else:
                                 stream_urls.append(
-                                    (url, domain, drm)
+                                    (
+                                        url,
+                                        domain,
+                                        drm
+                                    )
                                 )
 
                         if stream_urls:
                             break
-                        if attempt < MAX_RETRIES - 1:
+                        if attempt < \
+                                MAX_RETRIES - 1:
                             time.sleep(1)
                     except Exception as ex:
                         log.debug(
-                            f"    POST fail {post_url} "
+                            f"    POST fail "
+                            f"{post_url} "
                             f"a{attempt+1}: {ex}"
                         )
-                        if attempt < MAX_RETRIES - 1:
+                        if attempt < \
+                                MAX_RETRIES - 1:
                             time.sleep(1)
 
             # Fallback: direct GET
             if not stream_urls:
-                stream_urls = self._try_direct_get(pldm, params)
+                stream_urls = \
+                    self._try_direct_get(
+                        pldm, params
+                    )
 
             # Fallback: Playwright
             if not stream_urls:
-                _ev_time = params.get("_event_time")
+                _ev_time = params.get(
+                    "_event_time"
+                )
                 if _ev_time and \
-                        _ev_time > datetime.now(WIB):
-                    log.info(f"    [SKIP] Belum live")
+                        _ev_time > \
+                        datetime.now(WIB):
+                    log.info(
+                        f"    [SKIP] "
+                        f"Belum live"
+                    )
                 else:
                     log.info(
-                        f"    [PW] Fallback for {pldm}"
+                        f"    [PW] "
+                        f"Fallback for {pldm}"
                     )
-                    live_uri = params.get("_live_uri", "")
-                    onair_uri = params.get("_onair_uri", "")
+                    live_uri = \
+                        params.get(
+                            "_live_uri", ""
+                        )
+                    onair_uri = \
+                        params.get(
+                            "_onair_uri", ""
+                        )
 
                     if live_uri:
                         try:
                             pw_urls = \
                                 self.pw.intercept_page(
-                                    f"{BASE_URL}/{live_uri}",
-                                    referer=f"{BASE_URL}/",
+                                    f"{BASE_URL}"
+                                    f"/{live_uri}",
+                                    referer=(
+                                        f"{BASE_URL}/"
+                                    ),
                                     wait_ms=15000,
                                 )
                             for u in pw_urls:
-                                parsed = urlparse(u)
+                                parsed = \
+                                    urlparse(u)
                                 stream_urls.append(
-                                    (u,
-                                     parsed.netloc or pldm,
-                                     None)
+                                    (
+                                        u,
+                                        parsed.netloc
+                                        or pldm,
+                                        None
+                                    )
                                 )
                         except Exception as ex:
                             log.warning(
-                                f"    [PW] Error: {ex}"
+                                f"    [PW] "
+                                f"Error: {ex}"
                             )
 
-                    if not stream_urls and onair_uri:
+                    if not stream_urls \
+                            and onair_uri:
                         try:
                             pw_urls = \
                                 self.pw.intercept_page(
-                                    f"{BASE_URL}/{onair_uri}",
-                                    referer=f"{BASE_URL}/",
+                                    f"{BASE_URL}"
+                                    f"/{onair_uri}",
+                                    referer=(
+                                        f"{BASE_URL}/"
+                                    ),
                                     wait_ms=15000,
                                 )
                             for u in pw_urls:
-                                parsed = urlparse(u)
+                                parsed = \
+                                    urlparse(u)
                                 stream_urls.append(
-                                    (u,
-                                     parsed.netloc or pldm,
-                                     None)
+                                    (
+                                        u,
+                                        parsed.netloc
+                                        or pldm,
+                                        None
+                                    )
                                 )
                         except Exception as ex:
                             log.warning(
-                                f"    [PW] Error: {ex}"
+                                f"    [PW] "
+                                f"Error: {ex}"
                             )
 
         finally:
             with self._lock:
-                self.play_cache[cache_key] = \
-                    tuple(stream_urls)
-                self._processing.discard(cache_key)
+                self.play_cache[
+                    cache_key
+                ] = tuple(stream_urls)
+                self._processing.discard(
+                    cache_key
+                )
 
         return list(stream_urls)
 
-    def _extract_stream_from_post(self, html, pldm):
+    def _extract_stream_from_post(
+        self, html, pldm
+    ):
         """
-        Return: list of (url, domain, drm_key, cfg_dict)
+        Return: list of
+        (url, domain, drm_key, cfg_dict)
         """
         results = []
 
         # 1. SecKeyPlayerConfig
         cfg = self._parse_seckey_config(html)
         if cfg:
-            url_source = cfg.get("urlSource", "")
-            if url_source and url_source.startswith("http"):
+            url_source = cfg.get(
+                "urlSource", ""
+            )
+            if url_source \
+                    and url_source.startswith(
+                        "http"
+                    ):
                 log.info(
-                    f"    [STREAM] {url_source[:80]}..."
+                    f"    [STREAM] "
+                    f"{url_source[:80]}..."
                 )
                 results.append(
-                    (url_source, pldm, None, cfg)
+                    (
+                        url_source,
+                        pldm, None, cfg
+                    )
                 )
 
         # 2. Direct URLs
         if not results:
             for pat in [
                 r'(https?://[^\s"\'<>\\]+\.(?:'
-                r'm3u8|mpd|flv|ts)[^\s"\'<>\\]*)',
-                r'(https?://[^\s"\'<>\\]*/(?:live|hls'
-                r'|stream|play|video|vod)/[^\s"\'<>\\]+)',
+                r'm3u8|mpd|flv|ts)'
+                r'[^\s"\'<>\\]*)',
+                r'(https?://[^\s"\'<>\\]*/'
+                r'(?:live|hls|stream|play'
+                r'|video|vod)/[^\s"\'<>\\]+)',
             ]:
-                for m in re.findall(pat, html):
+                for m in re.findall(
+                    pat, html
+                ):
                     if "vipbox.ga" not in m:
-                        parsed = urlparse(m)
+                        parsed = \
+                            urlparse(m)
                         results.append(
-                            (m,
-                             parsed.netloc or pldm,
-                             None, None)
+                            (
+                                m,
+                                parsed.netloc
+                                or pldm,
+                                None, None
+                            )
                         )
 
         # 3. Window vars
@@ -1146,17 +1383,23 @@ class VIPBox:
                     self._extract_window_var_stream(
                         html, pldm
                     ):
-                results.append((u, d, drm, None))
+                results.append(
+                    (u, d, drm, None)
+                )
 
         # 4. Player config
         if not results:
-            pcfg = self._find_player_config(html)
+            pcfg = self._find_player_config(
+                html
+            )
             if pcfg:
                 for u, d, drm in \
                         self._extract_streams_from_config(
                             pcfg, pldm
                         ):
-                    results.append((u, d, drm, None))
+                    results.append(
+                        (u, d, drm, None)
+                    )
 
         # 5. Quoted URLs
         if not results:
@@ -1164,13 +1407,16 @@ class VIPBox:
                     self._extract_streams_from_html(
                         html, pldm
                     ):
-                results.append((u, d, None, None))
+                results.append(
+                    (u, d, None, None)
+                )
 
         return results
 
     def _parse_seckey_config(self, html):
         m = re.search(
-            r'SecKeyPlayerConfig\["(\w+)"\]\s*=\s*\{',
+            r'SecKeyPlayerConfig'
+            r'\["(\w+)"\]\s*=\s*\{',
             html
         )
         if not m:
@@ -1180,7 +1426,9 @@ class VIPBox:
         depth = 0
         in_str = False
         esc = False
-        for i in range(brace_start, len(html)):
+        for i in range(
+            brace_start, len(html)
+        ):
             c = html[i]
             if esc:
                 esc = False
@@ -1200,68 +1448,103 @@ class VIPBox:
                     if depth == 0:
                         try:
                             cfg = json.loads(
-                                html[brace_start:i+1]
+                                html[
+                                    brace_start
+                                    :i+1
+                                ]
                             )
-                            cfg["_player_id"] = player_id
+                            cfg[
+                                "_player_id"
+                            ] = player_id
                             log.info(
                                 f"    [SECKEY] "
                                 f"id={player_id}"
                             )
                             return cfg
-                        except json.JSONDecodeError:
+                        except (
+                            json.JSONDecodeError
+                        ):
                             break
         return None
 
-    def _extract_window_var_stream(self, html, pldm):
+    def _extract_window_var_stream(
+        self, html, pldm
+    ):
         results = []
-        matches = self._find_window_vars(html)
+        matches = self._find_window_vars(
+            html
+        )
         for var_name, val in matches:
             if len(val) < 20:
                 continue
-            if not self._is_valid_b64_json(val):
+            if not self._is_valid_b64_json(
+                val
+            ):
                 continue
             try:
-                decoded = base64.b64decode(val)
+                decoded = \
+                    base64.b64decode(val)
                 text = decoded.decode(
                     "utf-8", errors="ignore"
                 )
                 data = json.loads(text)
             except Exception:
                 continue
-            urls = self._extract_urls_from_jw_config(data)
+            urls = \
+                self._extract_urls_from_jw_config(
+                    data
+                )
             for u in urls:
                 parsed = urlparse(u)
                 results.append(
-                    (u, parsed.netloc or pldm, None)
+                    (
+                        u,
+                        parsed.netloc
+                        or pldm,
+                        None
+                    )
                 )
             if not urls:
                 found = re.findall(
                     r'(https?://[^\s"\'<>\\]+\.(?:'
-                    r'm3u8|mpd|flv|ts)(?:[^\s"\'<>\\]*)?)',
+                    r'm3u8|mpd|flv|ts)'
+                    r'(?:[^\s"\'<>\\]*)?)',
                     text
                 )
                 for u in found:
                     if "vipbox.ga" not in u:
-                        parsed = urlparse(u)
+                        parsed = \
+                            urlparse(u)
                         results.append(
-                            (u,
-                             parsed.netloc or pldm, None)
+                            (
+                                u,
+                                parsed.netloc
+                                or pldm,
+                                None
+                            )
                         )
         return results
 
-    def _extract_urls_from_jw_config(self, data):
+    def _extract_urls_from_jw_config(
+        self, data
+    ):
         urls = []
 
         def _c(obj):
             if isinstance(obj, str):
-                if obj.startswith("http") and re.search(
-                    r'\.(m3u8|mpd|flv|ts)', obj
-                ):
+                if obj.startswith("http") \
+                        and re.search(
+                            r'\.(m3u8|mpd|flv|ts)',
+                            obj
+                        ):
                     urls.append(obj)
             elif isinstance(obj, dict):
-                for k in ("file", "src", "url", "hls",
-                          "dash", "source", "stream",
-                          "manifest", "m3u8"):
+                for k in (
+                    "file", "src", "url",
+                    "hls", "dash", "source",
+                    "stream", "manifest",
+                    "m3u8"
+                ):
                     if k in obj:
                         _c(obj[k])
                 if "sources" in obj:
@@ -1276,142 +1559,255 @@ class VIPBox:
         return urls
 
     def _find_player_config(self, html):
-        for name in ("STUDY_CONFIG", "PLAYER_CONFIG",
-                     "playerConfig", "JWPLAYER_CONFIG",
-                     "jwConfig", "videoConfig",
-                     "VIDEO_CONFIG"):
-            cfg = extract_json_block(html, name)
+        for name in (
+            "STUDY_CONFIG",
+            "PLAYER_CONFIG",
+            "playerConfig",
+            "JWPLAYER_CONFIG",
+            "jwConfig",
+            "videoConfig",
+            "VIDEO_CONFIG"
+        ):
+            cfg = extract_json_block(
+                html, name
+            )
             if cfg:
                 return cfg
         return None
 
-    def _extract_streams_from_config(self, cfg, pldm):
+    def _extract_streams_from_config(
+        self, cfg, pldm
+    ):
         results = []
         source = (
-            cfg.get("source", "") or
-            cfg.get("sources", "") or
-            cfg.get("file", "")
+            cfg.get("source", "")
+            or cfg.get("sources", "")
+            or cfg.get("file", "")
         )
-        if isinstance(source, str) and \
-                source.startswith("http"):
+        if isinstance(source, str) \
+                and source.startswith("http"):
             parsed = urlparse(source)
             results.append(
-                (source, parsed.netloc or pldm,
-                 self._get_drm(cfg))
+                (
+                    source,
+                    parsed.netloc
+                    or pldm,
+                    self._get_drm(cfg)
+                )
             )
         elif isinstance(source, dict):
-            for key in ("hls", "dash", "url", "file",
-                        "src", "mpd", "m3u8"):
-                if key in source and source[key]:
+            for key in (
+                "hls", "dash", "url",
+                "file", "src", "mpd",
+                "m3u8"
+            ):
+                if key in source \
+                        and source[key]:
                     su = source[key]
-                    if isinstance(su, str) and \
-                            su.startswith("http"):
-                        parsed = urlparse(su)
+                    if isinstance(su, str) \
+                            and su.startswith(
+                                "http"
+                            ):
+                        parsed = \
+                            urlparse(su)
                         results.append(
-                            (su, parsed.netloc or pldm,
-                             self._get_drm(cfg))
+                            (
+                                su,
+                                parsed.netloc
+                                or pldm,
+                                self._get_drm(
+                                    cfg
+                                )
+                            )
                         )
         elif isinstance(source, list):
             for item in source:
-                if isinstance(item, str) and \
-                        item.startswith("http"):
-                    parsed = urlparse(item)
+                if isinstance(item, str) \
+                        and item.startswith(
+                            "http"
+                        ):
+                    parsed = \
+                        urlparse(item)
                     results.append(
-                        (item, parsed.netloc or pldm,
-                         self._get_drm(cfg))
+                        (
+                            item,
+                            parsed.netloc
+                            or pldm,
+                            self._get_drm(cfg)
+                        )
                     )
-                elif isinstance(item, dict):
-                    for key in ("src", "file", "url",
-                                "hls", "dash"):
-                        if key in item and item[key]:
-                            su = item[key]
-                            if isinstance(su, str) and \
-                                    su.startswith("http"):
-                                parsed = urlparse(su)
+                elif isinstance(
+                    item, dict
+                ):
+                    for key in (
+                        "src", "file",
+                        "url", "hls",
+                        "dash"
+                    ):
+                        if key in item \
+                                and item[key]:
+                            su = \
+                                item[key]
+                            if isinstance(
+                                su, str
+                            ) and su.startswith(
+                                "http"
+                            ):
+                                parsed = \
+                                    urlparse(
+                                        su
+                                    )
                                 results.append(
-                                    (su,
-                                     parsed.netloc or pldm,
-                                     self._get_drm(cfg))
+                                    (
+                                        su,
+                                        parsed
+                                        .netloc
+                                        or pldm,
+                                        self
+                                        ._get_drm(
+                                            cfg
+                                        )
+                                    )
                                 )
-        for key in ("hls", "dash", "url", "file",
-                    "src", "stream_url"):
-            if key in cfg and isinstance(cfg[key], str) \
-                    and cfg[key].startswith("http"):
+        for key in (
+            "hls", "dash", "url",
+            "file", "src",
+            "stream_url"
+        ):
+            if key in cfg \
+                    and isinstance(
+                        cfg[key], str
+                    ) \
+                    and cfg[key].startswith(
+                        "http"
+                    ):
                 su = cfg[key]
                 parsed = urlparse(su)
                 results.append(
-                    (su, parsed.netloc or pldm,
-                     self._get_drm(cfg))
+                    (
+                        su,
+                        parsed.netloc
+                        or pldm,
+                        self._get_drm(cfg)
+                    )
                 )
         return results
 
     def _get_drm(self, cfg):
         source = cfg.get("source", {})
         if isinstance(source, dict):
-            drm = source.get("drm", cfg.get("drm", {}))
+            drm = source.get(
+                "drm",
+                cfg.get("drm", {})
+            )
             if drm:
-                ck = drm.get("clearkey", [])
-                if ck and isinstance(ck, list):
+                ck = drm.get(
+                    "clearkey", []
+                )
+                if ck and \
+                        isinstance(ck, list):
                     return (
-                        f"{ck[0]['kid']}:{ck[0]['key']}"
+                        f"{ck[0]['kid']}:"
+                        f"{ck[0]['key']}"
                     )
         return None
 
-    def _extract_streams_from_html(self, html, pldm):
+    def _extract_streams_from_html(
+        self, html, pldm
+    ):
         results = []
         patterns = [
-            r'"(https?://[^"]+\.(?:m3u8|mpd|flv|ts)[^"]*)"',
-            r"'(https?://[^']+\.(?:m3u8|mpd|flv|ts)[^']*)'",
-            r'"(https?://[^"]*/live/[^"]+)"',
-            r"'(https?://[^']*/live/[^']+)'",
-            r'"(https?://[^"]*/hls/[^"]+)"',
-            r'"(https?://[^"]*/stream/[^"]+)"',
-            r'"(https?://[^"]*/vod/[^"]+)"',
-            r'"(https?://[^"]*/play/[^"]+)"',
-            r'"(https?://[^"]*/video/[^"]+)"',
+            r'"(https?://[^"]+\.(?:'
+            r'm3u8|mpd|flv|ts)[^"]*)"',
+            r"'(https?://[^']+\.(?:'
+            r'm3u8|mpd|flv|ts)[^']*)'",
+            r'"(https?://[^"]*/'
+            r'live/[^"]+)"',
+            r"'(https?://[^']*/'
+            r'live/[^']+)'",
+            r'"(https?://[^"]*/'
+            r'hls/[^"]+)"',
+            r'"(https?://[^"]*/'
+            r'stream/[^"]+)"',
+            r'"(https?://[^"]*/'
+            r'vod/[^"]+)"',
+            r'"(https?://[^"]*/'
+            r'play/[^"]+)"',
+            r'"(https?://[^"]*/'
+            r'video/[^"]+)"',
         ]
         seen = set()
         for pat in patterns:
-            for m in re.findall(pat, html):
-                if "vipbox.ga" in m or m in seen:
+            for m in re.findall(
+                pat, html
+            ):
+                if "vipbox.ga" in m \
+                        or m in seen:
                     continue
                 seen.add(m)
                 parsed = urlparse(m)
                 results.append(
-                    (m, parsed.netloc or pldm)
+                    (
+                        m,
+                        parsed.netloc
+                        or pldm
+                    )
                 )
         return results
 
-    def _try_direct_get(self, pldm, params):
+    def _try_direct_get(
+        self, pldm, params
+    ):
         results = []
-        for path in (f"/{params['gc']}",
-                     f"/live/{params['gc']}",
-                     f"/embed/{params['gc']}", "/"):
+        for path in (
+            f"/{params['gc']}",
+            f"/live/{params['gc']}",
+            f"/embed/{params['gc']}",
+            "/"
+        ):
             try:
-                r = self._get_session().get(
-                    f"https://{pldm}{path}",
-                    timeout=10,
-                    headers={"Referer": f"{BASE_URL}/"}
-                )
-                if r.status_code == 200 and \
-                        len(r.text) > 100:
-                    raw = self._extract_stream_from_post(
-                        r.text, pldm
+                r = \
+                    self._get_session().get(
+                        f"https://{pldm}"
+                        f"{path}",
+                        timeout=10,
+                        headers={
+                            "Referer":
+                                f"{BASE_URL}/"
+                        }
                     )
-                    for url, domain, drm, cfg in raw:
+                if r.status_code == 200 \
+                        and len(r.text) > 100:
+                    raw = \
+                        self._extract_stream_from_post(
+                            r.text, pldm
+                        )
+                    for url, domain, \
+                            drm, cfg in raw:
                         if not url:
                             continue
                         if is_ts_url(url):
-                            final, dom, drm_k = \
+                            final, dom, \
+                                drm_k = \
                                 self._activate_and_resolve(
-                                    url, cfg, domain
+                                    url,
+                                    cfg,
+                                    domain
                                 )
                             results.append(
-                                (final, dom, drm_k)
+                                (
+                                    final,
+                                    dom,
+                                    drm_k
+                                )
                             )
                         else:
                             results.append(
-                                (url, domain, drm)
+                                (
+                                    url,
+                                    domain,
+                                    drm
+                                )
                             )
                     if results:
                         break
@@ -1420,18 +1816,29 @@ class VIPBox:
 
         if not results:
             log.info(
-                f"    [PW] Direct GET for {pldm}"
+                f"    [PW] Direct GET"
+                f" for {pldm}"
             )
             try:
-                pw_urls = self.pw.intercept_page(
-                    f"https://{pldm}/{params['gc']}",
-                    referer=f"{BASE_URL}/",
-                    wait_ms=10000
-                )
+                pw_urls = \
+                    self.pw.intercept_page(
+                        f"https://{pldm}"
+                        f"/{params['gc']}",
+                        referer=(
+                            f"{BASE_URL}/"
+                        ),
+                        wait_ms=10000
+                    )
                 for u in pw_urls:
-                    parsed = urlparse(u)
+                    parsed = \
+                        urlparse(u)
                     results.append(
-                        (u, parsed.netloc or pldm, None)
+                        (
+                            u,
+                            parsed.netloc
+                            or pldm,
+                            None
+                        )
                     )
             except Exception:
                 pass
@@ -1440,33 +1847,47 @@ class VIPBox:
     # ── 5. PLAYWRIGHT PAGE INTERCEPT ─────────────────────
     def _pw_extract_page(self, uri):
         url = f"{BASE_URL}{uri}"
-        log.info(f"    [PW] Intercepting {uri}")
+        log.info(
+            f"    [PW] "
+            f"Intercepting {uri}"
+        )
         urls = self.pw.intercept_page(
-            url, referer=f"{BASE_URL}/",
+            url,
+            referer=f"{BASE_URL}/",
             wait_ms=15000
         )
         results = []
         for u in urls:
             parsed = urlparse(u)
             results.append({
-                "pldm": parsed.netloc or "vipbox.ga",
-                "play": u, "pid": "6",
-                "player": "pw_intercept",
-                "gc": "american-football",
-                "csrf": "", "csrf_ip": "",
-                "sec_expires": "", "sec_hash": "",
+                "pldm":
+                    parsed.netloc
+                    or "vipbox.ga",
+                "play": u,
+                "pid": "6",
+                "player":
+                    "pw_intercept",
+                "gc":
+                    "american-football",
+                "csrf": "",
+                "csrf_ip": "",
+                "sec_expires": "",
+                "sec_hash": "",
                 "_direct_url": u,
             })
         return results
 
     # ── 6. RESOLVE ENTRY ─────────────────────────────────
     def resolve_entry(self, e):
-        params_list = self.get_play_params(e)
+        params_list = \
+            self.get_play_params(e)
 
-        if not params_list and (FORCE_PW or DEBUG):
+        if not params_list \
+                and (FORCE_PW or DEBUG):
             log.info(
-                f"    [PW] Trying Playwright "
-                f"for {e['live_uri']}"
+                f"    [PW] Trying "
+                f"Playwright for "
+                f"{e['live_uri']}"
             )
             if e["onair_uri"]:
                 params_list = \
@@ -1479,57 +1900,81 @@ class VIPBox:
                         e["live_uri"]
                     )
 
-        if not params_list and e.get("time") and \
-                e["time"] <= datetime.now(WIB):
+        if not params_list \
+                and e.get("time") \
+                and e["time"] <= \
+                datetime.now(WIB):
             log.info(
-                f"    Retry {e['name']} (5s)"
+                f"    Retry "
+                f"{e['name']} (5s)"
             )
             time.sleep(5)
             with self._lock:
-                self.onair_cache.pop(e["eid"], None)
-            params_list = self.get_play_params(e)
+                self.onair_cache.pop(
+                    e["eid"], None
+                )
+            params_list = \
+                self.get_play_params(e)
 
         if not params_list:
             e["videos"] = [{
-                "player_domain": "vipbox.ga",
+                "player_domain":
+                    "vipbox.ga",
                 "resolved_url":
-                    f"{BASE_URL}{e['live_uri']}",
+                    f"{BASE_URL}"
+                    f"{e['live_uri']}",
                 "drm_key": None,
             }]
             return e
 
         e["videos"] = []
         seen_urls = set()
-        for idx, params in enumerate(params_list):
+        for idx, params in \
+                enumerate(params_list):
             p = dict(params)
-            p['_live_uri'] = e['live_uri'].lstrip('/')
+            p['_live_uri'] = \
+                e['live_uri'].lstrip('/')
             p['_onair_uri'] = (
                 e['onair_uri'].lstrip('/')
-                if e['onair_uri'] else ''
+                if e['onair_uri']
+                else ''
             )
-            p['_event_time'] = e.get('time')
+            p['_event_time'] = \
+                e.get('time')
 
             stream_results = \
-                self.get_stream_from_player(p)
-            for stream_url, domain, drm_key in \
-                    stream_results:
-                if not stream_url or \
-                        stream_url in seen_urls:
+                self.get_stream_from_player(
+                    p
+                )
+            for stream_url, domain, \
+                    drm_key in stream_results:
+                if not stream_url \
+                        or stream_url in \
+                        seen_urls:
                     continue
-                seen_urls.add(stream_url)
+                seen_urls.add(
+                    stream_url
+                )
                 e["videos"].append({
                     "player_domain":
-                        domain or params["pldm"],
-                    "resolved_url": stream_url,
-                    "drm_key": drm_key,
+                        domain
+                        or params["pldm"],
+                    "resolved_url":
+                        stream_url,
+                    "drm_key":
+                        drm_key,
                 })
-            time.sleep(REQUEST_DELAY)
+            time.sleep(
+                REQUEST_DELAY
+            )
 
         if not e["videos"]:
             e["videos"] = [{
-                "player_domain": "vipbox.ga",
+                "player_domain":
+                    "vipbox.ga",
                 "resolved_url":
-                    f"{BASE_URL}{e['live_uri']}",
+                    f"{BASE_URL}"
+                    f"{e['live_uri']}",
                 "drm_key": None,
             }]
         return e
@@ -1539,7 +1984,11 @@ class VIPBox:
         seen = set()
         unique = []
         for e in entries:
-            key = (e["eid"], e["link_no"], e["group"])
+            key = (
+                e["eid"],
+                e["link_no"],
+                e["group"]
+            )
             if key not in seen:
                 seen.add(key)
                 unique.append(e)
@@ -1547,32 +1996,45 @@ class VIPBox:
         def sk(e):
             if e["time"]:
                 return (0, e["time"])
-            return (1,
-                    datetime.min.replace(
-                        tzinfo=timezone.utc
-                    ))
+            return (
+                1,
+                datetime.min.replace(
+                    tzinfo=timezone.utc
+                )
+            )
 
         unique.sort(key=sk)
 
         lines = ["#EXTM3U"]
         ua = HEADERS["User-Agent"]
-        fallback_url = \
-            "https://0.now1.tv/CC///CC.php"
+        fallback_url = (
+            "https://0.now1.tv"
+            "/CC///CC.php"
+        )
         resolved_count = 0
         total_videos = 0
 
         for e in unique:
             parts = [e["name"]]
             if e["lang"]:
-                parts.append(f"[{e['lang']}]")
+                parts.append(
+                    f"[{e['lang']}]"
+                )
             if e["hd"]:
                 parts.append("[HD]")
-            base_name = " ".join(parts)
+            base_name = " ".join(
+                parts
+            )
 
             if e["time"]:
-                wib = e["time"].astimezone(WIB)
-                ts = wib.strftime("%d-%m-%Y %H:%M")
-                now_wib = datetime.now(WIB)
+                wib = e["time"].astimezone(
+                    WIB
+                )
+                ts = wib.strftime(
+                    "%d-%m-%Y %H:%M"
+                )
+                now_wib = \
+                    datetime.now(WIB)
                 if e["time"] <= now_wib:
                     status = "LIVE"
                     not_started = False
@@ -1584,38 +2046,54 @@ class VIPBox:
                 status = "LIVE"
                 not_started = False
 
-            videos = e.get("videos", [{
-                "player_domain": "vipbox.ga",
-                "resolved_url":
-                    f"{BASE_URL}{e['live_uri']}",
-                "drm_key": None,
-            }])
+            videos = e.get(
+                "videos", [{
+                    "player_domain":
+                        "vipbox.ga",
+                    "resolved_url":
+                        f"{BASE_URL}"
+                        f"{e['live_uri']}",
+                    "drm_key": None,
+                }]
+            )
             multi = len(videos) > 1
 
-            for vi, v in enumerate(videos, 1):
+            for vi, v in \
+                    enumerate(videos, 1):
                 if multi:
                     full_name = (
-                        f"{status} | {base_name} | "
-                        f"Video {vi} | {ts} WIB"
+                        f"{status} | "
+                        f"{base_name} | "
+                        f"Video {vi} | "
+                        f"{ts} WIB"
                     )
                 else:
-                    full_name = \
-                        f"{status} | {base_name}" \
-                        f" | {ts} WIB"
+                    full_name = (
+                        f"{status} | "
+                        f"{base_name} | "
+                        f"{ts} WIB"
+                    )
 
                 domain = v.get(
-                    "player_domain", "vipbox.ga"
+                    "player_domain",
+                    "vipbox.ga"
                 )
-                origin = f"https://{domain}"
-                referrer = f"{origin}/"
+                origin = (
+                    f"https://{domain}"
+                )
+                referrer = \
+                    f"{origin}/"
                 final_url = v.get(
                     "resolved_url",
-                    f"{BASE_URL}{e['live_uri']}"
+                    f"{BASE_URL}"
+                    f"{e['live_uri']}"
                 )
 
-                if not_started or \
-                        "vipbox.ga" in final_url:
-                    final_url = fallback_url
+                if not_started \
+                        or "vipbox.ga" \
+                        in final_url:
+                    final_url = \
+                        fallback_url
                 else:
                     resolved_count += 1
                 total_videos += 1
@@ -1630,52 +2108,79 @@ class VIPBox:
                 )
                 lines.append(
                     f"#EXTVLCOPT:"
-                    f"http-referrer={referrer}"
+                    f"http-referrer="
+                    f"{referrer}"
                 )
 
-                url_lower = final_url.lower()
+                url_lower = \
+                    final_url.lower()
                 if ".mpd" in url_lower:
                     lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.manifest_type=dash"
+                        "#KODIPROP:"
+                        "inputstream"
+                        ".adaptive"
+                        ".manifest_type=dash"
                     )
-                elif ".m3u8" in url_lower:
+                elif ".m3u8" \
+                        in url_lower:
                     lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.manifest_type=hls"
+                        "#KODIPROP:"
+                        "inputstream"
+                        ".adaptive"
+                        ".manifest_type=hls"
                     )
-                elif ".ts" in url_lower:
+                elif ".ts" in \
+                        url_lower:
                     lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.manifest_type=mpegts"
+                        "#KODIPROP:"
+                        "inputstream"
+                        ".adaptive"
+                        ".manifest_type"
+                        "=mpegts"
                     )
 
-                drm = v.get("drm_key")
+                drm = v.get(
+                    "drm_key"
+                )
                 if drm:
                     lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.license_type"
+                        "#KODIPROP:"
+                        "inputstream"
+                        ".adaptive"
+                        ".license_type"
                         "=org.w3.clearkey"
                     )
                     lines.append(
-                        "#KODIPROP:inputstream"
-                        f".adaptive.license_key={drm}"
+                        "#KODIPROP:"
+                        "inputstream"
+                        f".adaptive"
+                        f".license_key"
+                        f"={drm}"
                     )
 
                 lines.append(
                     f'#EXTINF:-1 '
-                    f'tvg-id="{e["group"].lower()}" '
+                    f'tvg-id="'
+                    f'{e["group"].lower()}" '
                     f'tvg-name="{full_name}" '
                     f'tvg-logo="{e["logo"]}" '
-                    f'group-title="{e["group"]}",'
+                    f'group-title="'
+                    f'{e["group"]}",'
                     f'{full_name}'
                 )
-                lines.append(final_url)
+                lines.append(
+                    final_url
+                )
 
         with open(
-            OUTPUT_FILE, "w", encoding="utf-8"
+            OUTPUT_FILE,
+            "w",
+            encoding="utf-8"
         ) as f:
-            f.write("\n".join(lines) + "\n")
+            f.write(
+                "\n".join(lines)
+                + "\n"
+            )
 
         log.info(
             f"\n  {OUTPUT_FILE} → "
@@ -1683,7 +2188,8 @@ class VIPBox:
         )
         log.info(
             f"     Resolved: "
-            f"{resolved_count}/{total_videos}"
+            f"{resolved_count}"
+            f"/{total_videos}"
         )
         log.info(
             f"     Fallback: "
@@ -1698,123 +2204,201 @@ class VIPBox:
         log.info("=" * 50)
 
         try:
-            url = f"{BASE_URL}/livenow-schedule"
+            url = (
+                f"{BASE_URL}"
+                f"/livenow-schedule"
+            )
             r = self._get_session().get(
-                url, timeout=TIMEOUT
+                url,
+                timeout=TIMEOUT
             )
             r.raise_for_status()
             debug_save(
-                "debug_livenow.html", r.text
+                "debug_livenow.html",
+                r.text
             )
             soup = BeautifulSoup(
-                r.text, "html.parser"
+                r.text,
+                "html.parser"
             )
-            cfg = self._extract_site_config(soup)
+            cfg = \
+                self._extract_site_config(
+                    soup
+                )
             if not cfg:
-                log.error("No siteConfig!")
+                log.error(
+                    "No siteConfig!"
+                )
                 return
 
-            sched_data = cfg.get(
-                "scheduleData", ""
+            sched_data = \
+                cfg.get(
+                    "scheduleData",
+                    ""
+                )
+            token = cfg.get(
+                "fetck_token",
+                ""
             )
-            token = cfg.get("fetck_token", "")
-            r2 = self._get_session().post(
-                f"{BASE_URL}/schedule/"
-                f"{sched_data}/",
-                headers={
-                    "fetch-token": token,
-                    "Referer": url,
-                    "Origin": BASE_URL,
-                    "Content-Type":
-                        "application/json",
-                },
-                timeout=TIMEOUT
-            )
+            r2 = \
+                self._get_session().post(
+                    f"{BASE_URL}"
+                    f"/schedule/"
+                    f"{sched_data}/",
+                    headers={
+                        "fetch-token":
+                            token,
+                        "Referer": url,
+                        "Origin":
+                            BASE_URL,
+                        "Content-Type":
+                            "application/json",
+                    },
+                    timeout=TIMEOUT
+                )
             debug_save(
-                "debug_livenow_post.json",
+                "debug_livenow_post"
+                ".json",
                 r2.text
             )
             data = r2.json()
-            events = self._parse_events(soup)
+            events = \
+                self._parse_events(
+                    soup
+                )
             if not events:
-                log.error("No events!")
+                log.error(
+                    "No events!"
+                )
                 return
 
-            now_wib = datetime.now(WIB)
+            now_wib = \
+                datetime.now(WIB)
             live = [
                 e for e in events
-                if e["time"] and
-                e["time"] <= now_wib
+                if e["time"]
+                and e["time"]
+                <= now_wib
             ]
-            ev = (live or events)[0]
+            ev = (
+                live or events
+            )[0]
 
             log.info(
-                f"\n  [LIVENOW] {ev['title']}"
+                f"\n  [LIVENOW] "
+                f"{ev['title']}"
             )
-            log.info(f"  ID: {ev['id']}")
             log.info(
-                f"  onair: {ev['onair_uri']}"
+                f"  ID: "
+                f"{ev['id']}"
             )
-            log.info(f"  time: {ev['time']}")
+            log.info(
+                f"  onair: "
+                f"{ev['onair_uri']}"
+            )
+            log.info(
+                f"  time: "
+                f"{ev['time']}"
+            )
 
-            slugs = data.get("slugs", {})
+            slugs = data.get(
+                "slugs", {}
+            )
             appends = data.get(
-                "linkAppends", {}
+                "linkAppends",
+                {}
             )
             slug = slugs.get(
-                ev["id"], ev["id"]
+                ev["id"],
+                ev["id"]
             )
             gc = appends.get(
-                ev["id"], ev["gc"]
+                ev["id"],
+                ev["gc"]
             )
             live_uri = \
-                f"/live/{gc}/{slug}-1"
+                f"/live/{gc}" \
+                f"/{slug}-1"
 
             entry = {
-                "name": ev["title"],
+                "name":
+                    ev["title"],
                 "group":
                     GC_TO_GROUP.get(
-                        gc, "Others"
+                        gc,
+                        "Others"
                     ),
-                "logo": ev["logo"],
-                "time": ev["time"],
-                "player": "?", "lang": "",
+                "logo":
+                    ev["logo"],
+                "time":
+                    ev["time"],
+                "player":
+                    "?",
+                "lang": "",
                 "hd": 0,
-                "live_uri": live_uri,
-                "onair_uri": ev["onair_uri"],
-                "eid": ev["id"],
-                "link_no": 1, "gc": gc,
+                "live_uri":
+                    live_uri,
+                "onair_uri":
+                    ev["onair_uri"],
+                "eid":
+                    ev["id"],
+                "link_no":
+                    1,
+                "gc": gc,
             }
 
             log.info(
-                f"\n  --- Extract params ---"
+                f"\n  --- "
+                f"Extract params ---"
             )
-            params = self.get_play_params(
-                entry
-            )
+            params = \
+                self.get_play_params(
+                    entry
+                )
             log.info(
-                f"  Found: {len(params)}"
+                f"  Found: "
+                f"{len(params)}"
             )
-            for i, p in enumerate(params):
+            for i, p in \
+                    enumerate(params):
                 log.info(
-                    f"    [{i}] pldm={p['pldm']}"
-                    f" | gc={p['gc']}"
-                    f" | play={p['play'][:60]}"
+                    f"    [{i}] "
+                    f"pldm={p['pldm']} "
+                    f"| gc={p['gc']} "
+                    f"| play="
+                    f"{p['play'][:60]}"
                 )
 
             if params:
                 log.info(
-                    f"\n  --- Resolve stream ---"
+                    f"\n  --- "
+                    f"Resolve stream ---"
                 )
-                for i, p in enumerate(params):
+                for i, p in \
+                        enumerate(params):
                     pp = dict(p)
-                    pp['_live_uri'] = \
-                        live_uri.lstrip('/')
-                    pp['_onair_uri'] = (
-                        ev['onair_uri'].lstrip('/')
-                        if ev['onair_uri'] else ''
+                    pp[
+                        '_live_uri'
+                    ] = \
+                        live_uri.lstrip(
+                            '/'
+                        )
+                    pp[
+                        '_onair_uri'
+                    ] = (
+                        ev[
+                            'onair_uri'
+                        ].lstrip(
+                            '/'
+                        )
+                        if ev[
+                            'onair_uri'
+                        ]
+                        else ''
                     )
-                    pp['_event_time'] = \
+                    pp[
+                        '_event_time'
+                    ] = \
                         ev['time']
                     results = \
                         self.get_stream_from_player(
@@ -1822,33 +2406,43 @@ class VIPBox:
                         )
                     log.info(
                         f"    [{i}] → "
-                        f"{len(results)} URLs:"
+                        f"{len(results)}"
+                        f" URLs:"
                     )
-                    for u, d, drm in results:
+                    for u, d, drm in \
+                            results:
                         log.info(
-                            f"       {u[:100]}"
+                            f"       "
+                            f"{u[:100]}"
                         )
                         if drm:
                             log.info(
-                                f"       DRM: {drm}"
+                                f"       "
+                                f"DRM: {drm}"
                             )
             else:
                 log.info(
-                    f"\n  --- [PW] "
-                    f"Playwright ---"
+                    f"\n  --- "
+                    f"[PW] Playwright ---"
                 )
                 pw_params = \
                     self._pw_extract_page(
-                        ev["onair_uri"]
+                        ev[
+                            "onair_uri"
+                        ]
                     )
                 log.info(
-                    f"  PW: {len(pw_params)}"
+                    f"  PW: "
+                    f"{len(pw_params)}"
                 )
                 for i, p in \
-                        enumerate(pw_params):
+                        enumerate(
+                            pw_params
+                        ):
                     log.info(
-                        f"    [{i}] {p['pldm']}"
-                        f" | {p['play'][:60]}"
+                        f"    [{i}] "
+                        f"{p['pldm']} "
+                        f"| {p['play'][:60]}"
                     )
                     results = \
                         self.get_stream_from_player(
@@ -1856,16 +2450,20 @@ class VIPBox:
                         )
                     log.info(
                         f"       → "
-                        f"{len(results)} URLs:"
+                        f"{len(results)}"
+                        f" URLs:"
                     )
-                    for u, d, drm in results:
+                    for u, d, drm in \
+                            results:
                         log.info(
-                            f"         {u[:100]}"
+                            f"         "
+                            f"{u[:100]}"
                         )
 
             log.info(
                 f"\n  Output: "
-                f"{os.path.abspath(DEBUG_DIR)}/"
+                f"{os.path.abspath"
+                f"(DEBUG_DIR)}/"
             )
 
         except Exception as e:
@@ -1885,43 +2483,59 @@ class VIPBox:
 
         log.info("=" * 50)
         log.info(
-            "  VIPBox M3U Generator v10.3"
+            "  VIPBox M3U Generator"
+            " v10.3"
         )
         log.info(
             f"  Target : "
-            f"{BASE_URL}/livenow-schedule"
+            f"{BASE_URL}"
+            f"/livenow-schedule"
         )
         log.info(
-            f"  Output : {OUTPUT_FILE}"
+            f"  Output : "
+            f"{OUTPUT_FILE}"
+        )
+        log.info(
+            f"  Proxy: "
+            f"{PROXY.split('@')[-1]}"
         )
         log.info(
             f"  Playwright: "
-            f"{'ON' if FORCE_PW else 'fallback'}"
+            f"{'ON' if FORCE_PW"
+            f" else 'fallback'}"
         )
         log.info("=" * 50)
 
-        all_entries = self.fetch_livenow()
+        all_entries = \
+            self.fetch_livenow()
         log.info(
             f"  Livenow: "
-            f"{len(all_entries)} streams"
+            f"{len(all_entries)}"
+            f" streams"
         )
         log.info(
-            "  Resolve stream URL..."
+            "  Resolve "
+            "stream URL..."
         )
 
         with ThreadPoolExecutor(
-            max_workers=MAX_WORKERS
+            max_workers=
+            MAX_WORKERS
         ) as pool:
             futures = {
                 pool.submit(
-                    self.resolve_entry, e
+                    self
+                    .resolve_entry,
+                    e
                 ): e
-                for e in all_entries
+                for e in
+                all_entries
             }
             done = 0
-            for fut in as_completed(
-                futures
-            ):
+            for fut in \
+                    as_completed(
+                        futures
+                    ):
                 done += 1
                 if done % 25 == 0:
                     log.info(
@@ -1938,13 +2552,17 @@ class VIPBox:
                         "resolved_url":
                             f"{BASE_URL}"
                             f"{e['live_uri']}",
-                        "drm_key": None,
+                        "drm_key":
+                            None,
                     }]
                     log.warning(
-                        f"    fail: {ex}"
+                        f"    fail: "
+                        f"{ex}"
                     )
 
-        self.write_m3u(all_entries)
+        self.write_m3u(
+            all_entries
+        )
         self.pw.close()
 
 
