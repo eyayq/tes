@@ -13,7 +13,7 @@ permissions:
 jobs:
   bhns0:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v7
@@ -75,7 +75,7 @@ jobs:
           chromedriver --version
 
       - name: ✓
-        run: xvfb-run python huya.py 
+        run: xvfb-run python huya.py --debug
 
       - name: ✓
         run: |
