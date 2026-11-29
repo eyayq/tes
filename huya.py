@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VIPBox M3U Generator v10.3"""
+"""VIPBox M3U Generator v10.4"""
 
 from curl_cffi import requests as cffi_requests
 import re, json, base64, logging, time, threading, os, sys
@@ -25,6 +25,7 @@ MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
 PW_TIMEOUT = 30000
 PROXY = "http://svr00000:bhns0000@64.137.96.74:6641"
+PROXY_DOMAIN = "exsample.d-n-s.name"
 
 HEADERS = {
     "User-Agent": (
@@ -69,6 +70,14 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger("VIPBox")
+
+
+def to_proxy_url(stream_url):
+    p = urlparse(stream_url)
+    result = f"https://{PROXY_DOMAIN}/stream.php/{p.netloc}{p.path}"
+    if p.query:
+        result += f"?{p.query}"
+    return result
 
 
 def debug_save(name, content):
@@ -1653,6 +1662,7 @@ class VIPBox:
                         or "vipbox.ga" in final_url:
                     final_url = fallback_url
                 else:
+                    final_url = to_proxy_url(final_url)
                     resolved_count += 1
                 total_videos += 1
                 lines.append(
@@ -1886,7 +1896,7 @@ class VIPBox:
             self.debug_single()
             return
         log.info("=" * 50)
-        log.info("  VIPBox M3U Generator v10.3")
+        log.info("  VIPBox M3U Generator v10.4")
         log.info(
             f"  Target : {BASE_URL}"
             f"/livenow-schedule"
@@ -1895,6 +1905,10 @@ class VIPBox:
         log.info(
             f"  Proxy  : "
             f"{PROXY.split('@')[-1]}"
+        )
+        log.info(
+            f"  Stream : "
+            f"https://{PROXY_DOMAIN}/stream.php/"
         )
         log.info(
             f"  PW     : "
