@@ -1,23 +1,5 @@
 #EXTM3U
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="others" tvg-name="Dash | LIVE | Snooker UK Championship [HD] | 29-11-2026 20:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/snooker.webp" group-title="Others",Dash | LIVE | Snooker UK Championship [HD] | 29-11-2026 20:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dev1hjwzh9/out/v1/a5f0ee7ad7b24906b14f43bebbbe4678/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="others" tvg-name="Dash | LIVE | Snooker UK Championship [HD] | 29-11-2026 20:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/snooker.webp" group-title="Others",Dash | LIVE | Snooker UK Championship [HD] | 29-11-2026 20:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dev1hjwzh9/out/v1/a5f0ee7ad7b24906b14f43bebbbe4678/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="others" tvg-name="Dash | LIVE | Snooker UK Championship | 29-11-2026 20:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/snooker.webp" group-title="Others",Dash | LIVE | Snooker UK Championship | 29-11-2026 20:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dev1hjwzh9/out/v1/a5f0ee7ad7b24906b14f43bebbbe4678/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
@@ -87,86 +69,170 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vzeco5ty0v/out/v1/44c6b8f31a2544e3b2a9bb41ed5e241e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] [HD] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Español] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Español] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Français] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Français] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] | 29-11-2026 22:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Italiano] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Italiano] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] | Video 1 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] | Video 1 | 29-11-2026 22:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vwq77hfgzw/out/v1/b858e0b845c64cec953887bd4269e4ea/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Deportivo vs Barcelona [Português] | Video 2 | 29-11-2026 22:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | LIVE | Deportivo vs Barcelona [Português] | Video 2 | 29-11-2026 22:15 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/z5oyxzsxdk/out/v1/7695a0f64a0e424b973d5b09a2a3eb91/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
@@ -465,104 +531,206 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
@@ -653,3 +821,45 @@ https://otte.live.fly.ww.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/yxtjb1davi/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #EXTINF:-1 tvg-id="rugby" tvg-name="Dash | LIVE | Nations Championship Final: France vs South Africa [Français] | 29-11-2026 23:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",Dash | LIVE | Nations Championship Final: France vs South Africa [Français] | 29-11-2026 23:40 WIB
 https://otte.live.fly.ww.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/yxtjb1davi/out/v1/d8bf6c68bd064548b756c672dd5c9b4f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
