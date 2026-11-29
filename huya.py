@@ -19,7 +19,7 @@ STATIC_URL = "https://static.vipbox.ga"
 OUTPUT_FILE = "playlist.m3u"
 WIB = timezone(timedelta(hours=7))
 TIMEOUT = 30
-MAX_WORKERS = 10
+MAX_WORKERS = 5
 IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
@@ -1658,13 +1658,29 @@ class VIPBox:
                     "resolved_url",
                     f"{BASE_URL}{e['live_uri']}"
                 )
+
+                # ── Deteksi jenis stream ──
+                url_check = final_url.lower()
+                if ".mpd" in url_check:
+                    stream_type = "Dash"
+                elif ".m3u8" in url_check:
+                    stream_type = "HLS"
+                else:
+                    stream_type = ""
+
+                # ── Prefix nama ──
+                if stream_type:
+                    full_name = f"{stream_type} | {full_name}"
+
                 if not_started \
                         or "vipbox.ga" in final_url:
                     final_url = fallback_url
                 else:
-                    final_url = to_proxy_url(final_url)
+                    if ".mpd" not in url_check:
+                        final_url = to_proxy_url(final_url)
                     resolved_count += 1
                 total_videos += 1
+
                 lines.append(
                     f"#EXTVLCOPT:"
                     f"http-user-agent={ua}"
@@ -1677,18 +1693,17 @@ class VIPBox:
                     f"#EXTVLCOPT:"
                     f"http-referrer={referrer}"
                 )
-                url_lower = final_url.lower()
-                if ".mpd" in url_lower:
+                if ".mpd" in url_check:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=dash"
                     )
-                elif ".m3u8" in url_lower:
+                elif ".m3u8" in url_check:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=hls"
                     )
-                elif ".ts" in url_lower:
+                elif ".ts" in url_check:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive"
@@ -1908,7 +1923,7 @@ class VIPBox:
         )
         log.info(
             f"  Stream : "
-            f"https://{PROXY_DOMAIN}/stream.php/"
+            f"https://{PROXY_DOMAIN}/stream.m3u8/"
         )
         log.info(
             f"  PW     : "
