@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VIPBox M3U Generator v10.6 - MPD Only"""
+"""VIPBox M3U Generator v10.7 - MPD/DASH Only"""
 
 from curl_cffi import requests as cffi_requests
 import re, json, base64, logging, time, threading, os, sys
@@ -592,38 +592,7 @@ class VIPBox:
             ),
         }
 
-    # ── 3. RESOLVE MPD ──
-    def _resolve_mpd(self, url, pldm):
-        drm_key = None
-        try:
-            h = {
-                "Origin": f"https://{pldm}",
-                "Referer": f"https://{pldm}/",
-                "Accept": "*/*",
-            }
-            r = self._get_session().get(
-                url, headers=h, timeout=10
-            )
-            if r.status_code == 200:
-                kid_m = re.search(
-                    r'KID="([0-9a-f]{32})"', r.text
-                )
-                key_m = re.search(
-                    r'KEY="([0-9a-f]{32})"', r.text
-                )
-                if kid_m and key_m:
-                    drm_key = (
-                        f"{kid_m.group(1)}:"
-                        f"{key_m.group(1)}"
-                    )
-                    log.info(
-                        f"    [DRM] {drm_key[:20]}..."
-                    )
-        except Exception as ex:
-            log.debug(f"    [MPD] check fail: {ex}")
-        return url, pldm, drm_key
-
-    # ── 4. POST + EXTRACT (MPD ONLY) ──
+    # ── 3. POST + EXTRACT (MPD + DRM dari body) ──
     def get_stream_from_player(self, params):
         if params.get("_direct_url"):
             url = params["_direct_url"]
@@ -742,12 +711,8 @@ class VIPBox:
                             if not url:
                                 continue
                             if is_mpd_url(url):
-                                final, dom, drm_k = \
-                                    self._resolve_mpd(
-                                        url, domain
-                                    )
                                 stream_urls.append(
-                                    (final, dom, drm_k)
+                                    (url, domain, drm)
                                 )
                             else:
                                 found_non_mpd = True
@@ -792,15 +757,42 @@ class VIPBox:
     def _extract_stream_from_post(self, html, pldm):
         results = []
         cfg = self._parse_seckey_config(html)
+        drm = None
+
+        # ── DRM dari SecKeyPlayerConfig ──
         if cfg:
+            drm = self._get_drm(cfg)
             url_source = cfg.get("urlSource", "")
             if url_source and is_mpd_url(url_source):
                 log.info(
                     f"    [STREAM] {url_source[:80]}..."
                 )
                 results.append(
-                    (url_source, pldm, None)
+                    (url_source, pldm, drm)
                 )
+
+        # ── DRM dari KID/KEY di HTML ──
+        if not drm:
+            kid_m = re.search(
+                r'KID="([0-9a-f]{32})"', html
+            )
+            key_m = re.search(
+                r'KEY="([0-9a-f]{32})"', html
+            )
+            if kid_m and key_m:
+                drm = (
+                    f"{kid_m.group(1)}:"
+                    f"{key_m.group(1)}"
+                )
+                log.info(
+                    f"    [DRM] {drm[:20]}..."
+                )
+
+        # ── DRM dari clearkey di HTML/JSON ──
+        if not drm:
+            drm = self._get_drm_from_html(html)
+
+        # ── URL dari regex ──
         if not results:
             p1 = (
                 r'(https?://[^\s"\'<>\\]+'
@@ -810,33 +802,54 @@ class VIPBox:
                 if "vipbox.ga" not in m:
                     parsed = urlparse(m)
                     results.append(
-                        (
-                            m,
-                            parsed.netloc or pldm,
-                            None
-                        )
+                        (m, parsed.netloc or pldm, drm)
                     )
+
+        # ── URL dari window vars ──
         if not results:
-            for u, d, drm in \
+            for u, d, d2 in \
                     self._extract_window_var_stream(
                         html, pldm
                     ):
-                results.append((u, d, drm))
+                results.append(
+                    (u, d, d2 or drm)
+                )
+
+        # ── URL dari player config ──
         if not results:
             pcfg = self._find_player_config(html)
             if pcfg:
-                for u, d, drm in \
+                for u, d, d3 in \
                         self._extract_streams_from_config(
                             pcfg, pldm
                         ):
-                    results.append((u, d, drm))
+                    results.append(
+                        (u, d, d3 or drm)
+                    )
+
+        # ── URL dari HTML quotes ──
         if not results:
             for u, d in \
                     self._extract_streams_from_html(
                         html, pldm
                     ):
-                results.append((u, d, None))
+                results.append((u, d, drm))
+
         return results
+
+    def _get_drm_from_html(self, html):
+        m = re.search(
+            r'clearkey[^{]*\{[^}]*'
+            r'kid["\']?\s*[:=]\s*["\']'
+            r'([0-9a-f]{32})["\']'
+            r'[^}]*'
+            r'key["\']?\s*[:=]\s*["\']'
+            r'([0-9a-f]{32})["\']',
+            html, re.DOTALL | re.IGNORECASE
+        )
+        if m:
+            return f"{m.group(1)}:{m.group(2)}"
+        return None
 
     def _parse_seckey_config(self, html):
         m = re.search(
@@ -1102,12 +1115,8 @@ class VIPBox:
                         if not url:
                             continue
                         if is_mpd_url(url):
-                            final, dom, drm_k = \
-                                self._resolve_mpd(
-                                    url, domain
-                                )
                             results.append(
-                                (final, dom, drm_k)
+                                (url, domain, drm)
                             )
                     if results:
                         break
@@ -1115,7 +1124,7 @@ class VIPBox:
                 continue
         return results
 
-    # ── 5. RESOLVE ENTRY ──
+    # ── 4. RESOLVE ENTRY ──
     def resolve_entry(self, e):
         params_list = self.get_play_params(e)
         if not params_list \
@@ -1161,7 +1170,7 @@ class VIPBox:
             time.sleep(REQUEST_DELAY)
         return e
 
-    # ── 6. GENERATE M3U ──
+    # ── 5. GENERATE M3U ──
     def write_m3u(self, entries):
         seen = set()
         unique = []
@@ -1297,7 +1306,7 @@ class VIPBox:
             f"/{total_videos}"
         )
 
-    # ── 7. DEBUG ──
+    # ── 6. DEBUG ──
     def debug_single(self):
         log.info("=" * 50)
         log.info("  DEBUG: Livenow")
@@ -1424,13 +1433,13 @@ class VIPBox:
             import traceback
             traceback.print_exc()
 
-    # ── 8. MAIN ──
+    # ── 7. MAIN ──
     def run(self):
         if DEBUG:
             self.debug_single()
             return
         log.info("=" * 50)
-        log.info("  VIPBox M3U Generator v10.6")
+        log.info("  VIPBox M3U Generator v10.7")
         log.info("  Mode   : MPD/DASH ONLY")
         log.info(
             f"  Target : {BASE_URL}"
