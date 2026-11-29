@@ -454,7 +454,7 @@ class VB:
                 if drm:
                     L.append("#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey")
                     L.append(f"#KODIPROP:inputstream.adaptive.license_key={drm}")
-                L.append(f'#EXTINF:-1 tvg-id="{e["group"].lower()}" tvg-name="{fn}" tvg-logo="{gl}" group-title="{e["group"]}",{fn}')
+                L.append(f'#EXTINF:-1 tvg-id="{e["group"].lower()}" tvg-name="{fn}" tvg-logo="{gl}" group-title="{e["group"]} [vip tes]",{fn}')
                 L.append(fu)
         with open(OUT,"w",encoding="utf-8") as f: f.write("\n".join(L)+"\n")
     def run(s):
