@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VIPBox M3U Generator v10.5 - MPD Only"""
+"""VIPBox M3U Generator v10.6 - MPD Only"""
 
 from curl_cffi import requests as cffi_requests
 import re, json, base64, logging, time, threading, os, sys
@@ -9,7 +9,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlparse
 
 DEBUG = "--debug" in sys.argv
-FORCE_PW = "--pw" in sys.argv
 DEBUG_DIR = "debug_output"
 if DEBUG:
     os.makedirs(DEBUG_DIR, exist_ok=True)
@@ -23,7 +22,6 @@ MAX_WORKERS = 10
 IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
-PW_TIMEOUT = 30000
 
 HEADERS = {
     "User-Agent": (
@@ -128,123 +126,6 @@ def is_mpd_url(url):
     return ".mpd" in urlparse(url).path
 
 
-class PlaywrightInterceptor:
-    def __init__(self):
-        self._local = threading.local()
-        self._all_browsers = []
-        self._lock = threading.Lock()
-
-    def _ensure_browser(self):
-        if hasattr(self._local, 'browser'):
-            return
-        with self._lock:
-            if hasattr(self._local, 'browser'):
-                return
-            from playwright.sync_api import sync_playwright
-            pw = sync_playwright().start()
-            browser = pw.chromium.launch(
-                headless=True,
-                args=[
-                    "--disable-blink-features=AutomationControlled",
-                    "--no-sandbox",
-                    "--disable-web-security",
-                ]
-            )
-            self._local.pw = pw
-            self._local.browser = browser
-            self._all_browsers.append((pw, browser))
-            log.info("  [PW] Browser init")
-
-    def _get_browser(self):
-        self._ensure_browser()
-        return self._local.browser
-
-    def close(self):
-        with self._lock:
-            for pw, browser in self._all_browsers:
-                try:
-                    browser.close()
-                except Exception:
-                    pass
-                try:
-                    pw.stop()
-                except Exception:
-                    pass
-            self._all_browsers.clear()
-
-    def intercept_page(self, url, referer=None, wait_ms=15000):
-        self._ensure_browser()
-        browser = self._get_browser()
-        captured = []
-        context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
-            extra_http_headers={
-                "Referer": referer or f"{BASE_URL}/",
-            },
-            viewport={"width": 390, "height": 844},
-        )
-        page = context.new_page()
-
-        def on_response(response):
-            try:
-                ru = response.url
-                if ".mpd" in ru:
-                    if "vipbox.ga" not in ru:
-                        captured.append(ru)
-                elif re.search(
-                    r'/(live|hls|stream|vod|play|video)/', ru
-                ):
-                    if "vipbox.ga" not in ru:
-                        captured.append(ru)
-                ct = response.headers.get("content-type", "")
-                if "json" in ct or "javascript" in ct or "html" in ct:
-                    try:
-                        body = response.text()
-                    except Exception:
-                        return
-                    for u in re.findall(
-                        r'(https?://[^\s"\'<>\\]+\.(?:mpd)(?:[^\s"\'<>\\]*)?)',
-                        body
-                    ):
-                        if "vipbox.ga" not in u:
-                            captured.append(u)
-            except Exception:
-                pass
-
-        page.on("response", on_response)
-        try:
-            log.info(f"    [PW] Navigate: {url}")
-            page.goto(url, wait_until="domcontentloaded",
-                      timeout=PW_TIMEOUT)
-            elapsed = 0
-            while elapsed < wait_ms:
-                page.wait_for_timeout(500)
-                elapsed += 500
-                if captured:
-                    page.wait_for_timeout(2000)
-                    break
-            try:
-                final_html = page.content()
-                for u in re.findall(
-                    r'(https?://[^\s"\'<>\\]+\.(?:mpd)(?:[^\s"\'<>\\]*)?)',
-                    final_html
-                ):
-                    if "vipbox.ga" not in u and u not in captured:
-                        captured.append(u)
-            except Exception:
-                pass
-        except Exception as ex:
-            log.warning(f"    [PW] Error: {ex}")
-        finally:
-            context.close()
-
-        seen = set()
-        unique = [u for u in captured
-                  if u not in seen and not seen.add(u)]
-        log.info(f"    [PW] Captured {len(unique)} URLs")
-        return unique
-
-
 class VIPBox:
     def __init__(self):
         self._local = threading.local()
@@ -253,7 +134,6 @@ class VIPBox:
         self.onair_cache = {}
         self._lock = threading.Lock()
         self._processing = set()
-        self.pw = PlaywrightInterceptor()
 
     def _get_session(self):
         if not hasattr(self._local, 's'):
@@ -262,12 +142,6 @@ class VIPBox:
             )
             self._local.s.headers.update(HEADERS)
         return self._local.s
-
-    def __del__(self):
-        try:
-            self.pw.close()
-        except Exception:
-            pass
 
     # ── 1. FETCH LIVENOW ──
     def fetch_livenow(self):
@@ -616,28 +490,20 @@ class VIPBox:
     def _extract_direct_urls(self, html):
         result = []
         p1 = r'(https?://[^\s"\'<>\\]+\.(?:mpd)(?:[^\s"\'<>\\]*)?)'
-        p2 = r'(https?://[^\s"\'<>\\]*/live/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        p3 = r'(https?://[^\s"\'<>\\]*/hls/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        p4 = r'(https?://[^\s"\'<>\\]*/stream/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        p5 = r'(https?://[^\s"\'<>\\]*/vod/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        p6 = r'(https?://[^\s"\'<>\\]*/play/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        p7 = r'(https?://[^\s"\'<>\\]*/video/[^\s"\'<>\\]+\.mpd[^\s"\'<>\\]*)'
-        patterns = [p1, p2, p3, p4, p5, p6, p7]
         seen = set()
-        for pat in patterns:
-            for m in re.findall(pat, html):
-                if "vipbox.ga" in m or m in seen:
-                    continue
-                seen.add(m)
-                parsed = urlparse(m)
-                result.append({
-                    "pldm": parsed.netloc or "vipbox.ga",
-                    "play": m, "pid": "6", "player": "direct",
-                    "gc": "american-football",
-                    "csrf": "", "csrf_ip": "",
-                    "sec_expires": "", "sec_hash": "",
-                    "_direct_url": m,
-                })
+        for m in re.findall(p1, html):
+            if "vipbox.ga" in m or m in seen:
+                continue
+            seen.add(m)
+            parsed = urlparse(m)
+            result.append({
+                "pldm": parsed.netloc or "vipbox.ga",
+                "play": m, "pid": "6", "player": "direct",
+                "gc": "american-football",
+                "csrf": "", "csrf_ip": "",
+                "sec_expires": "", "sec_hash": "",
+                "_direct_url": m,
+            })
         return result
 
     def _extract_data_url_attrs(self, soup, cfg):
@@ -728,7 +594,6 @@ class VIPBox:
 
     # ── 3. RESOLVE MPD ──
     def _resolve_mpd(self, url, pldm):
-        """Resolve MPD URL - return as-is with DRM if found."""
         drm_key = None
         try:
             h = {
@@ -740,26 +605,20 @@ class VIPBox:
                 url, headers=h, timeout=10
             )
             if r.status_code == 200:
-                m = re.search(
-                    r'ContentProtection[^>]*'
-                    r'schemeIdUri="urn:uuid:[0-9a-f-]+"'
-                    r'[^>]*', r.text
+                kid_m = re.search(
+                    r'KID="([0-9a-f]{32})"', r.text
                 )
-                if m:
-                    kid_m = re.search(
-                        r'KID="([0-9a-f]{32})"', r.text
+                key_m = re.search(
+                    r'KEY="([0-9a-f]{32})"', r.text
+                )
+                if kid_m and key_m:
+                    drm_key = (
+                        f"{kid_m.group(1)}:"
+                        f"{key_m.group(1)}"
                     )
-                    key_m = re.search(
-                        r'KEY="([0-9a-f]{32})"', r.text
+                    log.info(
+                        f"    [DRM] {drm_key[:20]}..."
                     )
-                    if kid_m and key_m:
-                        drm_key = (
-                            f"{kid_m.group(1)}:"
-                            f"{key_m.group(1)}"
-                        )
-                        log.info(
-                            f"    [DRM] {drm_key[:20]}..."
-                        )
         except Exception as ex:
             log.debug(f"    [MPD] check fail: {ex}")
         return url, pldm, drm_key
@@ -812,6 +671,7 @@ class VIPBox:
             return []
 
         stream_urls = []
+        found_non_mpd = False
         try:
             try:
                 self._get_session().get(
@@ -889,6 +749,8 @@ class VIPBox:
                                 stream_urls.append(
                                     (final, dom, drm_k)
                                 )
+                            else:
+                                found_non_mpd = True
                         if stream_urls:
                             break
                         if attempt < MAX_RETRIES - 1:
@@ -901,78 +763,24 @@ class VIPBox:
                         if attempt < MAX_RETRIES - 1:
                             time.sleep(1)
 
+            # SKIP kalau non-MPD
+            if found_non_mpd and not stream_urls:
+                log.info(
+                    f"    [SKIP] Non-MPD for {pldm}"
+                )
+                with self._lock:
+                    self.play_cache[
+                        cache_key
+                    ] = tuple(stream_urls)
+                    self._processing.discard(
+                        cache_key
+                    )
+                return list(stream_urls)
+
             if not stream_urls:
                 stream_urls = self._try_direct_get(
                     pldm, params
                 )
-
-            if not stream_urls:
-                _ev_time = params.get("_event_time")
-                if _ev_time and \
-                        _ev_time > datetime.now(WIB):
-                    log.info(f"    [SKIP] Belum live")
-                else:
-                    log.info(
-                        f"    [PW] Fallback for {pldm}"
-                    )
-                    live_uri = params.get(
-                        "_live_uri", ""
-                    )
-                    onair_uri = params.get(
-                        "_onair_uri", ""
-                    )
-                    if live_uri:
-                        try:
-                            pw_urls = \
-                                self.pw.intercept_page(
-                                    f"{BASE_URL}"
-                                    f"/{live_uri}",
-                                    referer=(
-                                        f"{BASE_URL}/"
-                                    ),
-                                    wait_ms=15000,
-                                )
-                            for u in pw_urls:
-                                if is_mpd_url(u):
-                                    parsed = urlparse(u)
-                                    stream_urls.append(
-                                        (
-                                            u,
-                                            parsed.netloc
-                                            or pldm,
-                                            None
-                                        )
-                                    )
-                        except Exception as ex:
-                            log.warning(
-                                f"    [PW] Error: {ex}"
-                            )
-                    if not stream_urls and onair_uri:
-                        try:
-                            pw_urls = \
-                                self.pw.intercept_page(
-                                    f"{BASE_URL}"
-                                    f"/{onair_uri}",
-                                    referer=(
-                                        f"{BASE_URL}/"
-                                    ),
-                                    wait_ms=15000,
-                                )
-                            for u in pw_urls:
-                                if is_mpd_url(u):
-                                    parsed = urlparse(u)
-                                    stream_urls.append(
-                                        (
-                                            u,
-                                            parsed.netloc
-                                            or pldm,
-                                            None
-                                        )
-                                    )
-                        except Exception as ex:
-                            log.warning(
-                                f"    [PW] Error: {ex}"
-                            )
         finally:
             with self._lock:
                 self.play_cache[
@@ -998,17 +806,16 @@ class VIPBox:
                 r'(https?://[^\s"\'<>\\]+'
                 r'\.(?:mpd)[^\s"\'<>\\]*)'
             )
-            for pat in [p1]:
-                for m in re.findall(pat, html):
-                    if "vipbox.ga" not in m:
-                        parsed = urlparse(m)
-                        results.append(
-                            (
-                                m,
-                                parsed.netloc or pldm,
-                                None
-                            )
+            for m in re.findall(p1, html):
+                if "vipbox.ga" not in m:
+                    parsed = urlparse(m)
+                    results.append(
+                        (
+                            m,
+                            parsed.netloc or pldm,
+                            None
                         )
+                    )
         if not results:
             for u, d, drm in \
                     self._extract_window_var_stream(
@@ -1256,13 +1063,7 @@ class VIPBox:
         results = []
         p1 = r'"(https?://[^"]+\.mpd[^"]*)"'
         p2 = r"'(https?://[^']+\.mpd[^']*)'"
-        p3 = r'"(https?://[^"]*/live/[^"]+\.mpd[^"]*)"'
-        p4 = r'"(https?://[^"]*/hls/[^"]+\.mpd[^"]*)"'
-        p5 = r'"(https?://[^"]*/stream/[^"]+\.mpd[^"]*)"'
-        p6 = r'"(https?://[^"]*/vod/[^"]+\.mpd[^"]*)"'
-        p7 = r'"(https?://[^"]*/play/[^"]+\.mpd[^"]*)"'
-        p8 = r'"(https?://[^"]*/video/[^"]+\.mpd[^"]*)"'
-        patterns = [p1, p2, p3, p4, p5, p6, p7, p8]
+        patterns = [p1, p2]
         seen = set()
         for pat in patterns:
             for m in re.findall(pat, html):
@@ -1312,73 +1113,11 @@ class VIPBox:
                         break
             except Exception:
                 continue
-        if not results:
-            log.info(
-                f"    [PW] Direct GET for {pldm}"
-            )
-            try:
-                pw_urls = self.pw.intercept_page(
-                    f"https://{pldm}"
-                    f"/{params['gc']}",
-                    referer=f"{BASE_URL}/",
-                    wait_ms=10000
-                )
-                for u in pw_urls:
-                    if is_mpd_url(u):
-                        parsed = urlparse(u)
-                        results.append(
-                            (
-                                u,
-                                parsed.netloc or pldm,
-                                None
-                            )
-                        )
-            except Exception:
-                pass
         return results
 
-    # ── 5. PW EXTRACT ──
-    def _pw_extract_page(self, uri):
-        url = f"{BASE_URL}{uri}"
-        log.info(f"    [PW] Intercepting {uri}")
-        urls = self.pw.intercept_page(
-            url, referer=f"{BASE_URL}/",
-            wait_ms=15000
-        )
-        results = []
-        for u in urls:
-            if not is_mpd_url(u):
-                continue
-            parsed = urlparse(u)
-            results.append({
-                "pldm": parsed.netloc or "vipbox.ga",
-                "play": u, "pid": "6",
-                "player": "pw_intercept",
-                "gc": "american-football",
-                "csrf": "", "csrf_ip": "",
-                "sec_expires": "", "sec_hash": "",
-                "_direct_url": u,
-            })
-        return results
-
-    # ── 6. RESOLVE ENTRY ──
+    # ── 5. RESOLVE ENTRY ──
     def resolve_entry(self, e):
         params_list = self.get_play_params(e)
-        if not params_list and (FORCE_PW or DEBUG):
-            log.info(
-                f"    [PW] Trying for"
-                f" {e['live_uri']}"
-            )
-            if e["onair_uri"]:
-                params_list = \
-                    self._pw_extract_page(
-                        e["onair_uri"]
-                    )
-            if not params_list:
-                params_list = \
-                    self._pw_extract_page(
-                        e["live_uri"]
-                    )
         if not params_list \
                 and e.get("time") \
                 and e["time"] <= datetime.now(WIB):
@@ -1420,11 +1159,9 @@ class VIPBox:
                     "drm_key": drm_key,
                 })
             time.sleep(REQUEST_DELAY)
-        if not e["videos"]:
-            e["videos"] = []
         return e
 
-    # ── 7. GENERATE M3U ──
+    # ── 6. GENERATE M3U ──
     def write_m3u(self, entries):
         seen = set()
         unique = []
@@ -1560,7 +1297,7 @@ class VIPBox:
             f"/{total_videos}"
         )
 
-    # ── 8. DEBUG ──
+    # ── 7. DEBUG ──
     def debug_single(self):
         log.info("=" * 50)
         log.info("  DEBUG: Livenow")
@@ -1678,32 +1415,6 @@ class VIPBox:
                             log.info(
                                 f"       DRM: {drm}"
                             )
-            else:
-                log.info(
-                    f"\n  --- [PW] Playwright ---"
-                )
-                pw_params = \
-                    self._pw_extract_page(
-                        ev["onair_uri"]
-                    )
-                log.info(
-                    f"  PW: {len(pw_params)}"
-                )
-                for i, p in enumerate(pw_params):
-                    log.info(
-                        f"    [{i}] {p['pldm']}"
-                        f" | {p['play'][:60]}"
-                    )
-                    results = \
-                        self.get_stream_from_player(p)
-                    log.info(
-                        f"       -> "
-                        f"{len(results)} URLs:"
-                    )
-                    for u, d, drm in results:
-                        log.info(
-                            f"         {u[:100]}"
-                        )
             log.info(
                 f"\n  Output: "
                 f"{os.path.abspath(DEBUG_DIR)}/"
@@ -1712,26 +1423,20 @@ class VIPBox:
             log.error(f"  Debug error: {e}")
             import traceback
             traceback.print_exc()
-        finally:
-            self.pw.close()
 
-    # ── 9. MAIN ──
+    # ── 8. MAIN ──
     def run(self):
         if DEBUG:
             self.debug_single()
             return
         log.info("=" * 50)
-        log.info("  VIPBox M3U Generator v10.5")
+        log.info("  VIPBox M3U Generator v10.6")
         log.info("  Mode   : MPD/DASH ONLY")
         log.info(
             f"  Target : {BASE_URL}"
             f"/livenow-schedule"
         )
         log.info(f"  Output : {OUTPUT_FILE}")
-        log.info(
-            f"  PW     : "
-            f"{'ON' if FORCE_PW else 'fallback'}"
-        )
         log.info("=" * 50)
         all_entries = self.fetch_livenow()
         log.info(
@@ -1763,7 +1468,6 @@ class VIPBox:
                     e["videos"] = []
                     log.warning(f"    fail: {ex}")
         self.write_m3u(all_entries)
-        self.pw.close()
 
 
 if __name__ == "__main__":
