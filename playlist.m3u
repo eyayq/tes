@@ -53,327 +53,167 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] [HD] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Español] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Deutsch] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Français] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Italiano] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=be58d0d30d785c47732fb75eb247e7a5:50a505c57116e7fd0fffe1f4dd600164
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | Video 1 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | Video 1 | 29-11-2026 23:00 WIB
+#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | 29-11-2026 23:00 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/uekxnzn66u/out/v1/7d45c58fee544ecaa3f523b4c0aadcb1/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
-#EXTINF:-1 tvg-id="motorsports" tvg-name="Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | Video 2 | 29-11-2026 23:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",Dash | LIVE | FIA Formula 1 2026: Qatar F1GP Race [Português] | Video 2 | 29-11-2026 23:00 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=a52fa74f6df3303a808aa37f36cc42b3:8970d2fe0e83ee1d1dbc97cfe8320236
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/france.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1/fd0f77790b364c37ae325b9a5104aabb/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -381,7 +221,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=a52fa74f6df3303a808aa37f36cc42b3:8970d2fe0e83ee1d1dbc97cfe8320236
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/france.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [HD] | 29-11-2026 23:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1/fd0f77790b364c37ae325b9a5104aabb/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -389,23 +229,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=a52fa74f6df3303a808aa37f36cc42b3:8970d2fe0e83ee1d1dbc97cfe8320236
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [Français] [HD] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/france.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [Français] [HD] | 29-11-2026 23:15 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1/fd0f77790b364c37ae325b9a5104aabb/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=a52fa74f6df3303a808aa37f36cc42b3:8970d2fe0e83ee1d1dbc97cfe8320236
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/france.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais | 29-11-2026 23:15 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1/fd0f77790b364c37ae325b9a5104aabb/cenc.mpd
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
-#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
-#KODIPROP:inputstream.adaptive.manifest_type=dash
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=a52fa74f6df3303a808aa37f36cc42b3:8970d2fe0e83ee1d1dbc97cfe8320236
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais [Français] | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/france.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais [Français] | 29-11-2026 23:15 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Toulouse vs Stade Rennais | 29-11-2026 23:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Toulouse vs Stade Rennais | 29-11-2026 23:15 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1/fd0f77790b364c37ae325b9a5104aabb/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -413,7 +237,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/f9rv4amotd/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -421,143 +245,279 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | 29-11-2026 23:30 WIB
-https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/england.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 1 | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] [HD] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Español] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Español] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Deutsch] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Italiano] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Português] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Português] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=42f72c025dd53039244adc13b7e31dad:a7bd941a19f6dd14f3004a623a6ad3a1
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 1 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 1 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 2 | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Arsenal vs Manchester City [Polski] | Video 2 | 29-11-2026 23:30 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/gjsukewpxp/out/v1/ef14aacf858248839b9867eec5caf563/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -565,7 +525,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -573,7 +533,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [HD] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -581,7 +541,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] [HD] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -589,7 +549,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -597,7 +557,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -605,7 +565,7 @@ https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=639d10ba12ba453d7997cc4ab8373249:40e89cf243181fbf19d3233cd12496c6
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] | 29-11-2026 23:30 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] | 29-11-2026 23:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | TSG Hoffenheim vs FC Augsburg [Deutsch] | 29-11-2026 23:30 WIB
 https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/y4vrupo2vh/out/v1/1b69acb726764014a38d37d2513a6bb4/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
@@ -677,7 +637,7 @@ https://otte.live.fly.ww.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/yxtjb1davi/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -685,7 +645,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [HD] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -693,7 +653,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -701,7 +661,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] [HD] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -709,7 +669,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -717,7 +677,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -725,7 +685,7 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=511e6d6f131de1cd54f4f6cca4a46235:6f31a81660731b0e73c361fd1d109ba4
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | AS Roma vs Monza [Italiano] | 30-11-2026 00:00 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1/825bc872edec45aa8afc062a9e3e31ce/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
@@ -733,53 +693,509 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/iwybdhwci8/out/v1
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal [HD] | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal [Español] [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal [Español] [HD] | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal [Español] [HD] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal [Español] [HD] | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
 #KODIPROP:inputstream.adaptive.manifest_type=dash
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8
-#EXTINF:-1 tvg-id="football" tvg-name="Dash | UPCOMING | Celta Vigo vs Villarreal [Español] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/spain.webp" group-title="Football",Dash | UPCOMING | Celta Vigo vs Villarreal [Español] | 30-11-2026 00:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTINF:-1 tvg-id="football" tvg-name="Dash | LIVE | Celta Vigo vs Villarreal [Español] | 30-11-2026 00:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/soccer.webp" group-title="Football",Dash | LIVE | Celta Vigo vs Villarreal [Español] | 30-11-2026 00:30 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 [HD] | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | NFL RedZone Week 12 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | NFL RedZone Week 12 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=3e488cc695b3226dcf572a4c411c899c:3ab7f7c63a372f948c9f6c2392e0d0b2
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/uivnutyhjo/out/v1/4f959574ca9c4999aacaa8cc16101c7d/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=3e488cc695b3226dcf572a4c411c899c:3ab7f7c63a372f948c9f6c2392e0d0b2
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/uivnutyhjo/out/v1/4f959574ca9c4999aacaa8cc16101c7d/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a93cb2841fd23e0aebd65668f73550dc:d0f8e1460d83ebdbdae749712d7dd55f
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Cincinnati Bengals vs New Orleans Saints | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Cincinnati Bengals vs New Orleans Saints | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/0gxfmvgsqr/out/v1/0d7b409d29954f2582be7d179f24903b/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=5bc705ae7c59f46935b26b87a322e89e:dfa22b2956f316d8640a53ca7d85ac59
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Houston Texans vs Baltimore Ravens | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Houston Texans vs Baltimore Ravens | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/h4er7ghrwf/out/v1/bed3f63610544291b11ddab7c29dbcab/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=27168134d238539850dc152d2b7471a8:9205d120445b94e289caf9de19a3f24a
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Indianapolis Colts vs New York Giants | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Indianapolis Colts vs New York Giants | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/lhr-nitro/live/clients/dash/enc/vrk28elbgn/out/v1/7227aef45d0f45339b862ab63633df5e/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=6ca4463215f33a69dc71e627d1b767ce:4d9ceb1c0252652c46283e3e543acff7
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/ntqqdq3yav/out/v1/8979aee1dd05434ea9a20b5edca67e65/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=6ca4463215f33a69dc71e627d1b767ce:4d9ceb1c0252652c46283e3e543acff7
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/ntqqdq3yav/out/v1/8979aee1dd05434ea9a20b5edca67e65/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=6ca4463215f33a69dc71e627d1b767ce:4d9ceb1c0252652c46283e3e543acff7
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/ntqqdq3yav/out/v1/8979aee1dd05434ea9a20b5edca67e65/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=e3866b20a3a61dbb909a57cb35ac8bf2:9742b460566092709ebbb67318c21564
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ohxznfxqha/out/v1/80c2eb950fa04074b2ce5e3aeb7ead5f/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.live.fly.ww.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.live.fly.ww.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=6ca4463215f33a69dc71e627d1b767ce:4d9ceb1c0252652c46283e3e543acff7
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Jacksonville Jaguars vs Tennessee Titans | Video 2 | 30-11-2026 01:00 WIB
+https://otte.live.fly.ww.aiv-cdn.net/live/clients/dash/enc/ntqqdq3yav/out/v1/8979aee1dd05434ea9a20b5edca67e65/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a8fbd7b9482628b7443495343cecf5e9:647d8fef205c9cde570029c0ad0c5e48
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/t5cdscxxqm/out/v1/ce1f4f7e64bf457da18e7fcb838fe344/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a8fbd7b9482628b7443495343cecf5e9:647d8fef205c9cde570029c0ad0c5e48
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/t5cdscxxqm/out/v1/ce1f4f7e64bf457da18e7fcb838fe344/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a8fbd7b9482628b7443495343cecf5e9:647d8fef205c9cde570029c0ad0c5e48
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets [HD] | Video 2 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/t5cdscxxqm/out/v1/ce1f4f7e64bf457da18e7fcb838fe344/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a8fbd7b9482628b7443495343cecf5e9:647d8fef205c9cde570029c0ad0c5e48
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets | Video 2 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/t5cdscxxqm/out/v1/ce1f4f7e64bf457da18e7fcb838fe344/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=638ee51bc776406cb0ba6ad5a68b907d:66fcc86374ab50fbc3ba7a7c388339b4
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets | Video 1 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets | Video 1 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/iwch1aqjrs/out/v1/3f8153946ddd4ec7b07bc7940a1265cc/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=a8fbd7b9482628b7443495343cecf5e9:647d8fef205c9cde570029c0ad0c5e48
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Miami Dolphins vs New York Jets | Video 2 | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Miami Dolphins vs New York Jets | Video 2 | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/t5cdscxxqm/out/v1/ce1f4f7e64bf457da18e7fcb838fe344/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons [HD] | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=b29e9cd993c24576da90a6d01241bb81:e56216e1b661a37352e6c8c8f0947863
+#EXTINF:-1 tvg-id="nfl" tvg-name="Dash | LIVE | Minnesota Vikings vs Atlanta Falcons | 30-11-2026 01:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/nfl.webp" group-title="NFL",Dash | LIVE | Minnesota Vikings vs Atlanta Falcons | 30-11-2026 01:00 WIB
+https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/ckmrstdtks/out/v1/e35843f0318e4b84bcde2c78e231bf77/cenc.mpd
