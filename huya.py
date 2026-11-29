@@ -60,6 +60,25 @@ GC_TO_GROUP = {
     "other-sports": "Others",
 }
 
+GROUP_TO_LOGO = {
+    "NFL": "nfl",
+    "NCAAF": "ncaaf",
+    "Basketball": "basketball",
+    "Hockey": "hockey",
+    "Tennis": "tennis",
+    "Golf": "golf",
+    "Football": "soccer",
+    "Rugby": "rugby",
+    "AFL": "afl",
+    "Darts": "darts",
+    "MMA": "mma",
+    "Boxing": "boxing",
+    "Fighting": "fighting",
+    "Motorsports": "motorsports",
+    "WWE": "wwe",
+    "Others": "other-sports",
+}
+
 logging.basicConfig(
     level=logging.DEBUG if DEBUG else logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -728,7 +747,6 @@ class VIPBox:
                         if attempt < MAX_RETRIES - 1:
                             time.sleep(1)
 
-            # SKIP kalau non-MPD
             if found_non_mpd and not stream_urls:
                 log.info(
                     f"    [SKIP] Non-MPD for {pldm}"
@@ -759,7 +777,6 @@ class VIPBox:
         cfg = self._parse_seckey_config(html)
         drm = None
 
-        # ── DRM dari SecKeyPlayerConfig ──
         if cfg:
             drm = self._get_drm(cfg)
             url_source = cfg.get("urlSource", "")
@@ -771,7 +788,6 @@ class VIPBox:
                     (url_source, pldm, drm)
                 )
 
-        # ── DRM dari KID/KEY di HTML ──
         if not drm:
             kid_m = re.search(
                 r'KID="([0-9a-f]{32})"', html
@@ -788,11 +804,9 @@ class VIPBox:
                     f"    [DRM] {drm[:20]}..."
                 )
 
-        # ── DRM dari clearkey di HTML/JSON ──
         if not drm:
             drm = self._get_drm_from_html(html)
 
-        # ── URL dari regex ──
         if not results:
             p1 = (
                 r'(https?://[^\s"\'<>\\]+'
@@ -805,7 +819,6 @@ class VIPBox:
                         (m, parsed.netloc or pldm, drm)
                     )
 
-        # ── URL dari window vars ──
         if not results:
             for u, d, d2 in \
                     self._extract_window_var_stream(
@@ -815,7 +828,6 @@ class VIPBox:
                     (u, d, d2 or drm)
                 )
 
-        # ── URL dari player config ──
         if not results:
             pcfg = self._find_player_config(html)
             if pcfg:
@@ -827,7 +839,6 @@ class VIPBox:
                         (u, d, d3 or drm)
                     )
 
-        # ── URL dari HTML quotes ──
         if not results:
             for u, d in \
                     self._extract_streams_from_html(
@@ -1194,7 +1205,7 @@ class VIPBox:
         unique.sort(key=sk)
         lines = ["#EXTM3U"]
         ua = HEADERS["User-Agent"]
-        fallback_url = "https://0.now1.tv/CC///CC.php"
+        fallback_url = "https://bhns.bhns.workers.dev/?url=https://0.now1.tv/CC///CC.php"
         resolved_count = 0
         total_videos = 0
         for e in unique:
@@ -1249,6 +1260,12 @@ class VIPBox:
                     resolved_count += 1
                 total_videos += 1
 
+                group_logo = (
+                    f"{STATIC_URL}/img/home/"
+                    f"{GROUP_TO_LOGO.get(e['group'], 'other-sports')}"
+                    f".webp"
+                )
+
                 lines.append(
                     f"#EXTVLCOPT:"
                     f"http-user-agent={ua}"
@@ -1282,7 +1299,7 @@ class VIPBox:
                     f'#EXTINF:-1 '
                     f'tvg-id="{e["group"].lower()}" '
                     f'tvg-name="{full_name}" '
-                    f'tvg-logo="{e["logo"]}" '
+                    f'tvg-logo="{group_logo}" '
                     f'group-title="'
                     f'{e["group"]}",'
                     f'{full_name}'
