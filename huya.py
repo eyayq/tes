@@ -19,7 +19,7 @@ STATIC_URL = "https://static.vipbox.ga"
 OUTPUT_FILE = "playlist.m3u"
 WIB = timezone(timedelta(hours=7))
 TIMEOUT = 30
-MAX_WORKERS = 5
+MAX_WORKERS = 10
 IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
@@ -1432,7 +1432,7 @@ class VIPBox:
         p1 = r'"(https?://[^"]+\.(?:m3u8|mpd|flv|ts)[^"]*)"'
         p2 = r"'(https?://[^']+\.(?:m3u8|mpd|flv|ts)[^']*)'"
         p3 = r'"(https?://[^"]*/live/[^"]+)"'
-        p4 = r"'(https?://[^']*/live/[^']+)'"
+        p4 = r"'(https?://[^']*/live/[^']+)"'"
         p5 = r'"(https?://[^"]*/hls/[^"]+)"'
         p6 = r'"(https?://[^"]*/stream/[^"]+)"'
         p7 = r'"(https?://[^"]*/vod/[^"]+)"'
@@ -1574,6 +1574,10 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
+                "gc": e.get("gc", ""),
+                "play": "", "pid": "6",
+                "csrf": "", "csrf_ip": "",
+                "expires": "", "sec_hash": "",
             }]
             return e
         e["videos"] = []
@@ -1600,6 +1604,15 @@ class VIPBox:
                         domain or params["pldm"],
                     "resolved_url": stream_url,
                     "drm_key": drm_key,
+                    "gc": params.get("gc", ""),
+                    "play": params.get("play", ""),
+                    "pid": params.get("pid", "6"),
+                    "csrf": params.get("csrf", ""),
+                    "csrf_ip": params.get("csrf_ip", ""),
+                    "expires":
+                        params.get("sec_expires", ""),
+                    "sec_hash":
+                        params.get("sec_hash", ""),
                 })
             time.sleep(REQUEST_DELAY)
         if not e["videos"]:
@@ -1608,6 +1621,10 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
+                "gc": e.get("gc", ""),
+                "play": "", "pid": "6",
+                "csrf": "", "csrf_ip": "",
+                "expires": "", "sec_hash": "",
             }]
         return e
 
@@ -1664,6 +1681,9 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
+                "gc": "", "play": "", "pid": "6",
+                "csrf": "", "csrf_ip": "",
+                "expires": "", "sec_hash": "",
             }])
             multi = len(videos) > 1
             for vi, v in enumerate(videos, 1):
@@ -1694,9 +1714,17 @@ class VIPBox:
                     resolved_count += 1
                 else:
                     q = urlencode({
-                        "url": resolved_url,
-                        "origin": origin,
-                        "referer": referrer,
+                        "pldm": domain,
+                        "gc": v.get("gc", ""),
+                        "play": v.get("play", ""),
+                        "pid": v.get("pid", "6"),
+                        "csrf": v.get("csrf", ""),
+                        "csrf_ip":
+                            v.get("csrf_ip", ""),
+                        "expires":
+                            v.get("expires", ""),
+                        "sec_hash":
+                            v.get("sec_hash", ""),
                     })
                     final_url = f"{PHP_URL}?{q}"
                     resolved_count += 1
@@ -1720,18 +1748,19 @@ class VIPBox:
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=dash"
                     )
-                elif ".m3u8" in url_lower:
-                    lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.manifest_type=hls"
-                    )
                 elif "stream.php" in final_url:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=hls"
                     )
+                elif ".m3u8" in url_lower:
+                    lines.append(
+                        "#KODIPROP:inputstream"
+                        ".adaptive.manifest_type=hls"
+                    )
                 drm = v.get("drm_key")
-                if drm and ".mpd" not in url_lower:
+                if drm and ".mpd" not in url_lower \
+                        and "stream.php" not in final_url:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive"
@@ -1983,6 +2012,10 @@ class VIPBox:
                             f"{BASE_URL}"
                             f"{e['live_uri']}",
                         "drm_key": None,
+                        "gc": e.get("gc", ""),
+                        "play": "", "pid": "6",
+                        "csrf": "", "csrf_ip": "",
+                        "expires": "", "sec_hash": "",
                     }]
                     log.warning(f"    fail: {ex}")
         self.write_m3u(all_entries)
