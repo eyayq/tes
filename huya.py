@@ -19,7 +19,7 @@ STATIC_URL = "https://static.vipbox.ga"
 OUTPUT_FILE = "playlist.m3u"
 WIB = timezone(timedelta(hours=7))
 TIMEOUT = 30
-MAX_WORKERS = 5
+MAX_WORKERS = 10
 IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
@@ -493,7 +493,8 @@ class VIPBox:
                         "gc": "american-football",
                         "csrf": cfg.get("csrf", ""),
                         "csrf_ip": cfg.get("csrf_ip", ""),
-                        "sec_expires": cfg.get("sec_expires", ""),
+                        "sec_expires":
+                            cfg.get("sec_expires", ""),
                         "sec_hash": cfg.get("sec_hash", ""),
                         "_domain_only": True,
                     })
@@ -814,20 +815,59 @@ class VIPBox:
                 )
                 return url, pldm, None
 
-            drm_key = None
-            r_m3u8 = self._get_session().get(
-                m3u8_url,
-                headers={
-                    "Origin": f"https://{pldm}",
-                    "Referer": f"https://{pldm}/",
-                    "Accept": "*/*",
-                },
-                timeout=10,
+            h = {
+                "Origin": f"https://{pldm}",
+                "Referer": f"https://{pldm}/",
+                "Accept": "*/*",
+            }
+            r_play = self._get_session().get(
+                m3u8_url, headers=h, timeout=10
             )
-            if r_m3u8.status_code == 200:
+            if r_play.status_code != 200:
+                log.debug(f"    [PLAY] {r_play.status_code}")
+                return m3u8_url, pldm, None
+
+            final_url = m3u8_url
+            drm_key = None
+
+            if "#EXT-X-STREAM-INF" in r_play.text:
+                lines = r_play.text.splitlines()
+                best_bw = 0
+                best_uri = None
+                for i, line in enumerate(lines):
+                    if line.startswith("#EXT-X-STREAM-INF"):
+                        bw_m = re.search(
+                            r'BANDWIDTH=(\d+)', line
+                        )
+                        bw = int(bw_m.group(1)) if bw_m else 0
+                        if bw > best_bw:
+                            best_bw = bw
+                            if i + 1 < len(lines):
+                                best_uri = lines[i + 1].strip()
+                if best_uri:
+                    if best_uri.startswith("http"):
+                        final_url = best_uri
+                    else:
+                        p = urlparse(m3u8_url)
+                        base = f"{p.scheme}://{p.netloc}"
+                        if best_uri.startswith("/"):
+                            final_url = base + best_uri
+                        else:
+                            path = p.path.rsplit("/", 1)[0]
+                            final_url = f"{base}{path}/{best_uri}"
+                    log.info(
+                        f"    [MASTER] bw={best_bw} "
+                        f"{final_url[:80]}"
+                    )
+
+            r_master = self._get_session().get(
+                final_url, headers=h, timeout=10
+            )
+            if r_master.status_code == 200:
                 m = re.search(
-                    r'#EXT-X-KEY:METHOD=AES-128,URI="([^"]+)"',
-                    r_m3u8.text
+                    r'#EXT-X-KEY:METHOD=AES-128'
+                    r',URI="([^"]+)"',
+                    r_master.text
                 )
                 if m:
                     key_uri = m.group(1)
@@ -843,11 +883,7 @@ class VIPBox:
                     )
                     if kid:
                         r_key = self._get_session().get(
-                            key_uri,
-                            headers={
-                                "Origin": f"https://{pldm}",
-                                "Referer": f"https://{pldm}/",
-                            },
+                            key_uri, headers=h,
                             timeout=10,
                         )
                         if (r_key.status_code == 200
@@ -858,7 +894,7 @@ class VIPBox:
                                 f"    [DRM] "
                                 f"{kid}:{key_hex[:8]}..."
                             )
-            return m3u8_url, pldm, drm_key
+            return final_url, pldm, drm_key
         except Exception as ex:
             log.debug(f"    [RESOLVE] fail: {ex}")
             return url, pldm, None
