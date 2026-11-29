@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VIPBox M3U Generator v10.4"""
+"""VIPBox M3U Generator v10.5"""
 
 from curl_cffi import requests as cffi_requests
 import re, json, base64, logging, time, threading, os, sys
@@ -19,7 +19,7 @@ STATIC_URL = "https://static.vipbox.ga"
 OUTPUT_FILE = "playlist.m3u"
 WIB = timezone(timedelta(hours=7))
 TIMEOUT = 30
-MAX_WORKERS = 10
+MAX_WORKERS = 5
 IMPERSONATE = "chrome"
 MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
@@ -1574,10 +1574,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": e.get("gc", ""),
-                "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }]
             return e
         e["videos"] = []
@@ -1604,15 +1600,6 @@ class VIPBox:
                         domain or params["pldm"],
                     "resolved_url": stream_url,
                     "drm_key": drm_key,
-                    "gc": params.get("gc", ""),
-                    "play": params.get("play", ""),
-                    "pid": params.get("pid", "6"),
-                    "csrf": params.get("csrf", ""),
-                    "csrf_ip": params.get("csrf_ip", ""),
-                    "expires":
-                        params.get("sec_expires", ""),
-                    "sec_hash":
-                        params.get("sec_hash", ""),
                 })
             time.sleep(REQUEST_DELAY)
         if not e["videos"]:
@@ -1621,10 +1608,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": e.get("gc", ""),
-                "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }]
         return e
 
@@ -1681,9 +1664,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": "", "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }])
             multi = len(videos) > 1
             for vi, v in enumerate(videos, 1):
@@ -1707,27 +1687,16 @@ class VIPBox:
                     f"{BASE_URL}{e['live_uri']}"
                 )
 
-                # ── Determine final URL ──
                 if not_started or "vipbox.ga" in domain:
                     final_url = fallback_url
                 elif ".mpd" in resolved_url.lower():
-                    # MPD: direct URL (no PHP proxy)
                     final_url = resolved_url
                     resolved_count += 1
                 else:
-                    # HLS: use PHP proxy endpoint
                     q = urlencode({
-                        "pldm": domain,
-                        "gc": v.get("gc", ""),
-                        "play": v.get("play", ""),
-                        "pid": v.get("pid", "6"),
-                        "csrf": v.get("csrf", ""),
-                        "csrf_ip":
-                            v.get("csrf_ip", ""),
-                        "expires":
-                            v.get("expires", ""),
-                        "sec_hash":
-                            v.get("sec_hash", ""),
+                        "url": resolved_url,
+                        "origin": origin,
+                        "referer": referrer,
                     })
                     final_url = f"{PHP_URL}?{q}"
                     resolved_count += 1
@@ -1963,7 +1932,7 @@ class VIPBox:
             self.debug_single()
             return
         log.info("=" * 50)
-        log.info("  VIPBox M3U Generator v10.4")
+        log.info("  VIPBox M3U Generator v10.5")
         log.info(
             f"  Target : {BASE_URL}"
             f"/livenow-schedule"
@@ -2014,10 +1983,6 @@ class VIPBox:
                             f"{BASE_URL}"
                             f"{e['live_uri']}",
                         "drm_key": None,
-                        "gc": e.get("gc", ""),
-                        "play": "", "pid": "6",
-                        "csrf": "", "csrf_ip": "",
-                        "expires": "", "sec_hash": "",
                     }]
                     log.warning(f"    fail: {ex}")
         self.write_m3u(all_entries)
