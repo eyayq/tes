@@ -1,142 +1,60 @@
 #EXTM3U
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://fallafar.me
-#EXTVLCOPT:http-referrer=https://fallafar.me/
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b5a0605cfab749ab94f9a4c68ebc9095:63d5fea6f896f57cdec5d999d2ba937a
+#KODIPROP:inputstream.adaptive.license_key=ff17c37a831d4c0f97109f54d94e14cc:007e74ad9ec6837b5d7238d326837457
 #EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 [HD] | Video 1 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 [HD] | Video 1 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=fallafar.me&gc=rugby&play=rug15&pid=5&csrf=OGJmZThmYzRlNjEzZWY1NWFmYTdiYTk1YTFjODk0NTc0NmY3YWI2ZTM0ODRiMzBmMWM0ZDJlYzFiYzE1MjIwOQ.MTc5NTk0NDI3NQ.ZDY0NzMxYmYxODJjYmE3ZTU1NWJmODRhN2I3ZDVhZGYyYjMxYmNkNjRhNmUwZTc3MDFiY2M2MTNhYzBhY2VhNg&csrf_ip=eKqftgvkKg33Im9PJel7d%2BE3pEI8OSdVIBA4zbauBSDQ%2FoABwB7uebWJcRzmEzsh1QyHCvlluYUEuNZH7UdSPrqKyV3wu%2FZ2sPpOxdUWsP%2FKFrcNISLQPa7MHEYeIwyzHA%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a3.rusfish.space%2Fpavel%2Fralawemokilico9a9iji%2Fmaster.m3u8%3Fssid%3Dsv2.1795955788.f5b142b621384ad18e0102b333003fbbdc7098f5f5cd368a642a286c0f466ac3%26session_id%3D9be172083231f10079c498dfb66ed1a8%26u_id%3Dstlan-03855de3ee1a06e82560ecb9f155c47b5e49ede7666e800437b12e5b9e3af716&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://lonpapil.eu
-#EXTVLCOPT:http-referrer=https://lonpapil.eu/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=lonpapil.eu&gc=rugby&play=rug15&pid=5&csrf=NzZjNWIwN2E3YmI3NjEzYzczY2Q2ODcyMDMyZmNlOTc1MTg1NTU1MGRlOTFjMzEwN2I0YTc5MzI1M2NmMzhiNw.MTc5NTk0NDI3NQ.YjY4Y2QzMzc0MjExYWI2MTBhZTY0NDM4NDNjZGJhYTdmOWVlN2Q1OWU4YmM2YTU0ZGQ5ZTc0OWFjNGQ0NWZkNQ&csrf_ip=HyPt7bcIsqb3%2F3fDjQXCnYXgzhrJtmwicn8h6y9%2F4NrixeTI6rJO31cI9Z46zV3MQa3DMkejzP6SWqks1mI3bKakpKD10n7gFF%2Ft5d%2FyXGBfoofl%2BOWhiBwxnaUZ%2Fu55mA%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://dervlin.me
-#EXTVLCOPT:http-referrer=https://dervlin.me/
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b5a0605cfab749ab94f9a4c68ebc9095:63d5fea6f896f57cdec5d999d2ba937a
+#KODIPROP:inputstream.adaptive.license_key=ff17c37a831d4c0f97109f54d94e14cc:007e74ad9ec6837b5d7238d326837457
+#EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.rusfish.space%2Fpavel%2Fralawemokilico9a9iji%2Fmaster.m3u8%3Fu_id%3Dstlev-9a3ed42f2201b5e2106cbbc508657d2991b935315d0d4d32ff24fe5e411e13b0%26ssid%3Dsv2.1795955791.b356ee14857a44e1efb7456b7b0a59a3ba58b4636064dd14a4fed37a876c6198%26session_id%3D5825d0e55a997a60f13a45a46bc6fcc2&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=ff17c37a831d4c0f97109f54d94e14cc:007e74ad9ec6837b5d7238d326837457
 #EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 [HD] | Video 1 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 [HD] | Video 1 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=dervlin.me&gc=rugby&play=rug15&pid=5&csrf=ZDIzZjU5ZWY2NTJhMzEyMjFhZGE2YmRmMzdmY2E2MzY5OGFhMzQxMmY2MDdiYjE0ZjE2YTExYWE3NDc0YTBlNA.MTc5NTk0NDI3NQ.NjYxOTAyZmQ3YTIyYzgyMmQ2Nzc1YmI4ZmJjMjg0MWI3OTUxMzRmOGI2M2ZkYzMxMjczODcwMjRlNTczMWVmMA&csrf_ip=T1hzftUYkqS9VyhkJfolU8%2BndlPwDSB%2FhnurdVm550N8gtH%2FJ%2FhTBZEf%2FtqJxWLnf4tW2idWWJfsW36J3iZr%2F1zjUm9TdCQZpwdxYsyjEyRYEXIsp3fhaN6ikbhSEtRmeg%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a3.rusfish.space%2Fpavel%2Fralawemokilico9a9iji%2Fmaster.m3u8%3Fssid%3Dsv2.1795955788.f5b142b621384ad18e0102b333003fbbdc7098f5f5cd368a642a286c0f466ac3%26session_id%3D9be172083231f10079c498dfb66ed1a8%26u_id%3Dstlan-03855de3ee1a06e82560ecb9f155c47b5e49ede7666e800437b12e5b9e3af716&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://lonpapil.eu
-#EXTVLCOPT:http-referrer=https://lonpapil.eu/
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=3ab5bf6570d6426b90b48372804bca2a:9380f2306ce46d991012953b89d6f54b
 #EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 [HD] | Video 2 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=lonpapil.eu&gc=rugby&play=rug16&pid=5&csrf=Y2U1MzUwMWZiZjViMWM3YzVkY2VjNzFhZWM1YzY5ZmRkMjM3OTZhYmZiMDQ3OGJlYzJiZjYzMmRjYmY3ZDhmNA.MTc5NTk0NDI3NQ.MmM3NDNkMjliYTUxMzEyNzZjMjlhNzQ4ZGYyYjhlZGNjYWQ4ZjMzMDYzMzRjNmM1ZWYzNzhlOWYwY2RlNGJkMg&csrf_ip=pcR0esdyqu4f71afZyExtZRZAHrnrEWZvtZfuVE7XiCISHbsHaokqtFC9ka0IPFdwdKnGZhPShvTokrAQi6fMg5pYHi8J2nD2pyB1q3flUPLutvAgvTfXWaP654HSewtJg%3D%3D&expires=1795944275&sec_hash=19dP_FKlz4AqGOvidEhHHQ
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a3.ragice.autos%2Fpavel%2Fzumewahime2i3ize6i6u%2Fmaster.m3u8%3Fssid%3Dsv2.1795955791.ff4db8efa45a8c3c42bcb7ce03e2c07277fbc42223f12179aecfbc2fe7e173ae%26session_id%3D05bba8741821150085ececac5c75c82f%26u_id%3Dstlan-67f7751c16960d0fcbb5964e04b9f2514bf6426689fbee652a4c93cca6b3fa5c&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b5a0605cfab749ab94f9a4c68ebc9095:63d5fea6f896f57cdec5d999d2ba937a
+#KODIPROP:inputstream.adaptive.license_key=ff17c37a831d4c0f97109f54d94e14cc:007e74ad9ec6837b5d7238d326837457
+#EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 | 29-11-2026 13:40 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a3.rusfish.space%2Fpavel%2Fralawemokilico9a9iji%2Fmaster.m3u8%3Fssid%3Dsv2.1795955788.f5b142b621384ad18e0102b333003fbbdc7098f5f5cd368a642a286c0f466ac3%26session_id%3D9be172083231f10079c498dfb66ed1a8%26u_id%3Dstlan-03855de3ee1a06e82560ecb9f155c47b5e49ede7666e800437b12e5b9e3af716&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=ff17c37a831d4c0f97109f54d94e14cc:007e74ad9ec6837b5d7238d326837457
 #EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 | Video 1 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 | Video 1 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=rugby&play=rug15&pid=5&csrf=NjQ4MmRhYTA1ZGE5ZDNjMGUzZDdmMDQ4YTM1YWE3Yzc3MDVjNmQzODJiY2JjM2Y2N2UxZjU1OWRiYzcyMTQ3MA.MTc5NTk0NDI3NQ.ZjQzOTZiZGZlMmQ3NjhjMWE5MmU0NWFjZTU0ZDNmMDhmMmY5Y2IwNjhmYWYzMWJmOTZmYTM3NzdhMGQxMTQ1Ng&csrf_ip=BVbrl6kUeMBkHM0jaKQ2oZYxagooVaFh0tS5ydSytA5D%2BUiSlQ3c%2BJa5S9PYZt1eC95Mzm7alpNssk6TjjqSZj3uSzOZ3FYk6MP46jfXpIgHvbjnmhfnZib%2F0dluNFaSRw%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a3.rusfish.space%2Fpavel%2Fralawemokilico9a9iji%2Fmaster.m3u8%3Fssid%3Dsv2.1795955788.f5b142b621384ad18e0102b333003fbbdc7098f5f5cd368a642a286c0f466ac3%26session_id%3D9be172083231f10079c498dfb66ed1a8%26u_id%3Dstlan-03855de3ee1a06e82560ecb9f155c47b5e49ede7666e800437b12e5b9e3af716&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://ninguno.cc
 #EXTVLCOPT:http-referrer=https://ninguno.cc/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=8dd8e3508c094281a580902f0df32449:09d43f0f47239ca7309cb1eca35d5916
 #EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 | Video 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 | Video 2 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=ninguno.cc&gc=rugby&play=rug15&pid=1&csrf=ODNlYWRjODVmOGQ3MWY3NmI1NDI2NjI4NWY3NTMwMDg5NDQyYjJlNGFhYWY4MWFhNDU5MWM2NjJkMzg2YWRhNw.MTc5NTk0NDI3NQ.MzM1ZTNkZjJiZGNmMjQzNmVmYTliODRhMjUzYzExNTRhNDA0OTRmZDYzYzIxYWNmNzIyYWYzMTRmMmZhZTJlNQ&csrf_ip=Wk8QFnLM9h6Ij8ygnQR%2F8l%2Fxj9jl5dkwdbkUInF78W0reyn9FFOY2Tp1tk2TTesEOXznHA8kWAAY4JTnvpCzzo0fYLS0ActUZsB6c8EzVnBRwQXtajIsRlaOasXw5OJRcQ%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b5a0605cfab749ab94f9a4c68ebc9095:63d5fea6f896f57cdec5d999d2ba937a
-#EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 | Video 1 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 | Video 1 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=rugby&play=rug15&pid=5&csrf=YzI0ZmIyMjQxMzNjOWViN2NjYTk0Njc3ZjdmY2E4MzkwMzAzNjQ2ZDIyYzFmM2M5OWM1ZDI2ZTJjY2E4MGQ4Ng.MTc5NTk0NDI3NQ.ZmFjNjM3NGIyYWNlZWI4Y2EyZWViMmYzMzE0YjNmYmQyNTcyNDNjZmUzOGJiODI4NTljMzYxYmY1ZGNiYWUwNg&csrf_ip=zw8Ko6P%2FlT8mD3mhfjdKkXSxz%2FwzlJXyQT1qFUqE%2FWnPSqJ7hdQP8TR%2BwJiuLG9UmwlFT27Mvt8ZAEhQbz1FkbIv29J6XI7CvsLP7OKS%2B6FpalQjbXoEkL6pvVgIAVWM6Q%3D%3D&expires=1795944275&sec_hash=22gILrVLB4HEHG66w88pbg
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="rugby" tvg-name="LIVE | SVNS: Dubai Day 2 | Video 2 | 29-11-2026 13:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/rugby.webp" group-title="Rugby",LIVE | SVNS: Dubai Day 2 | Video 2 | 29-11-2026 13:40 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=rugby&play=rug16&pid=1&csrf=ZmEyMGI3NDVlZDhjMTg0YzU5NjkzZmZhNzM4NDg5MTgxMjAyMzRiZTc0Y2Y1M2Y0YjQzNTJmYzBhZWUxNmViMA.MTc5NTk0NDI3NQ.ODk2NjFlNjIzYmRmZGExYTJjOGJhMzY2ZGZmZjE0ZjIyNjZmZDIzYjkxM2ZjMzkyMDI3YTFhMTU4NzdiMTk5Mg&csrf_ip=TeMyPlKToGKoVuIirwT%2BG9T5%2B6ryeuqlGzeJG5fEreWGyWD72XUPywLHXig2toWhQHAj4JPuhzxYPEx3zhr8y%2BlSYkZgnkS%2F0qWgH25ZTRbAuhvmzooavHuedHY6CwBcRg%3D%3D&expires=1795944275&sec_hash=19dP_FKlz4AqGOvidEhHHQ
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://dervlin.me
-#EXTVLCOPT:http-referrer=https://dervlin.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b284874334814b269a351d14bd30cbe8:e121b6b8de5d859daf6bfb6d8e161b9d
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Incheon vs Gangwon [HD] | Video 1 | 29-11-2026 14:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",LIVE | Incheon vs Gangwon [HD] | Video 1 | 29-11-2026 14:30 WIB
-https://exsample.d-n-s.name/stream.php?pldm=dervlin.me&gc=football&play=st5&pid=5&csrf=MGU4MjQ2OTMzZTFmNzA1MDhiMzIzZmVjZTk4NDYwMTI0MTdjYzNlOWUzM2EzNDcwYjJlY2RlOGUwODE2NzU4MQ.MTc5NTk0NDI3NQ.ZTk4ODdlODdkZjkxNjU5YWU3MmRhNTk3MzhjMzE4YmI0MDhjYjVmZTZlYTdiYWRhOWJkZGRkZDhjYzNkMWI3MQ&csrf_ip=MSUm6HxCGlP8YoCp3z9pISdYcpTddOD5aM0BpBAqNr3lgpxH9FxyNHpiFrMvY5SLfX%2BvwjpyrRg16mN2EnD9%2ByhjOMAv1iWk%2F1WJaRIWgizwOk39PVoi94%2B1u3G%2Fie9ylw%3D%3D&expires=1795944275&sec_hash=WsgUidkXEaNvKkMIAwTa-A
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://lonpapil.eu
-#EXTVLCOPT:http-referrer=https://lonpapil.eu/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Incheon vs Gangwon [HD] | Video 2 | 29-11-2026 14:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",LIVE | Incheon vs Gangwon [HD] | Video 2 | 29-11-2026 14:30 WIB
-https://exsample.d-n-s.name/stream.php?pldm=lonpapil.eu&gc=football&play=st5&pid=5&csrf=NjliODA1ZDVkNGM0OThjMDI3YjQ2OGIzZmI0YzJlNjBmNzBkMjc5MDBhYTVkZTliMTFkYzc2ZWZjM2RiNzgzNg.MTc5NTk0NDI3NQ.M2E2NGZhZTg3MzA2NGZlYTUzYTcwMjFmYmIzZjM0NDM2MDZmYmNlMmZlM2VlOGNlZjFmM2U1YzM1MGYyNWYzYg&csrf_ip=8FFLLIk7ISi7R8%2Bhgs4cu10HS2mfBNFsSdU9ZWLrROvWAnTEYlOvNMnVI4IBk%2B5MZjcSgxqyYW7Kk7pc%2B9V7zkSriGDGLmDsh6LGjn5fan2n9H%2F3wn3qFNgGRJ2HW4T1uw%3D%3D&expires=1795944275&sec_hash=WsgUidkXEaNvKkMIAwTa-A
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://ninguno.cc
-#EXTVLCOPT:http-referrer=https://ninguno.cc/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b284874334814b269a351d14bd30cbe8:e121b6b8de5d859daf6bfb6d8e161b9d
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Incheon vs Gangwon | Video 1 | 29-11-2026 14:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",LIVE | Incheon vs Gangwon | Video 1 | 29-11-2026 14:30 WIB
-https://exsample.d-n-s.name/stream.php?pldm=ninguno.cc&gc=football&play=st5&pid=5&csrf=ZjYwMmI1MTdmODJkOTRjYWIyNzA3ZjIxOWNlNGMwMWU1YTg1NzUxZjI1NDBjNTYyYzFlZTVlMThmMWEwNWQ0Mw.MTc5NTk0NDI3NQ.YmJmZjhmNWJlNDMxNTY1NDA1MjllMzQ5YTgyZDBiMzE0MWY4ZmRlZjQ0MDM4N2VkZmRkNWU4MDUyNjkyNmI3OQ&csrf_ip=JGoXdBAtQTQGb4EUdwsJaD4%2B4AldOb9QY58qbVmYPBgcLhY%2BPO9%2BfbX2Y5j33yToSJo1MbRg%2Bre6MIhMq%2BOtkit9la0pY9gzHpPFYd03wDpk%2B8eeX5f1JFxiZsjxYX1v3A%3D%3D&expires=1795944275&sec_hash=WsgUidkXEaNvKkMIAwTa-A
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://fallafar.me
-#EXTVLCOPT:http-referrer=https://fallafar.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Incheon vs Gangwon | Video 2 | 29-11-2026 14:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Football",LIVE | Incheon vs Gangwon | Video 2 | 29-11-2026 14:30 WIB
-https://exsample.d-n-s.name/stream.php?pldm=fallafar.me&gc=football&play=st5&pid=1&csrf=ZmQwYjZhZTlhZDRjZjU4NGViMjE4YzEzMTMwYjg1YmM3NTY5OTUwYWM0MjVmMzk1Y2YyYWE0NDIwNGZiZmFjNA.MTc5NTk0NDI3NQ.ZTZlZWM3NjhiZWM3OTkxZTAwZGZhZDkwZWU1MWYyMjI5MDU0OWM3YzY4MDVjNmRlZjJjNjk2N2UyNzliMWNjOQ&csrf_ip=SPRfrHn5MYwwHyhhlinXMdrn63cF%2B6pEUvlp5kZUatdmRPM8D7REwk2775hNFkdzbDxb12baayuGIFqPlER7msPWDg3S9UPz2RcHruZ7PQ2edHG7fcfq8ZnGrMeDuxUdig%3D%3D&expires=1795944275&sec_hash=WsgUidkXEaNvKkMIAwTa-A
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://dervlin.me
-#EXTVLCOPT:http-referrer=https://dervlin.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b54a72d401684ef8885011f337f840ca:4f920ae26534ba79b9315db788e47a58
-#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | Video 1 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | Video 1 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=dervlin.me&gc=ice-hockey&play=bt394&pid=4&csrf=NTgyMjJiODU5NDUzZjVjMmIyNGRkZDgzZjg1MDgzNzgwZDBmZTMzYzBkZTQ0YThmNzQ5NWYyYWIyOTE0OTAxMw.MTc5NTk0NDI3NQ.MjFiMGVjZTBmODFiMDliNThmMmFmMmM3MzQxYmRkMjRlMTRjMmQ2NTBjOTEwMGFhYzA1ODlkMWU1OWJmOWUyZA&csrf_ip=eru4GH8ehEFkbVauJENipgkWrUSrCR7ghhN9shIFifuH%2Bn44oTIYlF1gc%2BjcrBVJhMX3N%2FGfqV6%2F68dNTO%2BicVXJPouy%2FgCG5T%2Bqb8aiHwtk4m5OOKb2ovI3oqkgtqS6vQ%3D%3D&expires=1795944275&sec_hash=NoXpytH6wROa2sdH4sETsw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://lonpapil.eu
-#EXTVLCOPT:http-referrer=https://lonpapil.eu/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | Video 2 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | Video 2 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=lonpapil.eu&gc=ice-hockey&play=bt394&pid=4&csrf=N2QwMjU0NmJiZjNmZWQzMGZkODEyZGY4NmIyODc4ZDlhYTZkNjNiMjcyZTk5ZDVlOWY1MWI2NzAyOWZlNWU2Zg.MTc5NTk0NDI3NQ.NzFhODJlOWNhMzQ5MDM1M2FmZmJmMDVjZDc0Y2I4NzllYjY4ZTMxM2EzZGUwNzE3YjFjYmQ4Nzg3Y2RkMmI1Zg&csrf_ip=4TXszZbXWts%2BfRKSST6u4GoA3kfrOrjGFDNoqgmmO6rWZBRKYICk7WRCkFEcU790R1dm3ECNVj8COZuUhGQxUAo4kmxLlAiu7RcqsSMITyLc1v2VxFR%2BhrhbNPpiqKh22Q%3D%3D&expires=1795944275&sec_hash=NoXpytH6wROa2sdH4sETsw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://ninguno.cc
-#EXTVLCOPT:http-referrer=https://ninguno.cc/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=b54a72d401684ef8885011f337f840ca:4f920ae26534ba79b9315db788e47a58
-#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krasnoyarskie Rysi vs Mamonty Yugry | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=ninguno.cc&gc=ice-hockey&play=bt394&pid=4&csrf=Yjg4M2M0ODQzNmU3NzJmM2MyYTY0OTE1MmY0MDBmYTMxOWJiNGVkOThhNjczODBkNWE3NjkzMzc5ZDA5MThhMw.MTc5NTk0NDI3NQ.NGIzN2M2YjAwMDhhZTkxNTc3ODI1Y2EzMmY5OTFlZDk5ZTdjODA4OTMyN2FiMzg3MTNmOGVlYzUwZTMyYTM4Yg&csrf_ip=5xh%2Flme7gjl2YwX8yLY27%2FItHUujzFFuBg7UBsV2ffMtJCeoR7fmU6gbu0Zp%2FdGlhKtvha4%2BAd41gxNeYFSRMUdfRJWporiUoH9vgc1pgltP6vF%2FrYLWCEQxOVraH46Nag%3D%3D&expires=1795944275&sec_hash=NoXpytH6wROa2sdH4sETsw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=5657f3575f3c406183865e712fd06b57:d86620e001fe834c4eafc39fc310bede
-#EXTINF:-1 tvg-id="afl" tvg-name="LIVE | Australian Rules: The W Debrief [HD] | Video 1 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="AFL",LIVE | Australian Rules: The W Debrief [HD] | Video 1 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=aussie-rules&play=afltv&pid=5&csrf=YzU5NmQzMTllMTBmNzllODE2NGM4MGY1MTlkN2VkOWNjYTg3MjYyZDM4YmNkYmZjMTEzM2YwOTE0NDAxNmQyZA.MTc5NTk0NDI3NQ.ZDVkZmZhMDY0OTYzYWZkNzkwY2M4Mzc4NTRjZDgwYjk2NmIzMmE1MGFmZjI4MmFiYzVkNDc0ZjUyMzRiYmFjMA&csrf_ip=LKKsYKZ9cvkbkhOEVp%2BJqMkKPvSMSkSIHlWkCZNTw5Q1XtSGe3ukfPLNsYSvBBTumkzpvZs3vHFDs%2BnnyAfdVVKrMFrA6LkpoR%2F9EzUPVBW%2BX%2B07%2F4vyMl7Z9PKFqjTU2Q%3D%3D&expires=1795944275&sec_hash=hc-E0PcP4MLM9nBq69LYcw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://ninguno.cc
-#EXTVLCOPT:http-referrer=https://ninguno.cc/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=5657f3575f3c406183865e712fd06b57:d86620e001fe834c4eafc39fc310bede
-#EXTINF:-1 tvg-id="afl" tvg-name="LIVE | Australian Rules: The W Debrief [HD] | Video 2 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="AFL",LIVE | Australian Rules: The W Debrief [HD] | Video 2 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=ninguno.cc&gc=aussie-rules&play=afltv&pid=5&csrf=YmU4OWRlODA2NmUwMjYwMDU5MDIzODhiZGM5OTU2MDQxNmY1YTU0YTkzNzNhYmI2ZmRmMTMzYzI4MmEwYTQ5ZA.MTc5NTk0NDI3NQ.NjM0ZjUzMTMwYTJkMDFmY2IwMDg5OTE2OTdmYWQ4N2IxZGIwMmI4NTYxNDBkZDdjNThlYzhmYzg1OWEwODFjMw&csrf_ip=dn%2B%2BtxK5qnDAuhxO%2FJPuq5yoxk5AJbiLVbFkO13dMXMB4%2BEycXy5Yz4MfkGNaAP0yJAuuisKsAfrc2mIOYQv7SpThBqNvTeZpCmlQH8w0uUSdqU9HScJVEqaghppDFUDKA%3D%3D&expires=1795944275&sec_hash=hc-E0PcP4MLM9nBq69LYcw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://dervlin.me
-#EXTVLCOPT:http-referrer=https://dervlin.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=5657f3575f3c406183865e712fd06b57:d86620e001fe834c4eafc39fc310bede
-#EXTINF:-1 tvg-id="afl" tvg-name="LIVE | Australian Rules: The W Debrief | Video 1 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="AFL",LIVE | Australian Rules: The W Debrief | Video 1 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=dervlin.me&gc=aussie-rules&play=afltv&pid=5&csrf=YjhmODZjOTA2MjkzOGY5MTc1NmQ1N2RkZjAyZjk1Yjk5NDg1OTJkMTY4OWFhNGU4MTBiOGI2Yjg1ZmYyZjg3ZQ.MTc5NTk0NDI3NQ.MDQ3OTlkNjg3ZDY3OWI5NTI4OTYxMTA3ZmU1Nzc3MGNkZTFlMGYxN2RjNDg1NDk4NWNhNzM4Y2MxN2ZmYWM2ZQ&csrf_ip=7HXyqGS86E2zDaff%2FaQVwtucLWqeeV5Qep%2FbpCqNbKPxlYXxbhq7NvbsGTL2TRJFgtbR%2Bh1BPAKzzGnf8%2BtKE%2BoiNZ5BS0fz8AZKNqCSXEURodnwMGw72TCQYgc0GjHhHw%3D%3D&expires=1795944275&sec_hash=hc-E0PcP4MLM9nBq69LYcw
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=5657f3575f3c406183865e712fd06b57:d86620e001fe834c4eafc39fc310bede
-#EXTINF:-1 tvg-id="afl" tvg-name="LIVE | Australian Rules: The W Debrief | Video 2 | 29-11-2026 15:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="AFL",LIVE | Australian Rules: The W Debrief | Video 2 | 29-11-2026 15:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=aussie-rules&play=afltv&pid=1&csrf=Yjc3N2VmMDkyNTNlMjczNTg1MjA1MTBiYzM4N2U3MjlhZjY3ODBiZDk3NjEwNTEzNGY1NzVhMmYyZGRkYWRlMw.MTc5NTk0NDI3NQ.ZDk4NzMzZjYzMTk4YzNlOGFlNTdkYjI1NWJlZTdiMzdjYWE2Y2JhOTM5Y2ZlMDJiNmZhOWM0OTIwZTAyZjY5Ng&csrf_ip=t7ZS61LZx3Vxk%2BSbGJ8qZaxKUkwgVedk7WLKo62cTbSQSpbNbh8ZNMB%2F9%2B3g2z9nRV6OvNAakQ2BLAVgMIleD1ABhnsSMOjzIVG9W0Bc03Wv%2B0G%2Fzjw9vvDoo5lEDkl4SA%3D%3D&expires=1795944275&sec_hash=hc-E0PcP4MLM9nBq69LYcw
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.owledge.cc%2Fpavel%2F6u3erofu40mere5ipuwu%2Fmaster.m3u8%3Fu_id%3Dstlev-ffda344a8652bbba28311aaa007e1465dbddd2c3fd630d1598a86c9e4de6beda%26ssid%3Dsv2.1795955791.b433a59a92617dfa9804cbe3c662f8a5741c0aa92473e50b1d00d7bff68e033e%26session_id%3D9eb862c198bf040555f75b0b14609fd5&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
@@ -228,59 +146,348 @@ https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1
 #EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: MotoGP Warm Up [Português] | 29-11-2026 15:40 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: MotoGP Warm Up [Português] | 29-11-2026 15:40 WIB
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines [HD] | Video 1 | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines [HD] | Video 1 | 29-11-2026 16:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=basketball&play=bak4&pid=5&csrf=N2E1ZTY5ODU4MGVlMjVjYjU4M2U4OTY5YTQ4OTJjNWE3ZTM1Nzk2YWViYTg0YTMwODNiMjJjNmUwYmJkYWUxMw.MTc5NTk0NDI4Mg.MjBhOGNhMzk0ZjhkODk2Yjg4MzE4YjgyOTIxMDFmNGQ5ZGVkOGU5Yzg2NWVjYjdhMGFmMjlkYTIyMWNiN2VhZg&csrf_ip=c%2BlKNn7aeCxXS4dLBJRsAS%2FW6K2Jza08JolVbZslZ0njXZRXtlfE8t%2B5PYpVGdGiLU38LT7qYFXc6xO6MHPuSvXPH97svZODzqIBGpft%2BXjYmD0bqkgf7pn2BmOZ6vwm1Q%3D%3D&expires=1795944282&sec_hash=hxmjKYK6xxGdungUV6RnkA
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://fallafar.me
 #EXTVLCOPT:http-referrer=https://fallafar.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines [HD] | Video 2 | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines [HD] | Video 2 | 29-11-2026 16:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=fallafar.me&gc=basketball&play=bak4&pid=5&csrf=ZmQwNDM1ZDJiMzI3Mzk4MmNlNDQ4NTUwODIzYzg3NzEwNjFlYTI5MWU2OWQ5NmM1NDlhMjMwODNmMjdiMDczYw.MTc5NTk0NDI4Mg.ZTQ5NzUwMjYwMWEwZWUwZDE3ZjViZjM3ZWQ0MjE0MWRiODExYjAzMDNiODA5MTI4Yzg3NTczZjViM2E3MmUzYw&csrf_ip=nKEH72QKQYaDy%2FyNlsrVHY1DJO4QQ%2B3%2Bpa1bg4Trv6P%2Fc7S0gUIn5gmj25NqVz1xN%2Flv2Xs%2BVVp6exs90Aygh27d6iBO%2BxpQ%2FKWH6ylqtdZaxD61b9fueDfKg6d%2BdxDZ%2Fg%3D%3D&expires=1795944282&sec_hash=hxmjKYK6xxGdungUV6RnkA
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://posamari.me
-#EXTVLCOPT:http-referrer=https://posamari.me/
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines | 29-11-2026 16:00 WIB
-https://exsample.d-n-s.name/stream.php?pldm=posamari.me&gc=basketball&play=bak4&pid=5&csrf=ZjkwZTUzNmU0ODkwMGUzOTM3NDc0NWEyMzRiMDJmYzg3ZWYxOThjYjUwNGNkY2I2ZGM2MzQ2MjRiNGNhZDZmZQ.MTc5NTk0NDI4Mg.N2EwNDg3MzEyMDU2NGQ5NWE5ZmFiN2M0NDZjMDJmMzE2OGNlNGM2YzNmY2I3N2Y5NzM2MTIwMDJiOWJiNjI5Zg&csrf_ip=hgB6Wa%2FgYSqWNnOLB8jYSFlc%2BnUuchHUZUNpRUbwveT6oxmG5OW9MXZY2ehEbossMP3TzQhdWGNvE9CKvqk1emltDJFIEMnLoTMWjAw7i765jFvzjEdFmEU1cjqS2%2FCaQg%3D%3D&expires=1795944282&sec_hash=hxmjKYK6xxGdungUV6RnkA
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=91f19b79f7624baf98420a15f887433b:243547c23c765b11c9268ec4676245db
+#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines [HD] | Video 1 | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines [HD] | Video 1 | 29-11-2026 16:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.mhys.ink%2Fpavel%2Fbip0si5unilu1asa6uwa%2Fmaster.m3u8%3Fu_id%3Dstlev-322ab90b45879983bb78dc415786f9255cf9fa845e95c8a1dce501252e9d1e6d%26ssid%3Dsv2.1795955796.a5c50444f28e4905dcddfe077c15a7ac3643c455e5c718612335110435bc5bbe%26session_id%3D641b25a5835a7b05332b432855923d30&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://dervlin.me
 #EXTVLCOPT:http-referrer=https://dervlin.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB
-https://exsample.d-n-s.name/stream.php?pldm=dervlin.me&gc=football&play=bt441&pid=4&csrf=MmZhZDNlMmZmM2U2YTEwMjUxZThiZjVlZWRhMGE2ZmRmNjU5NGQ5ZjRhM2U0ODNmNTdmMzNkMWE3YjRiMjExNQ.MTc5NTk0NDI4Mg.NjljNmIxNjhlOTU2MjNjYjA5NzcxMzMwMGEzMzBkMDA3MDRjNGYzOTdjNmY1ZTZlNTYyYmI4Yzk3NjNmMTUwZQ&csrf_ip=meAOZju5LYFvgyv5NeziGJDWliXC1D7W7bomHWJj5iD%2FEY80bBC83XJNgCkn3q5hpYLtaY39PKxXDyuCZfQfjJMAnGmYRkVa8Yyb3UxcRSav32d2C%2FuHhripZfNQgZKZhQ%3D%3D&expires=1795944282&sec_hash=BEAmRXxHDJlqWTnpIAAUew
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=91f19b79f7624baf98420a15f887433b:243547c23c765b11c9268ec4676245db
+#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines [HD] | Video 2 | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines [HD] | Video 2 | 29-11-2026 16:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.mhys.ink%2Fpavel%2Fbip0si5unilu1asa6uwa%2Fmaster.m3u8%3Fsession_id%3D6846a6d11d057c2d9c3c69d2084a21fa%26u_id%3Dstlev-32d194b621be34b09a0874b7be28a657456782a2ecf732935d6c25f16377da9d%26ssid%3Dsv2.1795955799.270846002c524be7d92e739ef6dd68b1177660ed5ccc20b907afc575ec269158&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://fallafar.me
 #EXTVLCOPT:http-referrer=https://fallafar.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB
-https://exsample.d-n-s.name/stream.php?pldm=fallafar.me&gc=football&play=bt441&pid=4&csrf=YzBlNjUzODYyYzNkOWQ2NTM5YjY2NWM0MGE3NGQzNWExZGY5OWIwZmM1ZWQzOTEwZTNhZDRmODk4MTAzYzMwOA.MTc5NTk0NDI4Mg.YzI5OGI2MGQ3YmFlODBmNTI4MmZiOTNiNzE4M2RjODZlMGMzYmVhMjZiOTYyMWFmYTcyYzJhMDRlOTE1M2M2Zg&csrf_ip=x%2FFk2xhWpUHat6Btm4C14hB1kZ5Xi3D5vKB3MFPnv0ZErhZim7%2Bka%2Be7w4G2SDnBNLcQ87twMJ7XXunC3R9aQOTECC3hUDajPmjdm5ksBlIZB2CsF4o%2Fe2%2BwrSwCvodAAQ%3D%3D&expires=1795944282&sec_hash=BEAmRXxHDJlqWTnpIAAUew
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=91f19b79f7624baf98420a15f887433b:243547c23c765b11c9268ec4676245db
+#EXTINF:-1 tvg-id="basketball" tvg-name="LIVE | Iran vs Philippines | 29-11-2026 16:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/basketball.webp" group-title="Basketball",LIVE | Iran vs Philippines | 29-11-2026 16:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.mhys.ink%2Fpavel%2Fbip0si5unilu1asa6uwa%2Fmaster.m3u8%3Fu_id%3Dstlev-322ab90b45879983bb78dc415786f9255cf9fa845e95c8a1dce501252e9d1e6d%26ssid%3Dsv2.1795955796.a5c50444f28e4905dcddfe077c15a7ac3643c455e5c718612335110435bc5bbe%26session_id%3D641b25a5835a7b05332b432855923d30&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://lonpapil.eu
 #EXTVLCOPT:http-referrer=https://lonpapil.eu/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bbfd14d5071d404f88c6887da9d16b3d:96fa1d1bbbae844c7d266a06396c13c1
 #EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB
-https://exsample.d-n-s.name/stream.php?pldm=lonpapil.eu&gc=football&play=bt441&pid=4&csrf=ZTc3NTg2NWRmZDE3Mjc5MDk0YzEyNzQxMzA2ZTFkYTAyNmI1MWU5MjliZWU0NjVhZjkzMTZiMjljMjM2ZGNlOQ.MTc5NTk0NDI4Mg.NTJlODE0YTE1MzY3MDM4N2E0MDk1NjRiZDllN2VmMWY0ZTA2MmQ4NTBjYTIyMTA4Y2FmOTQyZjJkNDQ5YjhhZA&csrf_ip=tRypQTKUPZauF2Zi%2BzmcV1ohL3lX3l9qeHh7Ss%2FuoLci7Wdm92HuVql43t%2BYUxKUDRoLki2AZ2OYPvqcmGWR5FQkNuNkrVjODlwNO2b8dUeEinu7r%2BrUADQ%2Bpfvc%2F77kiQ%3D%3D&expires=1795944282&sec_hash=BEAmRXxHDJlqWTnpIAAUew
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.owledge.cc%2Fpavel%2Fbadu5axokuyitawew0je%2Fmaster.m3u8%3Fu_id%3Dstlan-a574c41de81b6cde2a2b885e64ba5e36eb5616f638f158d1072fbf816f4ee1ce%26ssid%3Dsv2.1795955797.9ccd81c76e712dbb2fe3174fdc03edb7ee4a4e5ae358c1cf891e164ae0755056%26session_id%3D1e36b536c458cace1cc5cd9690af108d&origin=https%3A%2F%2Flonpapil.eu&referer=https%3A%2F%2Flonpapil.eu%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bbfd14d5071d404f88c6887da9d16b3d:96fa1d1bbbae844c7d266a06396c13c1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.owledge.cc%2Fpavel%2Fbadu5axokuyitawew0je%2Fmaster.m3u8%3Fsession_id%3D00548f5cb27059e9751d67981ab175cd%26u_id%3Dstlev-6dcd635b5bbc7b853df90cdf1950110c255bd140d9961a9a115457221236516f%26ssid%3Dsv2.1795955800.dcc31022b06cdb5889168b1d05a9b23d587c1bdd36b10f15045ec98da00094c3&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://lonpapil.eu
+#EXTVLCOPT:http-referrer=https://lonpapil.eu/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bbfd14d5071d404f88c6887da9d16b3d:96fa1d1bbbae844c7d266a06396c13c1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 1 | 29-11-2026 16:15 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.owledge.cc%2Fpavel%2Fbadu5axokuyitawew0je%2Fmaster.m3u8%3Fu_id%3Dstlan-a574c41de81b6cde2a2b885e64ba5e36eb5616f638f158d1072fbf816f4ee1ce%26ssid%3Dsv2.1795955797.9ccd81c76e712dbb2fe3174fdc03edb7ee4a4e5ae358c1cf891e164ae0755056%26session_id%3D1e36b536c458cace1cc5cd9690af108d&origin=https%3A%2F%2Flonpapil.eu&referer=https%3A%2F%2Flonpapil.eu%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bbfd14d5071d404f88c6887da9d16b3d:96fa1d1bbbae844c7d266a06396c13c1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.ragice.autos%2Fpavel%2Fbadu5axokuyitawew0je%2Fmaster.m3u8%3Fu_id%3Dstlev-26096afe98707fc7446dc49daf5e3ee3b7e0e84f959c2401e889532a6f6726c1%26ssid%3Dsv2.1795955799.273442e06f65794788db2c7bbf54285c18f8d536b929b0fc95fdaadd14277692%26session_id%3Da6a317f44c5b4a7f821080d14b7e41ba&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://lonpapil.eu
+#EXTVLCOPT:http-referrer=https://lonpapil.eu/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=f9b6790d3cf74bc0a9cad8203c2caa85:58e4f1e3502ddc8f810c946d197522d1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Hertha Wels vs Floridsdorfer AC | Video 1 | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",LIVE | Hertha Wels vs Floridsdorfer AC | Video 1 | 29-11-2026 16:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.mhys.ink%2Fpavel%2Fvu4ino7ukemomecewaji%2Fmaster.m3u8%3Fsession_id%3Dd9df44f5e963eb6aa3a8c4003edcd31e%26u_id%3Dstlev-65bb5290ecbbc4a8b818f4ef003de6265323382fa3f641871341fca569cd97f4%26ssid%3Dsv2.1795955796.c650d3fcaabc8082e349ed1121492c6a4491ebc444e60aa1528652616a65130c&origin=https%3A%2F%2Flonpapil.eu&referer=https%3A%2F%2Flonpapil.eu%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-origin=https://fallafar.me
 #EXTVLCOPT:http-referrer=https://fallafar.me/
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Slavia Prague B vs FK Ceska Lipa | Video 2 | 29-11-2026 16:15 WIB
-https://exsample.d-n-s.name/stream.php?pldm=fallafar.me&gc=football&play=bt441&pid=3&csrf=OTdlYTkwNmVmYTEzY2E4MGU3MDE2ZTM5MDRkNWEyOTZmNjBjYTkxZGExMThlMThlMzNiN2Y3MGYwMzQxZWE3Nw.MTc5NTk0NDI4Mg.OTEyOWI5NGI1OWNkOWMxNjlmZWIxYjY3YTQxYWM5YTQ4MWFmNjQ1ZmY5YTRmMGUyZGRkYWFlOWFiOGIwYjgyOQ&csrf_ip=miF8vVp4iebq%2FNHznJrLOeGj5lbs7Lmzx4Q%2BzYFHlNYgCpusnY7iFrhkxtJ3U9SPPnX9kjr5O%2BJD3ZkDYvsol7XWSrOM9ySoPCAauqi6jezscJ7g2Wgm2HB%2BnfPcolWGNA%3D%3D&expires=1795944282&sec_hash=BEAmRXxHDJlqWTnpIAAUew
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=f9b6790d3cf74bc0a9cad8203c2caa85:58e4f1e3502ddc8f810c946d197522d1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Hertha Wels vs Floridsdorfer AC | Video 2 | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",LIVE | Hertha Wels vs Floridsdorfer AC | Video 2 | 29-11-2026 16:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c11.owledge.cc%2Fpavel%2Fvu4ino7ukemomecewaji%2Fmaster.m3u8%3Fu_id%3Dstlan-9ff44de090655e74928086e18795237c167ce5866335c03268470f53e1b75d1c%26ssid%3Dsv2.1795955799.75693ba2d0219eb29ba626fdacebd6cdf0f43edd2e8be67d63619d6fd444fc00%26session_id%3Da05810c4ac0bb7840eb1679aae2cb22b&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://vipbox.ga
-#EXTVLCOPT:http-referrer=https://vipbox.ga/
-#EXTINF:-1 tvg-id="football" tvg-name="UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTVLCOPT:http-origin=https://lonpapil.eu
+#EXTVLCOPT:http-referrer=https://lonpapil.eu/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=f9b6790d3cf74bc0a9cad8203c2caa85:58e4f1e3502ddc8f810c946d197522d1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Hertha Wels vs Floridsdorfer AC | Video 1 | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",LIVE | Hertha Wels vs Floridsdorfer AC | Video 1 | 29-11-2026 16:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.mhys.ink%2Fpavel%2Fvu4ino7ukemomecewaji%2Fmaster.m3u8%3Fsession_id%3Dd9df44f5e963eb6aa3a8c4003edcd31e%26u_id%3Dstlev-65bb5290ecbbc4a8b818f4ef003de6265323382fa3f641871341fca569cd97f4%26ssid%3Dsv2.1795955796.c650d3fcaabc8082e349ed1121492c6a4491ebc444e60aa1528652616a65130c&origin=https%3A%2F%2Flonpapil.eu&referer=https%3A%2F%2Flonpapil.eu%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://vipbox.ga
-#EXTVLCOPT:http-referrer=https://vipbox.ga/
-#EXTINF:-1 tvg-id="football" tvg-name="UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTVLCOPT:http-origin=https://fallafar.me
+#EXTVLCOPT:http-referrer=https://fallafar.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=f9b6790d3cf74bc0a9cad8203c2caa85:58e4f1e3502ddc8f810c946d197522d1
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Hertha Wels vs Floridsdorfer AC | Video 2 | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",LIVE | Hertha Wels vs Floridsdorfer AC | Video 2 | 29-11-2026 16:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c11.owledge.cc%2Fpavel%2Fvu4ino7ukemomecewaji%2Fmaster.m3u8%3Fu_id%3Dstlan-9ff44de090655e74928086e18795237c167ce5866335c03268470f53e1b75d1c%26ssid%3Dsv2.1795955799.75693ba2d0219eb29ba626fdacebd6cdf0f43edd2e8be67d63619d6fd444fc00%26session_id%3Da05810c4ac0bb7840eb1679aae2cb22b&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-origin=https://vipbox.ga
-#EXTVLCOPT:http-referrer=https://vipbox.ga/
-#EXTINF:-1 tvg-id="football" tvg-name="UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/austria.webp" group-title="Football",UPCOMING | Hertha Wels vs Floridsdorfer AC | 29-11-2026 16:30 WIB
-https://0.now1.tv/CC///CC.php
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=c70f719a486c4049913b89c8bab34c47:55a40dd8307bf2af1cb1fc12e8759484
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Orenburg vs Rodina Moscow | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Orenburg vs Rodina Moscow | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-a1.mhys.ink%2Fpavel%2Fd06e7ixexigupekoc0we%2Fmaster.m3u8%3Fssid%3Dsv2.1795955802.8ff771a0bd53d268132de7df37ed6591d727053653d356eea492b2630a83840a%26session_id%3Daa8e80136960327e709fc2a5a70becb3%26u_id%3Dstlan-5ad87a9dc78d988db819f6f5504e6fd2aad06024f4da9e2da64aa5e8364b1036&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Orenburg vs Rodina Moscow | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Orenburg vs Rodina Moscow | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.ragice.autos%2Fpavel%2Fd06e7ixexigupekoc0we%2F1795955804%2Fsv2.45c439a4d97e43a66e0931a3e5008454ae269a2d0abe06a68b5261141bdb543d%2Fcfe1454497452a50f03a8df03dfde8a6%2Fmanifest.ts%3Fu_id%3Dstlev-9b9e51451487296dd92ce53ab43ba025195db55ed9b9baced0f60e3f27eb2b85&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Orenburg vs Rodina Moscow | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Football",LIVE | Orenburg vs Rodina Moscow | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c5.ragice.autos%2Fpavel%2Fd06e7ixexigupekoc0we%2F1795955801%2Fsv2.9c72c1631f43d47def88958cd9c150e5af5bee828bd4e63e7529f9bdce184345%2Fabc1d5c9056e3beab5a57267cb9a3855%2Fmanifest.ts%3Fu_id%3Dstlan-9183caa2ac73dfc2516e49595219baf987bc213cdb134688c2500117133ab430&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Español] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Español] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Français] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Français] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Italiano] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Italiano] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Português] [HD] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Português] [HD] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Español] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Español] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Deutsch] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Français] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Français] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Italiano] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Italiano] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
+#EXTVLCOPT:http-referrer=https://otte.cache.aiv-cdn.net/
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#EXTINF:-1 tvg-id="motorsports" tvg-name="LIVE | MotoGP Valencia GP: Moto3 Race [Português] | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/motorsports.webp" group-title="Motorsports",LIVE | MotoGP Valencia GP: Moto3 Race [Português] | 29-11-2026 17:00 WIB
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Molodechno vs Lida | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Molodechno vs Lida | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.rusfish.space%2Fpavel%2Fre50li8e908ino10diga%2F1795955807%2Fsv2.55b866a16f4442b09a60593d1e6ee66da9ed585201df2359f4c450058df500da%2Fef47782a25a116eed86f89ba53350242%2Fmanifest.ts%3Fu_id%3Dstlev-f5050cb566f1079c5b4c050d8d08a9003a8a9a655b97a26bc3e305bf3844ca73&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://lonpapil.eu
+#EXTVLCOPT:http-referrer=https://lonpapil.eu/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Molodechno vs Lida | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Molodechno vs Lida | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.owledge.cc%2Fpavel%2Fre50li8e908ino10diga%2F1795955809%2Fsv2.a5db1e8a518781a0ace097fce5834aa84866cd84d966fa8cf6c6eb0e5afc648b%2F7c0d1cd26d04a321aa9be22169dc78a2%2Fmanifest.ts%3Fu_id%3Dstlev-fbb158b6460ff9954752c11fdd355f352697b61d06ee6d77aff391f9159f6f45&origin=https%3A%2F%2Flonpapil.eu&referer=https%3A%2F%2Flonpapil.eu%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Molodechno vs Lida | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Molodechno vs Lida | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.rusfish.space%2Fpavel%2Fre50li8e908ino10diga%2F1795955807%2Fsv2.55b866a16f4442b09a60593d1e6ee66da9ed585201df2359f4c450058df500da%2Fef47782a25a116eed86f89ba53350242%2Fmanifest.ts%3Fu_id%3Dstlev-f5050cb566f1079c5b4c050d8d08a9003a8a9a655b97a26bc3e305bf3844ca73&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krylya Sovetov vs MHC Spartak MAH | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krylya Sovetov vs MHC Spartak MAH | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fci9ibu1ivarebuja7ico%2F1795955807%2Fsv2.746f0436a475a1fd62400b77446bc5faa3eb5c8fc957211b8e56de1cae9a062e%2F4e2efc8761d4e4222355d9aa4023723f%2Fmanifest.ts%3Fu_id%3Dstlev-1551e85fe6a28402685c03d06e89dbb1b8144a73ef8f0a6da0ae6569dd5799ca&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krylya Sovetov vs MHC Spartak MAH | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krylya Sovetov vs MHC Spartak MAH | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fci9ibu1ivarebuja7ico%2F1795955807%2Fsv2.746f0436a475a1fd62400b77446bc5faa3eb5c8fc957211b8e56de1cae9a062e%2F4e2efc8761d4e4222355d9aa4023723f%2Fmanifest.ts%3Fu_id%3Dstlev-1551e85fe6a28402685c03d06e89dbb1b8144a73ef8f0a6da0ae6569dd5799ca&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="hockey" tvg-name="LIVE | Krylya Sovetov vs MHC Spartak MAH | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/hockey.webp" group-title="Hockey",LIVE | Krylya Sovetov vs MHC Spartak MAH | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.owledge.cc%2Fpavel%2Fci9ibu1ivarebuja7ico%2F1795955809%2Fsv2.c0ec024e59d4775d3126ef36193708155ade41e423afc93ffbd83135f56bc347%2Fccecd3719483b941ac723186521afca6%2Fmanifest.ts%3Fu_id%3Dstlev-930268dc24c41b545044134d29460e80739cd6e94aee38783979bb0ef7108be0&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="others" tvg-name="LIVE | Fenerbahce W vs Ilbank W | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Others",LIVE | Fenerbahce W vs Ilbank W | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2F30tisi3e8isocu7unejo%2F1795955808%2Fsv2.1f5a002030be4c49db700fe559deb8254ec9cc9df0da23316967197753857ab2%2Fd62556d1df26692fea44b7c7835eb7c8%2Fmanifest.ts%3Fu_id%3Dstlev-0339597e7c09cce422301bbe442c2a806ebc3f0657c4691bb81c321d79bf7cf5&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="others" tvg-name="LIVE | Fenerbahce W vs Ilbank W | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Others",LIVE | Fenerbahce W vs Ilbank W | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.ragice.autos%2Fpavel%2F30tisi3e8isocu7unejo%2F1795955810%2Fsv2.3b7344caca78babd38cb2aca8f0b8ad50a8f0113936c7c34df6e6912d0fc7fc0%2Fd879550ecae003878d3fb35e66b655b0%2Fmanifest.ts%3Fu_id%3Dstlan-679e54c233c3a78d22a405dfb92c86b2bfed945d012de09b0ca143e912e92578&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://dervlin.me
+#EXTVLCOPT:http-referrer=https://dervlin.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="others" tvg-name="LIVE | Fenerbahce W vs Ilbank W | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Others",LIVE | Fenerbahce W vs Ilbank W | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2F30tisi3e8isocu7unejo%2F1795955808%2Fsv2.1f5a002030be4c49db700fe559deb8254ec9cc9df0da23316967197753857ab2%2Fd62556d1df26692fea44b7c7835eb7c8%2Fmanifest.ts%3Fu_id%3Dstlev-0339597e7c09cce422301bbe442c2a806ebc3f0657c4691bb81c321d79bf7cf5&origin=https%3A%2F%2Fdervlin.me&referer=https%3A%2F%2Fdervlin.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="others" tvg-name="LIVE | Fenerbahce W vs Ilbank W | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Others",LIVE | Fenerbahce W vs Ilbank W | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.ragice.autos%2Fpavel%2F30tisi3e8isocu7unejo%2F1795955810%2Fsv2.3b7344caca78babd38cb2aca8f0b8ad50a8f0113936c7c34df6e6912d0fc7fc0%2Fd879550ecae003878d3fb35e66b655b0%2Fmanifest.ts%3Fu_id%3Dstlan-679e54c233c3a78d22a405dfb92c86b2bfed945d012de09b0ca143e912e92578&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://fallafar.me
+#EXTVLCOPT:http-referrer=https://fallafar.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] [HD] | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] [HD] | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fgifu2ipokohejo50zahe_lojafutimexexigiwuhe%2F1795955810%2Fsv2.d50f31de1841677d6d1180f403a406b5e7d99e6a3a0935d1cd565d5f32ee3dab%2F9f4f4ef2cecb68c475aa2bc0c5416d3b%2Fmanifest.ts%3Fu_id%3Dstlan-606a5a0a487bac8672e8eb1c3b7bae44e445e680c4cd2b00c5b7ca395f04f316&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=2433a0b5c7a84c9d993ecdf64d6d6b11:1ebf5326fe7b5c491333d0ad1e3d3e01
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] [HD] | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] [HD] | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fgifu2ipokohejo50zahe%2Fmaster.m3u8%3Fssid%3Dsv2.1795955812.9ed53cb542e1da53b5b5a6be69f99776840bf51c06e32c86fdfafc7dd1a7730e%26session_id%3D5e98c67e42fce4f9a6745cb26fa76265%26u_id%3Dstlan-b527f6d004a15d0201973becfb0006f763d0116b122d74c870faa8369964a888&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://fallafar.me
+#EXTVLCOPT:http-referrer=https://fallafar.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] | Video 1 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] | Video 1 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fgifu2ipokohejo50zahe_lojafutimexexigiwuhe%2F1795955810%2Fsv2.d50f31de1841677d6d1180f403a406b5e7d99e6a3a0935d1cd565d5f32ee3dab%2F9f4f4ef2cecb68c475aa2bc0c5416d3b%2Fmanifest.ts%3Fu_id%3Dstlan-606a5a0a487bac8672e8eb1c3b7bae44e445e680c4cd2b00c5b7ca395f04f316&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=2433a0b5c7a84c9d993ecdf64d6d6b11:1ebf5326fe7b5c491333d0ad1e3d3e01
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] | Video 2 | 29-11-2026 17:00 WIB" tvg-logo="https://static.vipbox.ga/img/home/germany.webp" group-title="Football",LIVE | Bayern U19 vs Munich 1860 U19 [Deutsch] | Video 2 | 29-11-2026 17:00 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c12.mhys.ink%2Fpavel%2Fgifu2ipokohejo50zahe%2Fmaster.m3u8%3Fssid%3Dsv2.1795955812.9ed53cb542e1da53b5b5a6be69f99776840bf51c06e32c86fdfafc7dd1a7730e%26session_id%3D5e98c67e42fce4f9a6745cb26fa76265%26u_id%3Dstlan-b527f6d004a15d0201973becfb0006f763d0116b122d74c870faa8369964a888&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://fallafar.me
+#EXTVLCOPT:http-referrer=https://fallafar.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Corum FK vs Kocaelispor | Video 1 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Corum FK vs Kocaelispor | Video 1 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.owledge.cc%2Fpavel%2Fpagalisoj0pos05oh0pi%2F1795955811%2Fsv2.68fbc238e4d9d2de8a0e613124a38ee23e41efa95751f4b1c7cdb0cc143c8358%2F7efb4afae4a1aa7e76af8c2c7ee6f7d3%2Fmanifest.ts%3Fu_id%3Dstlan-55e0d7cbb2973d258007ff3acf9d027fdbb483748c858b5198123ef7eb355a5b&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=4b060462b8f64eccaa65992143c4ed35:e9bd722d0751b7fdebd7c2217b22ff31
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Corum FK vs Kocaelispor | Video 2 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Corum FK vs Kocaelispor | Video 2 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.mhys.ink%2Fpavel%2Fpagalisoj0pos05oh0pi%2Fmaster.m3u8%3Fu_id%3Dstlev-9cb081e5a22f4793126a3b18fbd721413756d8eeb52bbc2d22998cb2f097b6d7%26ssid%3Dsv2.1795955814.9b264fda2aa802a9ae540c0f20bbbf05a16e019a9253fd5d42506990fb6b1b6b%26session_id%3D4ee4e99c3ed4e7c23cf6fb9f1d00f04c&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://fallafar.me
+#EXTVLCOPT:http-referrer=https://fallafar.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Corum FK vs Kocaelispor | Video 1 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Corum FK vs Kocaelispor | Video 1 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.owledge.cc%2Fpavel%2Fpagalisoj0pos05oh0pi%2F1795955811%2Fsv2.68fbc238e4d9d2de8a0e613124a38ee23e41efa95751f4b1c7cdb0cc143c8358%2F7efb4afae4a1aa7e76af8c2c7ee6f7d3%2Fmanifest.ts%3Fu_id%3Dstlan-55e0d7cbb2973d258007ff3acf9d027fdbb483748c858b5198123ef7eb355a5b&origin=https%3A%2F%2Ffallafar.me&referer=https%3A%2F%2Ffallafar.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=4b060462b8f64eccaa65992143c4ed35:e9bd722d0751b7fdebd7c2217b22ff31
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Corum FK vs Kocaelispor | Video 2 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Corum FK vs Kocaelispor | Video 2 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.mhys.ink%2Fpavel%2Fpagalisoj0pos05oh0pi%2Fmaster.m3u8%3Fu_id%3Dstlev-9cb081e5a22f4793126a3b18fbd721413756d8eeb52bbc2d22998cb2f097b6d7%26ssid%3Dsv2.1795955814.9b264fda2aa802a9ae540c0f20bbbf05a16e019a9253fd5d42506990fb6b1b6b%26session_id%3D4ee4e99c3ed4e7c23cf6fb9f1d00f04c&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=1c03908b269b4838b998e788c865844e:f470f8fac43c203661c43a320990853c
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Pendikspor vs Igdir FK | Video 1 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Pendikspor vs Igdir FK | Video 1 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.rusfish.space%2Fpavel%2Fb08imu804enur0mocewi%2Fmaster.m3u8%3Fu_id%3Dstlan-11734c23f2e86c2b979acfb411414ce3d63ff5f7d8320f1360f6899a5ad19830%26ssid%3Dsv2.1795955812.978f9264e9fe119f223e290afd12edca304e968cf51bcc7fff5cc017544cebfe%26session_id%3D9141765aa95ffc0391ca8ec984bf24b7&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=1c03908b269b4838b998e788c865844e:f470f8fac43c203661c43a320990853c
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Pendikspor vs Igdir FK | Video 2 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Pendikspor vs Igdir FK | Video 2 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.rusfish.space%2Fpavel%2Fb08imu804enur0mocewi%2Fmaster.m3u8%3Fu_id%3Dstlev-8cb510f1932fc789a72be29ad8235d9699bc11461b26b9970f4b98e540be28e8%26ssid%3Dsv2.1795955815.e13c01bb003b9028c4e7448d0cb8b495be301d8b543c6575b2b688b7040d56b8%26session_id%3Df6cf036f9a2919b1bb91211a19c5e43f&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://posamari.me
+#EXTVLCOPT:http-referrer=https://posamari.me/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=1c03908b269b4838b998e788c865844e:f470f8fac43c203661c43a320990853c
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Pendikspor vs Igdir FK | Video 1 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Pendikspor vs Igdir FK | Video 1 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.rusfish.space%2Fpavel%2Fb08imu804enur0mocewi%2Fmaster.m3u8%3Fu_id%3Dstlan-11734c23f2e86c2b979acfb411414ce3d63ff5f7d8320f1360f6899a5ad19830%26ssid%3Dsv2.1795955812.978f9264e9fe119f223e290afd12edca304e968cf51bcc7fff5cc017544cebfe%26session_id%3D9141765aa95ffc0391ca8ec984bf24b7&origin=https%3A%2F%2Fposamari.me&referer=https%3A%2F%2Fposamari.me%2F
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-origin=https://ninguno.cc
+#EXTVLCOPT:http-referrer=https://ninguno.cc/
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=1c03908b269b4838b998e788c865844e:f470f8fac43c203661c43a320990853c
+#EXTINF:-1 tvg-id="football" tvg-name="LIVE | Pendikspor vs Igdir FK | Video 2 | 29-11-2026 17:30 WIB" tvg-logo="https://static.vipbox.ga/img/home/turkey.webp" group-title="Football",LIVE | Pendikspor vs Igdir FK | Video 2 | 29-11-2026 17:30 WIB
+https://exsample.d-n-s.name/stream.php?url=https%3A%2F%2Fs-c13.rusfish.space%2Fpavel%2Fb08imu804enur0mocewi%2Fmaster.m3u8%3Fu_id%3Dstlev-8cb510f1932fc789a72be29ad8235d9699bc11461b26b9970f4b98e540be28e8%26ssid%3Dsv2.1795955815.e13c01bb003b9028c4e7448d0cb8b495be301d8b543c6575b2b688b7040d56b8%26session_id%3Df6cf036f9a2919b1bb91211a19c5e43f&origin=https%3A%2F%2Fninguno.cc&referer=https%3A%2F%2Fninguno.cc%2F
