@@ -493,8 +493,7 @@ class VIPBox:
                         "gc": "american-football",
                         "csrf": cfg.get("csrf", ""),
                         "csrf_ip": cfg.get("csrf_ip", ""),
-                        "sec_expires":
-                            cfg.get("sec_expires", ""),
+                        "sec_expires": cfg.get("sec_expires", ""),
                         "sec_hash": cfg.get("sec_hash", ""),
                         "_domain_only": True,
                     })
@@ -737,6 +736,8 @@ class VIPBox:
     def _activate_and_resolve(self, url, cfg, pldm):
         if is_mpd_url(url):
             return url, pldm, None
+        if cfg is None:
+            cfg = {}
         try:
             sec_url_b64 = cfg.get("secTokenUrl", "")
             if sec_url_b64:
@@ -752,8 +753,16 @@ class VIPBox:
                 "session_id": cfg.get("session_id", ""),
                 "host_id": cfg.get("edgeHostId", ""),
             }
+
+            csrf_token = cfg.get("csrf_token", "")
+            if csrf_token:
+                try:
+                    csrf_token = base64.b64decode(csrf_token).decode()
+                except Exception:
+                    pass
+
             auth_hdrs = {
-                "X-CSRF-Auth": cfg.get("csrf_token", ""),
+                "X-CSRF-Auth": csrf_token,
                 "Origin": f"https://{pldm}",
                 "Referer": f"https://{pldm}/",
                 "Accept": "application/json",
@@ -1350,7 +1359,7 @@ class VIPBox:
         p1 = r'"(https?://[^"]+\.(?:m3u8|mpd|flv|ts)[^"]*)"'
         p2 = r"'(https?://[^']+\.(?:m3u8|mpd|flv|ts)[^']*)'"
         p3 = r'"(https?://[^"]*/live/[^"]+)"'
-        p4 = r"'(https?://[^']*/live/[^']+)'"
+        p4 = r"'(https?://[^']*/live/[^']+)"'"
         p5 = r'"(https?://[^"]*/hls/[^"]+)"'
         p6 = r'"(https?://[^"]*/stream/[^"]+)"'
         p7 = r'"(https?://[^"]*/vod/[^"]+)"'
