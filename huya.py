@@ -74,7 +74,7 @@ log = logging.getLogger("VIPBox")
 
 def to_proxy_url(stream_url):
     p = urlparse(stream_url)
-    result = f"https://{PROXY_DOMAIN}/stream.php/{p.netloc}{p.path}"
+    result = f"https://{PROXY_DOMAIN}/stream.m3u8/{p.netloc}{p.path}"
     if p.query:
         result += f"?{p.query}"
     return result
