@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""VIPBox M3U Generator v10.5"""
+"""VIPBox M3U Generator v10.4"""
 
 from curl_cffi import requests as cffi_requests
 import re, json, base64, logging, time, threading, os, sys
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from urllib.parse import urlparse, urlencode
+from urllib.parse import urlparse, urlunparse
 
 DEBUG = "--debug" in sys.argv
 FORCE_PW = "--pw" in sys.argv
@@ -25,7 +25,9 @@ MAX_RETRIES = 2
 REQUEST_DELAY = 0.5
 PW_TIMEOUT = 30000
 PROXY = "http://svr00000:bhns0000@64.137.96.74:6641"
-PHP_URL = "https://exsample.d-n-s.name/stream.php"
+
+# Proxy domain untuk stream.php
+PROXY_DOMAIN = "https://exsample.d-n-s.name"
 
 HEADERS = {
     "User-Agent": (
@@ -70,6 +72,20 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger("VIPBox")
+
+
+def to_proxy_url(stream_url):
+    """Convert stream URL to proxy format.
+    https://s-c5.mhys.ink/pavel/.../manifest.ts?u_id=...
+    → https://proxy.com/stream.php/s-c5.mhys.ink/pavel/.../manifest.ts?u_id=...
+    """
+    p = urlparse(stream_url)
+    path = p.path
+    query = p.query
+    result = f"https://{PROXY_DOMAIN}/stream.php/{p.netloc}{path}"
+    if query:
+        result += f"?{query}"
+    return result
 
 
 def debug_save(name, content):
@@ -380,8 +396,6 @@ class VIPBox:
             if t_el and t_el.get("content"):
                 try:
                     etime = datetime.fromisoformat(t_el["content"])
-                    if etime.tzinfo is None:
-                        etime = etime.replace(tzinfo=WIB)
                 except Exception:
                     pass
             icon = d.find(
@@ -761,9 +775,7 @@ class VIPBox:
             csrf_token = cfg.get("csrf_token", "")
             if csrf_token:
                 try:
-                    csrf_token = base64.b64decode(
-                        csrf_token
-                    ).decode()
+                    csrf_token = base64.b64decode(csrf_token).decode()
                 except Exception:
                     pass
 
@@ -777,9 +789,7 @@ class VIPBox:
                 sec_url, params=auth_params,
                 headers=auth_hdrs, timeout=10,
             )
-            log.info(
-                f"    [SECKEY] auth {r_auth.status_code}"
-            )
+            log.info(f"    [SECKEY] auth {r_auth.status_code}")
             if r_auth.status_code == 200:
                 try:
                     auth_data = r_auth.json()
@@ -810,18 +820,12 @@ class VIPBox:
                 loc = r.headers["Location"]
                 if loc.startswith("/"):
                     p = urlparse(url)
-                    m3u8_url = (
-                        f"{p.scheme}://{p.netloc}{loc}"
-                    )
+                    m3u8_url = f"{p.scheme}://{p.netloc}{loc}"
                 else:
                     m3u8_url = loc
-                log.info(
-                    f"    [TS->M3U8] {m3u8_url[:80]}"
-                )
+                log.info(f"    [TS->M3U8] {m3u8_url[:80]}")
             else:
-                reason = r.headers.get(
-                    "X-Seckey-Reason", ""
-                )
+                reason = r.headers.get("X-Seckey-Reason", "")
                 log.debug(
                     f"    [TS] {r.status_code}"
                     f" reason={reason}"
@@ -837,9 +841,7 @@ class VIPBox:
                 m3u8_url, headers=h, timeout=10
             )
             if r_play.status_code != 200:
-                log.debug(
-                    f"    [PLAY] {r_play.status_code}"
-                )
+                log.debug(f"    [PLAY] {r_play.status_code}")
                 return m3u8_url, pldm, None
 
             final_url = m3u8_url
@@ -850,41 +852,28 @@ class VIPBox:
                 best_bw = 0
                 best_uri = None
                 for i, line in enumerate(lines):
-                    if line.startswith(
-                        "#EXT-X-STREAM-INF"
-                    ):
+                    if line.startswith("#EXT-X-STREAM-INF"):
                         bw_m = re.search(
                             r'BANDWIDTH=(\d+)', line
                         )
-                        bw = (
-                            int(bw_m.group(1))
-                            if bw_m else 0
-                        )
+                        bw = int(bw_m.group(1)) if bw_m else 0
                         if bw > best_bw:
                             best_bw = bw
                             if i + 1 < len(lines):
-                                best_uri = lines[i+1].strip()
+                                best_uri = lines[i + 1].strip()
                 if best_uri:
                     if best_uri.startswith("http"):
                         final_url = best_uri
                     else:
                         p = urlparse(m3u8_url)
-                        base = (
-                            f"{p.scheme}://{p.netloc}"
-                        )
+                        base = f"{p.scheme}://{p.netloc}"
                         if best_uri.startswith("/"):
                             final_url = base + best_uri
                         else:
-                            path = p.path.rsplit(
-                                "/", 1
-                            )[0]
-                            final_url = (
-                                f"{base}{path}"
-                                f"/{best_uri}"
-                            )
+                            path = p.path.rsplit("/", 1)[0]
+                            final_url = f"{base}{path}/{best_uri}"
                     log.info(
-                        f"    [MASTER] "
-                        f"bw={best_bw} "
+                        f"    [MASTER] bw={best_bw} "
                         f"{final_url[:80]}"
                     )
 
@@ -977,9 +966,7 @@ class VIPBox:
             try:
                 self._get_session().get(
                     f"https://{pldm}/", timeout=10,
-                    headers={
-                        "Referer": f"{BASE_URL}/"
-                    }
+                    headers={"Referer": f"{BASE_URL}/"}
                 )
             except Exception:
                 pass
@@ -1011,20 +998,15 @@ class VIPBox:
                     try:
                         r = self._get_session().post(
                             post_url,
-                            data={
-                                "payload": payload_b64
-                            },
+                            data={"payload": payload_b64},
                             headers={
                                 "Content-Type":
                                     "application/"
                                     "x-www-form-urlencoded",
                                 "Origin": BASE_URL,
-                                "Referer":
-                                    f"{BASE_URL}/",
-                                "Sec-Fetch-Site":
-                                    "cross-site",
-                                "Sec-Fetch-Mode":
-                                    "navigate",
+                                "Referer": f"{BASE_URL}/",
+                                "Sec-Fetch-Site": "cross-site",
+                                "Sec-Fetch-Mode": "navigate",
                                 "Sec-Fetch-Dest": "iframe",
                             },
                             timeout=TIMEOUT,
@@ -1035,13 +1017,11 @@ class VIPBox:
                             f"post_{pldm}_{gc}"
                             f"_a{attempt+1}.html",
                             f"URL: {post_url}\n"
-                            f"Status: {r.status_code}"
-                            f"\n\n{html}"
+                            f"Status: {r.status_code}\n\n{html}"
                         )
                         log.info(
                             f"    POST {post_url} -> "
-                            f"{r.status_code}, "
-                            f"{len(html)}B"
+                            f"{r.status_code}, {len(html)}B"
                         )
                         raw_urls = \
                             self._extract_stream_from_post(
@@ -1574,10 +1554,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": e.get("gc", ""),
-                "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }]
             return e
         e["videos"] = []
@@ -1604,15 +1580,6 @@ class VIPBox:
                         domain or params["pldm"],
                     "resolved_url": stream_url,
                     "drm_key": drm_key,
-                    "gc": params.get("gc", ""),
-                    "play": params.get("play", ""),
-                    "pid": params.get("pid", "6"),
-                    "csrf": params.get("csrf", ""),
-                    "csrf_ip": params.get("csrf_ip", ""),
-                    "expires":
-                        params.get("sec_expires", ""),
-                    "sec_hash":
-                        params.get("sec_hash", ""),
                 })
             time.sleep(REQUEST_DELAY)
         if not e["videos"]:
@@ -1621,10 +1588,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": e.get("gc", ""),
-                "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }]
         return e
 
@@ -1681,9 +1644,6 @@ class VIPBox:
                 "resolved_url":
                     f"{BASE_URL}{e['live_uri']}",
                 "drm_key": None,
-                "gc": "", "play": "", "pid": "6",
-                "csrf": "", "csrf_ip": "",
-                "expires": "", "sec_hash": "",
             }])
             multi = len(videos) > 1
             for vi, v in enumerate(videos, 1):
@@ -1702,31 +1662,17 @@ class VIPBox:
                 )
                 origin = f"https://{domain}"
                 referrer = f"{origin}/"
-                resolved_url = v.get(
+
+                # ── PROXY URL ──
+                final_url = v.get(
                     "resolved_url",
                     f"{BASE_URL}{e['live_uri']}"
                 )
-
-                if not_started or "vipbox.ga" in domain:
+                if not_started \
+                        or "vipbox.ga" in final_url:
                     final_url = fallback_url
-                elif ".mpd" in resolved_url.lower():
-                    final_url = resolved_url
-                    resolved_count += 1
                 else:
-                    q = urlencode({
-                        "pldm": domain,
-                        "gc": v.get("gc", ""),
-                        "play": v.get("play", ""),
-                        "pid": v.get("pid", "6"),
-                        "csrf": v.get("csrf", ""),
-                        "csrf_ip":
-                            v.get("csrf_ip", ""),
-                        "expires":
-                            v.get("expires", ""),
-                        "sec_hash":
-                            v.get("sec_hash", ""),
-                    })
-                    final_url = f"{PHP_URL}?{q}"
+                    final_url = to_proxy_url(final_url)
                     resolved_count += 1
                 total_videos += 1
 
@@ -1748,19 +1694,19 @@ class VIPBox:
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=dash"
                     )
-                elif "stream.php" in final_url:
-                    lines.append(
-                        "#KODIPROP:inputstream"
-                        ".adaptive.manifest_type=hls"
-                    )
                 elif ".m3u8" in url_lower:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive.manifest_type=hls"
                     )
+                elif ".ts" in url_lower:
+                    lines.append(
+                        "#KODIPROP:inputstream"
+                        ".adaptive"
+                        ".manifest_type=mpegts"
+                    )
                 drm = v.get("drm_key")
-                if drm and ".mpd" not in url_lower \
-                        and "stream.php" not in final_url:
+                if drm:
                     lines.append(
                         "#KODIPROP:inputstream"
                         ".adaptive"
@@ -1961,7 +1907,7 @@ class VIPBox:
             self.debug_single()
             return
         log.info("=" * 50)
-        log.info("  VIPBox M3U Generator v10.5")
+        log.info("  VIPBox M3U Generator v10.4")
         log.info(
             f"  Target : {BASE_URL}"
             f"/livenow-schedule"
@@ -1972,7 +1918,8 @@ class VIPBox:
             f"{PROXY.split('@')[-1]}"
         )
         log.info(
-            f"  PHP    : {PHP_URL}"
+            f"  Stream : "
+            f"https://{PROXY_DOMAIN}/stream.php/"
         )
         log.info(
             f"  PW     : "
@@ -2012,10 +1959,6 @@ class VIPBox:
                             f"{BASE_URL}"
                             f"{e['live_uri']}",
                         "drm_key": None,
-                        "gc": e.get("gc", ""),
-                        "play": "", "pid": "6",
-                        "csrf": "", "csrf_ip": "",
-                        "expires": "", "sec_hash": "",
                     }]
                     log.warning(f"    fail: {ex}")
         self.write_m3u(all_entries)
