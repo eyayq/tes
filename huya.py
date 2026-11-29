@@ -1432,7 +1432,7 @@ class VIPBox:
         p1 = r'"(https?://[^"]+\.(?:m3u8|mpd|flv|ts)[^"]*)"'
         p2 = r"'(https?://[^']+\.(?:m3u8|mpd|flv|ts)[^']*)'"
         p3 = r'"(https?://[^"]*/live/[^"]+)"'
-        p4 = r"'(https?://[^']*/live/[^']+)"'"
+        p4 = r"'(https?://[^']*/live/[^']+)'"
         p5 = r'"(https?://[^"]*/hls/[^"]+)"'
         p6 = r'"(https?://[^"]*/stream/[^"]+)"'
         p7 = r'"(https?://[^"]*/vod/[^"]+)"'
