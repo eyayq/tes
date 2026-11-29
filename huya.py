@@ -27,7 +27,7 @@ PW_TIMEOUT = 30000
 PROXY = "http://svr00000:bhns0000@64.137.96.74:6641"
 
 # Proxy domain untuk stream.php
-PROXY_DOMAIN = "https://exsample.d-n-s.name"
+PROXY_DOMAIN = "exsample.d-n-s.name"
 
 HEADERS = {
     "User-Agent": (
