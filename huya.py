@@ -1,60 +1,37 @@
-from curl_cffi import requests as cffi_requests
+import zipfile
+import os
+import sys
 
-pid = "969777345"
+def extract_dex(zip_path, output_dir="dex_output"):
+    """Ekstrak semua file .dex dari file ZIP/APK."""
+    if not os.path.exists(zip_path):
+        print(f"Error: File '{zip_path}' tidak ditemukan.")
+        return
 
-# Coba beberapa variasi header & parameter
-tests = [
-    # 1. Basic
-    {
-        "url": f"https://webapi.miguvideo.com/gateway/playurl/v3/play/playurl?contId={pid}&rateType=3&startPlay=true",
-        "headers": {
-            "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-            "Referer": "https://www.miguvideo.com/",
-        }
-    },
-    # 2. Dengan app headers
-    {
-        "url": f"https://webapi.miguvideo.com/gateway/playurl/v3/play/playurl?contId={pid}&rateType=3&startPlay=true",
-        "headers": {
-            "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-            "Referer": "https://www.miguvideo.com/",
-            "Appcode": "miguvideo_default_www",
-            "Appid": "miguvideo",
-            "Channel": "H5",
-            "x-up-client-channel-id": "0132_10010001005",
-        }
-    },
-    # 3. rateType=2 (SD)
-    {
-        "url": f"https://webapi.miguvideo.com/gateway/playurl/v3/play/playurl?contId={pid}&rateType=2&startPlay=true",
-        "headers": {
-            "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-            "Referer": "https://www.miguvideo.com/",
-            "Appcode": "miguvideo_default_www",
-            "Appid": "miguvideo",
-            "Channel": "H5",
-            "x-up-client-channel-id": "0132_10010001005",
-        }
-    },
-    # 4. Mobile endpoint
-    {
-        "url": f"https://m.miguvideo.com/api/playurl?contId={pid}&rateType=3",
-        "headers": {
-            "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
-            "Referer": f"https://m.miguvideo.com/m/live/home/120000584443/matchDetail",
-        }
-    },
-]
+    os.makedirs(output_dir, exist_ok=True)
 
-for i, t in enumerate(tests, 1):
-    print(f"\n{'='*50}")
-    print(f"TEST {i}")
-    print(f"URL: {t['url']}")
-    print(f"{'='*50}")
-    try:
-        r = cffi_requests.get(t["url"], headers=t["headers"],
-                              impersonate="chrome", timeout=15)
-        print(f"Status: {r.status_code}")
-        print(f"Body: {r.text[:500]}")
-    except Exception as e:
-        print(f"Error: {e}")   
+    with zipfile.ZipFile(zip_path, 'r') as zf:
+        dex_files = [f for f in zf.namelist() if f.endswith('.dex')]
+
+        if not dex_files:
+            print("Tidak ada file .dex ditemukan.")
+            return
+
+        for dex in dex_files:
+            data = zf.read(dex)
+            out_name = os.path.basename(dex)
+            out_path = os.path.join(output_dir, out_name)
+            with open(out_path, 'wb') as f:
+                f.write(data)
+            print(f"Diekstrak: {out_name} ({len(data)} bytes)")
+
+    print(f"\nSelesai! {len(dex_files)} file DEX di '{output_dir}/'")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python extract_dex.py <file.zip/apk> [output_dir]")
+        sys.exit(1)
+
+    zip_file = sys.argv[1]
+    out_dir = sys.argv[2] if len(sys.argv) > 2 else "dex_output"
+    extract_dex(zip_file, out_dir)   
