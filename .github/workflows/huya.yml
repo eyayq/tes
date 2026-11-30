@@ -32,7 +32,7 @@ jobs:
 
       - name: Convert
         run: |
-          python huya.py classes_smali.zip smali.jar 33
+          python huya.py classes_smali.zip smali.jar 28
 
       - name: Upload DEX
         uses: actions/upload-artifact@v4
