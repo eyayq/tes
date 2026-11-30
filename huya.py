@@ -10,70 +10,74 @@ HEADERS = {
 BASE = "https://static.qiecdn.com/static-next/_next/static/"
 BUILD = "build_2.0.43_MWXCMGTW"
 
-# 1. Ambil buildManifest untuk dapat filename chunk 323
-url = f"{BASE}{BUILD}/_buildManifest.js"
-r = cffi_requests.get(url, headers=HEADERS,
+# 1. Download webpack runtime
+wr_url = f"{BASE}runtime/webpack-95e49a85f92c92d1519b.js"
+r = cffi_requests.get(wr_url, headers=HEADERS,
                       impersonate="chrome", timeout=15)
-text = r.text
+wr = r.text
+print(f"Webpack runtime size: {len(wr)}")
 
-# Cari chunk 323 - pattern: "323":"xxx.hash.js"
-m = re.search(r'"323"\s*:\s*"([^"]+)"', text)
-if not m:
-    # Coba pattern lain
-    m = re.search(r'323:"([^"]+)"', text)
+# 2. Cari function yang construct chunk URL
+# Biasanya pattern: u = function(e) { return "..." + e + "." + hash + ".js" }
+# atau: function(e){return""+(t[e]||e)+"."+{...}[e]+".js"}
 
+# Cari semua object mapping chunk id → hash
+m = re.search(r'\{(\d+:\s*"[^"]+",?\s*)+\}', wr)
 if m:
-    chunk_name = m.group(1)
-    print(f"Chunk 323: {chunk_name}")
-else:
-    print("Chunk 323 tidak ditemukan di buildManifest")
-    # Coba cari langsung di chunks folder
-    # Pattern: 323.xxx.js
-    import glob
-    # Scan webpack runtime untuk mapping
-    wr_url = f"{BASE}runtime/webpack-95e49a85f92c92d1519b.js"
-    r2 = cffi_requests.get(wr_url, headers=HEADERS,
-                           impersonate="chrome", timeout=15)
-    wr = r2.text
-    m = re.search(r'323:\s*"([^"]+)"', wr)
-    if m:
-        chunk_name = m.group(1)
-        print(f"Chunk 323 (dari webpack): {chunk_name}")
-    else:
-        # Print semua mapping di webpack runtime
-        print("Mapping chunks di webpack runtime:")
-        for mm in re.finditer(r'(\d+):\s*"([^"]+)"', wr):
-            print(f"  {mm.group(1)}: {mm.group(2)}")
-        raise SystemExit
+    print(f"\nChunk mapping:\n{m.group(0)[:500]}")
 
-# 2. Download chunk 323
-chunk_url = f"{BASE}chunks/{chunk_name}"
-print(f"\nDownload: {chunk_url}")
-r = cffi_requests.get(chunk_url, headers=HEADERS,
-                      impersonate="chrome", timeout=20)
-chunk_text = r.text
-print(f"Size: {len(chunk_text)} bytes")
+# Cari pattern URL construction
+# Cari "static/chunks" atau "_next/static/chunks"
+for mm in re.finditer(r'.{0,100}static/chunks.{0,100}', wr):
+    print(f"\n--- URL pattern @ {mm.start()} ---")
+    print(mm.group(0))
 
-# 3. Cari WASM URL atau binary
-print(f"\n{'='*60}")
-print("CARI WASM:")
-print(f"{'='*60}")
+# 3. Cari function `u` yang build URL
+# Pattern umum Next.js:
+# u = function(e) { return "" + (t[e] || e) + "." + {hashes}[e] + ".js" }
+# atau
+# u = function(e) { return "" + e + "." + {hashes}[e] + ".js" }
 
-for kw in [".wasm", "WebAssembly", "wasm", "zpEF", "sign"]:
-    for m in re.finditer(re.escape(kw), chunk_text):
-        start = max(0, m.start() - 150)
-        end = min(len(chunk_text), m.end() + 150)
-        snippet = chunk_text[start:end]
-        print(f"\n  --- [{kw}] @ {m.start()} ---")
-        for i in range(0, len(snippet), 70):
-            print(f"  {snippet[i:i+70]}")
+# Cari semua function yang return string dengan .js
+for mm in re.finditer(r'function\(\w\)\{return[^}]{0,200}\.js[^}]*\}', wr):
+    print(f"\n--- URL function @ {mm.start()} ---")
+    print(mm.group(0))
 
-# 4. Kalau ada base64 WASM inline
-m = re.search(r'(?:wasm|binary|module)\s*[:=]\s*["\']([A-Za-z0-9+/=]{100,})', chunk_text)
-if m:
-    print(f"\n\n[BASE64 WASM FOUND] length={len(m.group(1))}")
-    import base64
-    wasm_bytes = base64.b64decode(m.group(1))
-    with open("sign.wasm", "wb") as f:
-        f.write(wasm_bytes)
-    print("Saved: sign.wasm")   
+# 4. Alternatif: coba langsung beberapa URL pattern
+print("\n" + "=" * 60)
+print("CUBA URL PATTERN:")
+print("=" * 60)
+
+hash_323 = "31d6cfe0"
+candidates = [
+    f"{BASE}chunks/323.{hash_323}.js",
+    f"{BASE}chunks/{hash_323}.js",
+    f"{BASE}{BUILD}/chunks/323.{hash_323}.js",
+    f"{BASE}chunks/323.31d6cfe0.js",
+]
+
+for url in candidates:
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        size = len(r.text)
+        status = r.status_code
+        print(f"\n[{status}] {url}")
+        print(f"  Size: {size}")
+        if size > 1000 and status == 200:
+            # Ini yang bener!
+            text = r.text
+            print(f"  ✅ FOUND! Scanning...")
+            
+            for kw in [".wasm", "WebAssembly", "wasm", "zpEF",
+                       "sign", "instantiate"]:
+                for m2 in re.finditer(re.escape(kw), text):
+                    start = max(0, m2.start() - 150)
+                    end = min(len(text), m2.end() + 150)
+                    snippet = text[start:end]
+                    print(f"\n  --- [{kw}] ---")
+                    for i in range(0, len(snippet), 70):
+                        print(f"  {snippet[i:i+70]}")
+            break
+    except Exception as e:
+        print(f"[ERR] {url}: {e}")   
