@@ -1,5 +1,9 @@
 import re
+import json
+from playwright.sync_api import sync_playwright
 from curl_cffi import requests as cffi_requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import time
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) "
@@ -7,96 +11,120 @@ HEADERS = {
     "Chrome/158.0.0.0 Mobile Safari/537.36",
 }
 
-BASE = "https://static.qiecdn.com/static-next/_next/static/"
-wr_url = f"{BASE}runtime/webpack-95e49a85f92c92d1519b.js"
-r = cffi_requests.get(wr_url, headers=HEADERS,
-                      impersonate="chrome", timeout=15)
-wr = r.text
+CAT_MAP = {
+    "颜值": "Kecantikan", "NBA": "NBA", "篮球": "Basket",
+    "足球": "Sepak Bola", "网球/排球": "Tenis/Voli",
+    "棒球/橄榄球/冰球": "Baseball/Hoki", "台球": "Biliar",
+    "搏击": "Tinju/MLM", "综合": "Umum", "棋牌/游戏": "Catur/Game",
+}
 
-# Extract b.src function secara lengkap
-start = wr.find('b.src=function')
-# Cari closing }; yang match
-depth = 0
-end = start
-for i in range(start, len(wr)):
-    if wr[i] == '{':
-        depth += 1
-    elif wr[i] == '}':
-        depth -= 1
-        if depth == 0:
-            end = i + 1
-            break
+def get_categories():
+    url = "https://www.qie.tv/api/ajax/get_column_category"
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        data = r.json()
+        return [(c["short_name"], c["tag_name"])
+                for c in data.get("data", {}).get("leftNav", [])]
+    except:
+        return []
 
-src_func = wr[start:end]
-print(f"b.src length: {len(src_func)}")
+def get_rooms(category, page=1):
+    url = (f"https://www.qie.tv/api/live/vlist"
+           f"?page_size=60&shortName={category}&page={page}")
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        data = r.json()
+        if not isinstance(data, dict):
+            return []
+        return data.get("data", {}).get("result", []) or []
+    except:
+        return []
 
-# Extract semua key:value dari kedua object
-# Object 1: {0:"styles",4:"4f1c...",323:"31d6cfe0",...}
-# Object 2: {0:"11901e...",4:"636bc...",323:"xxxxx",...}
-# Split by "||e)+." untuk dapat kedua object
-parts = src_func.split('||e)')
-print(f"Parts: {len(parts)}")
+def get_flv_url(browser, room_id):
+    """1 browser instance, 1 page per room, intercept web_room"""
+    page = browser.new_page()
+    flv = None
 
-# Object 1 (name) - sebelum ||e)
-obj1_str = parts[0]
-pairs1 = dict(re.findall(r'(\d+):"([^"]+)"', obj1_str))
+    def on_response(response):
+        nonlocal flv
+        if "swf_api/web_room" in response.url:
+            try:
+                data = response.json()
+                if data.get("error") == 0:
+                    d = data["data"]
+                    rtmp_url = d.get("rtmp_url", "")
+                    rtmp_live = d.get("rtmp_live", "")
+                    if rtmp_url and rtmp_live:
+                        flv = f"{rtmp_url}/{rtmp_live}"
+            except:
+                pass
 
-# Object 2 (hash) - setelah ||e)+.
-if len(parts) > 1:
-    obj2_str = parts[1]
-    pairs2 = dict(re.findall(r'(\d+):"([^"]+)"', obj2_str))
-else:
-    pairs2 = {}
+    page.on("response", on_response)
+    try:
+        page.goto(f"https://www.qie.tv/{room_id}",
+                  wait_until="domcontentloaded", timeout=15000)
+        page.wait_for_timeout(3000)
+    except:
+        pass
+    finally:
+        page.close()
 
-print(f"\nObject 1 (name): {len(pairs1)} chunks")
-print(f"Object 2 (hash): {len(pairs2)} chunks")
+    return flv
 
-# Cari chunk 323
-if "323" in pairs1:
-    name = pairs1["323"]
-    print(f"\n✅ Chunk 323 name: {name}")
-else:
-    print(f"\n❌ 323 tidak di object 1")
-    print(f"Keys available: {sorted(pairs1.keys(), key=int)}")
-    raise SystemExit
+def generate_m3u(output="playlist.m3u"):
+    lines = ["#EXTM3U"]
+    all_rooms = []
 
-if "323" in pairs2:
-    h = pairs2["323"]
-    print(f"✅ Chunk 323 hash: {h}")
-    url = f"{BASE}chunks/{name}.{h}.js"
-else:
-    print(f"❌ 323 tidak di object 2")
-    print(f"Keys available: {sorted(pairs2.keys(), key=int)}")
-    # Mungkin format berbeda: name.js tanpa hash
-    url = f"{BASE}chunks/{name}.js"
+    categories = get_categories()
+    if not categories:
+        print("Gagal ambil kategori")
+        return
+    print(f"Kategori: {len(categories)}")
 
-print(f"\nURL: {url}")
-r = cffi_requests.get(url, headers=HEADERS,
-                      impersonate="chrome", timeout=20)
-print(f"Status: {r.status_code}, Size: {len(r.text)} bytes")
+    for sn, tn in categories:
+        rooms = get_rooms(sn)
+        for r in rooms:
+            all_rooms.append((r, sn, tn))
+        print(f"[{CAT_MAP.get(tn, tn)}] {len(rooms)} rooms")
 
-if r.status_code == 200 and len(r.text) > 500:
-    text = r.text
-    print(f"\n{'='*50}")
-    print(f"CONTENTS ({len(text)} bytes):")
-    print(f"{'='*50}")
-    
-    # Print first 500 chars
-    print(text[:500])
-    print("...")
-    
-    for kw in [".wasm", "wasm", "zpEF", "sign", "instantiate",
-               "WebAssembly", "base64", "binary", "module"]:
-        for m in re.finditer(re.escape(kw), text):
-            s = max(0, m.start() - 100)
-            e = min(len(text), m.end() + 100)
-            print(f"\n  --- [{kw}] ---")
-            print(text[s:e])
-else:
-    print("Gagal download. Coba URL alternatif:")
-    # Mungkin tanpa dots
-    alt = f"{BASE}chunks/{name}.js"
-    print(f"  {alt}")
-    r2 = cffi_requests.get(alt, headers=HEADERS,
-                           impersonate="chrome", timeout=10)
-    print(f"  Status: {r2.status_code}, Size: {len(r2.text)}")   
+    if not all_rooms:
+        print("Tidak ada room")
+        with open(output, "w") as f:
+            f.write("#EXTM3U\n")
+        return
+
+    success = 0
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+
+        for i, (room, sn, tn) in enumerate(all_rooms):
+            room_id = str(room["room_id"])
+            name = room["room_name"].strip()
+            logo = room.get("room_src", "")
+            group = CAT_MAP.get(tn, tn)
+
+            flv = get_flv_url(browser, room_id)
+            if flv:
+                lines.append(
+                    f'#EXTINF:-1 '
+                    f'tvg-id="qie.{sn.lower()}.{room_id}" '
+                    f'tvg-name="{name}" '
+                    f'tvg-logo="{logo}" '
+                    f'group-title="{group}",{name}'
+                )
+                lines.append(flv)
+                success += 1
+
+            if (i + 1) % 10 == 0:
+                print(f"  {i+1}/{len(all_rooms)} (sukses: {success})")
+
+        browser.close()
+
+    with open(output, "w") as f:
+        f.write("\n".join(lines))
+    print(f"\nSelesai: {output} ({success} entries)")
+
+if __name__ == "__main__":
+    generate_m3u()   
