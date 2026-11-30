@@ -1,5 +1,7 @@
 import re
 import json
+from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from curl_cffi import requests as cffi_requests
 
 HEADERS = {
@@ -9,70 +11,142 @@ HEADERS = {
     "Referer": "https://www.miguvideo.com/",
 }
 
-mgdbId = "120000584443"  # 昂热 vs 朗斯
+API_HEADERS = {
+    "User-Agent": HEADERS["User-Agent"],
+    "Appcode": "miguvideo_default_www",
+    "Appid": "miguvideo",
+    "Channel": "H5",
+    "x-up-client-channel-id": "0132_10010001005",
+    "Referer": "https://www.miguvideo.com/",
+}
 
-# Step 1: matchDetail page
-url = f"https://m.miguvideo.com/m/live/home/{mgdbId}/matchDetail"
-print(f"GET: {url}\n")
-r = cffi_requests.get(url, headers=HEADERS,
-                      impersonate="chrome", timeout=15)
-print(f"Status: {r.status_code}, Size: {len(r.text)}")
+def get_match_list():
+    url = ("https://vms-sc.miguvideo.com/vms-match/v6/"
+           "staticcache/basic/match-list/normal-match-list/"
+           "0/all/default/1/miguvideo")
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=15)
+        data = r.json()
+        match_list = data.get("body", {}).get("matchList", {})
+        today = datetime.now().strftime("%Y%m%d")
+        matches = []
+        for date_key, items in match_list.items():
+            if date_key > today:
+                continue
+            for m in items:
+                matches.append({
+                    "mgdbId": m.get("mgdbId", ""),
+                    "title": m.get("pkInfoTitle", m.get("keyword", "")),
+                    "competition": m.get("competitionName", ""),
+                })
+        return matches
+    except Exception as e:
+        print(f"Error: {e}")
+        return []
 
-# Cari __INITIAL_BASIC_DATA__
-m = re.search(
-    r'window\.__INITIAL_BASIC_DATA__\s*=\s*(\{.*?\});',
-    r.text, re.DOTALL
-)
-if m:
-    print(f"\n✅ __INITIAL_BASIC_DATA__ FOUND (len={len(m.group(1))})")
-    data = json.loads(m.group(1))
-    print(f"Keys: {list(data.keys())[:5]}")
+def get_stream(mgdbId):
+    """Return (m3u8, stream_name) atau (None, None)"""
+    url = f"https://m.miguvideo.com/m/live/home/{mgdbId}/matchDetail"
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=15)
+        m = re.search(
+            r'window\.__INITIAL_BASIC_DATA__\s*=\s*(\{.*?\});',
+            r.text, re.DOTALL
+        )
+        if not m:
+            return None, None
 
-    room_data = data.get(mgdbId, {})
-    if room_data:
-        body = room_data.get("body", {})
-        print(f"body keys: {list(body.keys())[:10]}")
-
-        # Cari semua field yang mengandung "play" atau "live"
-        for k, v in body.items():
-            if "play" in k.lower() or "live" in k.lower() or "url" in k.lower():
-                print(f"\n  {k}: {str(v)[:200]}")
-
+        data = json.loads(m.group(1))
+        body = data.get(mgdbId, {}).get("body", {})
         multi = body.get("multiPlayList", {})
-        if multi:
-            print(f"\nmultiPlayList: {json.dumps(multi, ensure_ascii=False)[:500]}")
-        else:
-            print("\n❌ multiPlayList KOSONG")
 
-        # Coba cari di level lain
-        for k in data.keys():
-            v = data[k]
-            if isinstance(v, dict):
-                s = json.dumps(v, ensure_ascii=False)
-                if "playUrl" in s or "m3u8" in s or "flv" in s:
-                    print(f"\n[FOUND in {k}]: {s[:300]}")
-    else:
-        print(f"\n❌ mgdbId '{mgdbId}' tidak ada di data")
-        print(f"Available keys: {list(data.keys())[:10]}")
-else:
-    print("\n❌ __INITIAL_BASIC_DATA__ TIDAK DITEMUKAN")
-    # Coba pattern lain
-    for pattern in [
-        r'__INITIAL_DATA__',
-        r'__NEXT_DATA__',
-        r'window\.__data',
-        r'"playUrl"',
-        r'"m3u8"',
-        r'"flv"',
-        r'"contId"',
-        r'"pID"',
-    ]:
-        m2 = re.search(pattern, r.text)
-        if m2:
-            s = max(0, m2.start() - 50)
-            e = min(len(r.text), m2.end() + 200)
-            print(f"\n  [{pattern}]: {r.text[s:e]}")
+        # Prioritas: liveList > preList
+        live_list = multi.get("liveList", [])
+        pre_list = multi.get("preList", [])
 
-    # Print 1000 char pertama
-    print(f"\n--- HTML first 1000 chars ---")
-    print(r.text[:1000])   
+        target = None
+        if live_list:
+            target = live_list[0]
+        elif pre_list:
+            target = pre_list[0]
+
+        if not target:
+            return None, None
+
+        p_id = target.get("pID", "") or target.get("prdpack_id", "")
+        name = target.get("name", "")
+
+        if not p_id:
+            return None, None
+
+        # Call playurl API
+        play_url = (
+            f"https://webapi.miguvideo.com/gateway/playurl/"
+            f"v3/play/playurl?contId={p_id}&rateType=3&startPlay=true"
+        )
+        r2 = cffi_requests.get(play_url, headers=API_HEADERS,
+                               impersonate="chrome", timeout=15)
+        play_data = r2.json()
+        m3u8 = (play_data.get("body", {})
+                .get("urlInfo", {})
+                .get("url", ""))
+
+        return m3u8, name
+    except Exception:
+        return None, None
+
+def fetch_match(match):
+    mgdbId = match["mgdbId"]
+    if not mgdbId:
+        return None
+
+    m3u8, stream_name = get_stream(mgdbId)
+    if not m3u8:
+        return None
+
+    title = match["title"] or stream_name
+    comp = match["competition"] or "Olahraga"
+
+    return [
+        f'#EXTINF:-1 '
+        f'tvg-id="migu.{mgdbId}" '
+        f'tvg-name="{title}" '
+        f'tvg-logo="" '
+        f'group-title="{comp}",{title}',
+        m3u8
+    ]
+
+def generate_m3u(output="playlist.m3u"):
+    lines = ["#EXTM3U"]
+    matches = get_match_list()
+    print(f"Total match: {len(matches)}")
+
+    if not matches:
+        with open(output, "w") as f:
+            f.write("#EXTM3U\n")
+        return
+
+    success = 0
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = {pool.submit(fetch_match, m): m for m in matches}
+        done = 0
+        for fut in as_completed(futures):
+            done += 1
+            try:
+                result = fut.result()
+                if result:
+                    lines.extend(result)
+                    success += 1
+            except:
+                pass
+            if done % 20 == 0:
+                print(f"  {done}/{len(matches)} (sukses: {success})")
+
+    with open(output, "w") as f:
+        f.write("\n".join(lines))
+    print(f"\nSelesai: {output} ({success} entries)")
+
+if __name__ == "__main__":
+    generate_m3u()   
