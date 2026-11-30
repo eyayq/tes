@@ -28,7 +28,7 @@ jobs:
 
       - name: Download smali.jar
         run: |
-          wget https://github.com/baksmali/smali/releases/download/v3.0.9/smali-3.0.9.jar -O smali.jar
+         wget https://github.com/baksmali/smali/releases/download/v3.0.10/smali-3.0.10-fat-release.jar -O smali.jar
 
       - name: Convert
         run: |
