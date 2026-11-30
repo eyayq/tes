@@ -1,165 +1,72 @@
 import re
-import time
-import random
-import hashlib
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from curl_cffi import requests as cffi_requests
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/158.0.0.0 Mobile Safari/537.36",
-    "Referer": "https://www.qie.tv/",
-    "Accept": "application/json, text/plain, */*",
 }
 
-# Map kategori China → Indonesia
-CAT_MAP = {
-    "颜值": "Kecantikan",
-    "NBA": "NBA",
-    "篮球": "Basket",
-    "足球": "Sepak Bola",
-    "网球/排球": "Tenis/Voli",
-    "棒球/橄榄球/冰球": "Bola Base/Amerika/Hoki",
-    "台球": "Biliar",
-    "搏击": "Tinju/MLM",
-    "综合": "Umum",
-    "棋牌/游戏": "Catur/Game",
-}
+# Semua chunk file dari live page
+CHUNKS = [
+    "262cf8f9.0ed59ec73b6e45958edb.js",
+    "commons.b0ea6569e9f9acc8915b.js",
+    "c1f4c691c2d0b5b09f801d33f584d0e6ff1d3057.295b1f3cf443cc24a97b.js",
+    "4f1c548c70fb4b14bb7af1a1f6e046a6cc982a73.636bc2bd46872c764347.js",
+    "61d209f8e08fbd13c8cce4eb604f936cf9597a11.507e517d5db6fd7f9131.js",
+    "487144931a9ceef68e14e1f41ff27bd26fdc24be.653968ba865a25fd7fdb.js",
+    "af75b8109889795ddbfa4e0c6ee00fdb45fc0b98.d3253eb187fd94202f56.js",
+    "005b0fceab95ed5e0d74336e496612b1b031224f.ec1f21f558ac63ff49e0.js",
+    "bb1820efbb7720289b90bcc8f7a869c8626b5695.7592c612c9f9028c4790.js",
+    "8a33af3db61ca2c654df509f49615c06002e4e32.c35e9116c621f40f15d2.js",
+    "9098883e98ca426acbabb7170856c47303c2431e.25371d71849ada03448b.js",
+    "8369cab4bfeb7083d4e014e7435e51e29577f8ff.c3ddbb0062b2bdce5e45.js",
+    "8518a492b5e08919a29e2fc119533a90a1a61778.ae2772147b463fe7bff9.js",
+    "2e0c13cb923aa2e17f44f5823c0c3354ee7b2f5e.b94f7f00a9d1b0800b8f.js",
+    "9c97748a6c0ac1f3f4ba8081c33a460c68d31537.8605b0e4be4518516870.js",
+    "styles.11901e2aee3427c14eca.js",
+]
 
-def get_categories():
-    url = "https://www.qie.tv/api/ajax/get_column_category"
-    try:
-        r = cffi_requests.get(url, headers=HEADERS,
-                              impersonate="chrome", timeout=10)
-        data = r.json()
-        nav = data.get("data", {}).get("leftNav", [])
-        return [(c["short_name"], c["tag_name"]) for c in nav]
-    except Exception:
-        return []
+BASE = "https://static.qiecdn.com/static-next/_next/static/chunks/"
 
-def get_rooms(category, page=1):
-    url = (f"https://www.qie.tv/api/live/vlist"
-           f"?page_size=60&shortName={category}&page={page}")
-    try:
-        r = cffi_requests.get(url, headers=HEADERS,
-                              impersonate="chrome", timeout=10)
-        data = r.json()
-        if isinstance(data, str) or not isinstance(data, dict):
-            return []
-        return data.get("data", {}).get("result", []) or []
-    except Exception:
-        return []
+# Keyword yang dicari
+KEYWORDS = ["web_room", "sign", "rtmp_url", "rtmp_live", "swf_api"]
 
-def get_flv_url(room_id):
-    _t = random.randint(10000000, 99999999)
-    # Coba beberapa kemungkinan sign
-    candidates = [
-        hashlib.md5(f"{room_id}{_t}".encode()).hexdigest(),
-        hashlib.md5(f"cdn=ws&nofan=yes&_t={_t}".encode()).hexdigest(),
-        hashlib.md5(f"{room_id}&cdn=ws&nofan=yes&_t={_t}".encode()).hexdigest(),
-    ]
-    for sign in candidates:
-        url = (f"https://www.qie.tv/swf_api/web_room/{room_id}"
-               f"?cdn=ws&nofan=yes&_t={_t}&sign={sign}")
+def scan():
+    found = []
+    for chunk in CHUNKS:
+        url = BASE + chunk
         try:
             r = cffi_requests.get(url, headers=HEADERS,
-                                  impersonate="chrome", timeout=10)
-            data = r.json()
-            if data.get("error") != 0:
-                continue
-            d = data.get("data", {})
-            rtmp_url = d.get("rtmp_url", "")
-            rtmp_live = d.get("rtmp_live", "")
-            if rtmp_url and rtmp_live:
-                return f"{rtmp_url}/{rtmp_live}"
-        except Exception:
+                                  impersonate="chrome", timeout=15)
+            text = r.text
+        except Exception as e:
+            print(f"[SKIP] {chunk}: {e}")
             continue
 
-    # Fallback: scrape HTML page
-    try:
-        url = f"https://www.qie.tv/{room_id}"
-        r = cffi_requests.get(url, headers=HEADERS,
-                              impersonate="chrome", timeout=10)
-        m = re.search(r'"rtmp_url"\s*:\s*"(.*?)"', r.text)
-        m2 = re.search(r'"rtmp_live"\s*:\s*"(.*?)"', r.text)
-        if m and m2:
-            return f"{m.group(1)}/{m.group(2)}"
-    except Exception:
-        pass
-    return None
+        hits = []
+        for kw in KEYWORDS:
+            for m in re.finditer(re.escape(kw), text):
+                start = max(0, m.start() - 120)
+                end = min(len(text), m.end() + 120)
+                snippet = text[start:end]
+                hits.append((kw, snippet))
 
-def fetch_room(room, short_name, tag_name):
-    room_id = str(room["room_id"])
-    name = room["room_name"].strip()
-    logo = room.get("room_src", "")
-    # Terjemahkan group-title
-    group = CAT_MAP.get(tag_name, tag_name)
+        if hits:
+            found.append((chunk, hits))
+            print(f"\n{'='*60}")
+            print(f"[HIT] {chunk} ({len(hits)} matches)")
+            print(f"{'='*60}")
+            for kw, snippet in hits[:5]:  # max 5 per file
+                print(f"\n  --- [{kw}] ---")
+                # Cetak snippet, wrap di 70 char
+                for i in range(0, len(snippet), 70):
+                    print(f"  {snippet[i:i+70]}")
 
-    flv = get_flv_url(room_id)
-    if not flv:
-        return None
+    if not found:
+        print("Tidak ada yang ketemu. Coba cari di _app.js atau live.js")
 
-    line = (
-        f'#EXTINF:-1 '
-        f'tvg-id="qie.{short_name.lower()}.{room_id}" '
-        f'tvg-name="{name}" '
-        f'tvg-logo="{logo}" '
-        f'group-title="{group}",{name}'
-    )
-    return [line, flv]
-
-def generate_m3u(output="playlist.m3u"):
-    lines = ["#EXTM3U"]
-    all_rooms = []
-
-    categories = get_categories()
-    if not categories:
-        categories = [
-            ("YZ", "颜值"), ("NBA", "NBA"),
-            ("Basketball", "篮球"), ("Football", "足球"),
-            ("Tennis", "网球/排球"), ("MLB", "棒球/橄榄球/冰球"),
-            ("Billiards", "台球"), ("Fight", "搏击"),
-            ("Others", "综合"), ("Game", "棋牌/游戏"),
-        ]
-    print(f"Kategori: {len(categories)}")
-
-    for short_name, tag_name in categories:
-        rooms = get_rooms(short_name)
-        for r in rooms:
-            all_rooms.append((r, short_name, tag_name))
-        group = CAT_MAP.get(tag_name, tag_name)
-        print(f"[{group}] {len(rooms)} rooms")
-
-    if not all_rooms:
-        print("Tidak ada room")
-        with open(output, "w") as f:
-            f.write("#EXTM3U\n")
-        return
-
-    success = 0
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = {
-            pool.submit(fetch_room, room, sn, tn): (room, sn, tn)
-            for room, sn, tn in all_rooms
-        }
-        done = 0
-        for fut in as_completed(futures):
-            done += 1
-            try:
-                result = fut.result()
-                if result:
-                    lines.extend(result)
-                    success += 1
-            except Exception:
-                pass
-            if done % 20 == 0:
-                print(f"  progress: {done}/{len(all_rooms)} "
-                      f"(sukses: {success})")
-
-    with open(output, "w") as f:
-        f.write("\n".join(lines))
-    print(f"\nSelesai: {output} ({success} entries)")
+    return found
 
 if __name__ == "__main__":
-    generate_m3u()   
+    scan()   
