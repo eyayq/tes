@@ -5,7 +5,7 @@ from curl_cffi import requests as cffi_requests
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 8.1.0)",
-    "Referer": "https://live.qq.com/"
+    "Referer": "https://www.qie.tv/"
 }
 
 CATEGORIES = [
@@ -15,7 +15,7 @@ CATEGORIES = [
 ]
 
 def get_rooms(category, page=1):
-    url = (f"https://live.qq.com/api/live/vlist"
+    url = (f"https://www.qie.tv/api/live/vlist"
            f"?page_size=60&shortName={category}&page={page}")
     try:
         r = cffi_requests.get(url, headers=HEADERS,
@@ -30,7 +30,7 @@ def get_rooms(category, page=1):
         return []
 
 def get_hls_url(room_id):
-    url = f"https://m.live.qq.com/{room_id}"
+    url = f"https://www.qie.tv/{room_id}"
     try:
         r = cffi_requests.get(url, headers=HEADERS,
                               impersonate="chrome", timeout=10)
