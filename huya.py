@@ -1,203 +1,98 @@
 import re
-import asyncio
-from playwright.async_api import async_playwright
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from curl_cffi import requests as cffi_requests
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/158.0.0.0 Mobile Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Linux; Android 8.1.0)",
+    "Referer": "https://live.qq.com/"
 }
 
-CAT_MAP = {
-    "颜值": "Kecantikan", "NBA": "NBA", "篮球": "Basket",
-    "足球": "Sepak Bola", "网球/排球": "Tenis/Voli",
-    "棒球/橄榄球/冰球": "Baseball/Hoki", "台球": "Biliar",
-    "搏击": "Tinju/MLM", "综合": "Umum", "棋牌/游戏": "Catur/Game",
-}
-
-def get_categories():
-    url = "https://www.qie.tv/api/ajax/get_column_category"
-    try:
-        r = cffi_requests.get(url, headers=HEADERS,
-                              impersonate="chrome", timeout=10)
-        data = r.json()
-        return [(c["short_name"], c["tag_name"])
-                for c in data.get("data", {}).get("leftNav", [])]
-    except:
-        return []
+CATEGORIES = [
+    "Basketball", "Football", "NBA", "CBA",
+    "Billiards", "Fight", "Tennis", "Game",
+    "MLB", "Others"
+]
 
 def get_rooms(category, page=1):
-    url = (f"https://www.qie.tv/api/live/vlist"
+    url = (f"https://live.qq.com/api/live/vlist"
            f"?page_size=60&shortName={category}&page={page}")
     try:
         r = cffi_requests.get(url, headers=HEADERS,
                               impersonate="chrome", timeout=10)
         data = r.json()
+        if isinstance(data, str):
+            return []
         if not isinstance(data, dict):
             return []
         return data.get("data", {}).get("result", []) or []
-    except:
+    except Exception:
         return []
 
-async def get_flv_url(context, room_id, semaphore):
-    async with semaphore:
-        page = await context.new_page()
-        flv = None
+def get_hls_url(room_id):
+    url = f"https://m.live.qq.com/{room_id}"
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        m = re.search(r'"hls_url":"(.*?)"', r.text)
+        return m.group(1) if m else None
+    except Exception:
+        return None
 
-        async def on_response(response):
-            nonlocal flv
-            if "swf_api/web_room" in response.url:
-                try:
-                    data = await response.json()
-                    if data.get("error") == 0:
-                        d = data["data"]
-                        rtmp_url = d.get("rtmp_url", "")
-                        rtmp_live = d.get("rtmp_live", "")
-                        if rtmp_url and rtmp_live:
-                            flv = f"{rtmp_url}/{rtmp_live}"
-                except:
-                    pass
+def fetch_room(room, category):
+    room_id = room["room_id"]
+    name = room["room_name"].strip()
+    logo = room.get("room_src", "")
 
-        page.on("response", lambda r: asyncio.ensure_future(
-            _handle_response(r, flv_holder)
-        ))
+    hls = get_hls_url(room_id)
+    if not hls:
+        return None
 
-        # Simpler: use event
-        flv_event = asyncio.Event()
-        flv_holder = {"url": None}
+    line = (
+        f'#EXTINF:-1 '
+        f'tvg-id="qie.{category.lower()}.{room_id}" '
+        f'tvg-name="{name}" '
+        f'tvg-logo="{logo}" '
+        f'group-title="{category}",{name}'
+    )
+    return [line, hls]
 
-        async def _handle_response(response, holder):
-            nonlocal flv_event
-            if "swf_api/web_room" in response.url:
-                try:
-                    data = await response.json()
-                    if data.get("error") == 0:
-                        d = data["data"]
-                        rtmp_url = d.get("rtmp_url", "")
-                        rtmp_live = d.get("rtmp_live", "")
-                        if rtmp_url and rtmp_live:
-                            holder["url"] = f"{rtmp_url}/{rtmp_live}"
-                            flv_event.set()
-                except:
-                    pass
-
-        page.on("response", lambda r: asyncio.ensure_future(
-            _handle_response(r, flv_holder)
-        ))
-
-        try:
-            await page.goto(f"https://www.qie.tv/{room_id}",
-                            wait_until="domcontentloaded", timeout=15000)
-            await asyncio.wait_for(flv_event.wait(), timeout=8)
-        except:
-            pass
-        finally:
-            await page.close()
-
-        return flv_holder["url"]
-
-async def main():
+def generate_m3u(output="playlist.m3u"):
     lines = ["#EXTM3U"]
     all_rooms = []
 
-    categories = get_categories()
-    if not categories:
-        print("Gagal ambil kategori")
-        return
-    print(f"Kategori: {len(categories)}")
-
-    for sn, tn in categories:
-        rooms = get_rooms(sn)
+    for cat in CATEGORIES:
+        rooms = get_rooms(cat)
         for r in rooms:
-            all_rooms.append((r, sn, tn))
-        print(f"[{CAT_MAP.get(tn, tn)}] {len(rooms)} rooms")
+            all_rooms.append((r, cat))
+        print(f"[{cat}] {len(rooms)} rooms")
 
     if not all_rooms:
-        print("Tidak ada room")
-        with open("playlist.m3u", "w") as f:
+        print("⚠️  Tidak ada room live saat ini")
+        with open(output, "w") as f:
             f.write("#EXTM3U\n")
         return
 
-    semaphore = asyncio.Semaphore(5)
-    success = 0
-
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        context = await browser.new_context(
-            user_agent=HEADERS["User-Agent"]
-        )
-
-        tasks = []
-        for room, sn, tn in all_rooms:
-            tasks.append(process_room(context, room, sn, tn, semaphore))
-
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = {
+            pool.submit(fetch_room, room, cat): (room, cat)
+            for room, cat in all_rooms
+        }
         done = 0
-        for coro in asyncio.as_completed(tasks):
-            result = await coro
+        for fut in as_completed(futures):
             done += 1
-            if result:
-                lines.extend(result)
-                success += 1
-            if done % 10 == 0:
-                print(f"  {done}/{len(all_rooms)} (sukses: {success})")
+            try:
+                result = fut.result()
+                if result:
+                    lines.extend(result)
+            except Exception:
+                pass
+            if done % 20 == 0:
+                print(f"  progress: {done}/{len(all_rooms)}")
 
-        await browser.close()
-
-    with open("playlist.m3u", "w") as f:
+    with open(output, "w") as f:
         f.write("\n".join(lines))
-    print(f"\nSelesai: playlist.m3u ({success} entries)")
-
-async def process_room(context, room, sn, tn, semaphore):
-    room_id = str(room["room_id"])
-    name = room["room_name"].strip()
-    logo = room.get("room_src", "")
-    group = CAT_MAP.get(tn, tn)
-
-    async with semaphore:
-        page = await context.new_page()
-        flv = None
-        flv_event = asyncio.Event()
-
-        async def on_response(response):
-            nonlocal flv
-            if "swf_api/web_room" in response.url:
-                try:
-                    data = await response.json()
-                    if data.get("error") == 0:
-                        d = data["data"]
-                        rtmp_url = d.get("rtmp_url", "")
-                        rtmp_live = d.get("rtmp_live", "")
-                        if rtmp_url and rtmp_live:
-                            flv = f"{rtmp_url}/{rtmp_live}"
-                            flv_event.set()
-                except:
-                    pass
-
-        page.on("response", lambda r: asyncio.ensure_future(
-            on_response(r)
-        ))
-
-        try:
-            await page.goto(f"https://www.qie.tv/{room_id}",
-                            wait_until="domcontentloaded", timeout=15000)
-            await asyncio.wait_for(flv_event.wait(), timeout=8)
-        except:
-            pass
-        finally:
-            await page.close()
-
-    if not flv:
-        return None
-
-    return [
-        f'#EXTINF:-1 '
-        f'tvg-id="qie.{sn.lower()}.{room_id}" '
-        f'tvg-name="{name}" '
-        f'tvg-logo="{logo}" '
-        f'group-title="{group}",{name}',
-        flv
-    ]
+    print(f"\n✅ Selesai: {output} ({len(lines) - 1} entries)")
 
 if __name__ == "__main__":
-    asyncio.run(main())   
+    generate_m3u()   
