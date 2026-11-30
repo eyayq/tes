@@ -34,7 +34,7 @@ def get_hls_url(room_id):
     try:
         r = cffi_requests.get(url, headers=HEADERS,
                               impersonate="chrome", timeout=10)
-        m = re.search(r'"hls_url":"(.*?)"', r.text)
+        m = re.search(r'"rtmp_url":"(.*?)"', r.text)
         return m.group(1) if m else None
     except Exception:
         return None
