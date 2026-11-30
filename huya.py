@@ -5,7 +5,7 @@ from curl_cffi import requests as cffi_requests
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 8.1.0)",
-    "Referer": "https://www.qie.tv/"
+    "Referer": "https://live.qq.com/"
 }
 
 CATEGORIES = [
@@ -15,27 +15,32 @@ CATEGORIES = [
 ]
 
 def get_rooms(category, page=1):
-    url = (f"https://www.qie.tv/api/live/vlist"
+    url = (f"https://live.qq.com/api/live/vlist"
            f"?page_size=60&shortName={category}&page={page}")
     try:
         r = cffi_requests.get(url, headers=HEADERS,
                               impersonate="chrome", timeout=10)
         data = r.json()
-        if isinstance(data, str):
-            return []
-        if not isinstance(data, dict):
+        if isinstance(data, str) or not isinstance(data, dict):
             return []
         return data.get("data", {}).get("result", []) or []
     except Exception:
         return []
 
-def get_hls_url(room_id):
-    url = f"https://www.qie.tv/{room_id}"
+def get_flv_url(room_id):
+    url = f"https://m.live.qq.com/{room_id}"
     try:
         r = cffi_requests.get(url, headers=HEADERS,
                               impersonate="chrome", timeout=10)
-        m = re.search(r'"rtmp_url":"(.*?)"', r.text)
-        return m.group(1) if m else None
+        # Coba ambil flv_url langsung
+        m = re.search(r'"flv_url":"(.*?)"', r.text)
+        if m:
+            return m.group(1)
+        # Fallback: derive dari hls_url
+        m = re.search(r'"hls_url":"(.*?)"', r.text)
+        if m:
+            return m.group(1).replace(".m3u8", ".flv")
+        return None
     except Exception:
         return None
 
@@ -44,8 +49,8 @@ def fetch_room(room, category):
     name = room["room_name"].strip()
     logo = room.get("room_src", "")
 
-    hls = get_hls_url(room_id)
-    if not hls:
+    flv = get_flv_url(room_id)
+    if not flv:
         return None
 
     line = (
@@ -55,7 +60,7 @@ def fetch_room(room, category):
         f'tvg-logo="{logo}" '
         f'group-title="{category}",{name}'
     )
-    return [line, hls]
+    return [line, flv]
 
 def generate_m3u(output="playlist.m3u"):
     lines = ["#EXTM3U"]
