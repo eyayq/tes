@@ -7,41 +7,38 @@ HEADERS = {
     "Chrome/158.0.0.0 Mobile Safari/537.36",
 }
 
-url = ("https://static.qiecdn.com/static-next/_next/static/"
-       "build_2.0.43_MWXCMGTW/pages/_app.js")
+BASE = "https://static.qiecdn.com/static-next/_next/static/"
+BUILD = "build_2.0.43_MWXCMGTW"
 
-r = cffi_requests.get(url, headers=HEADERS,
-                      impersonate="chrome", timeout=20)
-text = r.text
+# File yang perlu di-scan
+FILES = [
+    f"{BUILD}/pages/_app.js",
+    "chunks/commons.b0ea6569e9f9acc8915b.js",
+    "chunks/487144931a9ceef68e14e1f41ff27bd26fdc24be.653968ba865a25fd7fdb.js",
+]
 
-# Cari posisi GET_RTMP yang di-concat dengan sign
-idx = text.find('&sign=").concat(o)')
-if idx == -1:
-    idx = text.find('"&sign="')
+# Keyword: cari .wasm, WebAssembly, sign lib
+KEYWORDS = [".wasm", "WebAssembly", "sign_lib", "signLib", "wasm"]
 
-# Ambil 2000 char sebelum (untuk lihat function call)
-start = max(0, idx - 2000)
-end = min(len(text), idx + 200)
-snippet = text[start:end]
+for f in FILES:
+    url = BASE + f
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=20)
+        text = r.text
+    except Exception as e:
+        print(f"[FAIL] {f}: {e}")
+        continue
 
-print("=" * 60)
-print("KONTEKS SEBELUM sign (2000 char):")
-print("=" * 60)
-print(snippet)
-print()
+    print(f"\n{'='*60}")
+    print(f"FILE: {f}")
+    print(f"{'='*60}")
 
-# Juga cari function yang generate sign
-# Cari pattern: function yang return string 32 hex
-print("=" * 60)
-print("CARI FUNCTION GENERATOR SIGN:")
-print("=" * 60)
-for m in re.finditer(r'function\s+\w+\s*\([^)]*\)\s*\{[^}]{0,500}(?:md5|hmac|sha|hex|digest|encrypt)[^}]{0,500}\}', text, re.I):
-    print(f"\n--- offset {m.start()} ---")
-    print(m.group(0)[:500])
-
-# Cari variable yang di-assign ke sign
-for m in re.finditer(r'(?:sign|token2|secret)\s*[:=]\s*[^,;]{1,200}', text):
-    s = m.group(0)
-    if 'Object.assign' not in s and 'CSS' not in s:
-        print(f"\n--- sign assign @ {m.start()} ---")
-        print(s[:200])   
+    for kw in KEYWORDS:
+        for m in re.finditer(re.escape(kw), text):
+            start = max(0, m.start() - 200)
+            end = min(len(text), m.end() + 200)
+            snippet = text[start:end]
+            print(f"\n  --- [{kw}] @ {m.start()} ---")
+            for i in range(0, len(snippet), 70):
+                print(f"  {snippet[i:i+70]}")   
