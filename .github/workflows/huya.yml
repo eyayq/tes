@@ -75,7 +75,7 @@ jobs:
           chromedriver --version
 
       - name: ✓
-        run: xvfb-run python huya.py classes_smali.zip
+        run: xvfb-run python huya.py --debug
 
       - name: ✓
         run: |
