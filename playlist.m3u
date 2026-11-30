@@ -1,1 +1,13 @@
 #EXTM3U
+#EXTINF:-1 tvg-id="qie.football.10210663" tvg-name="弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210663_261130221132.jpg" group-title="Sepak Bola",弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足
+http://static.qiecdn.com/f/forbidden.flv
+#EXTINF:-1 tvg-id="qie.billiards.10174509" tvg-name="cbl联赛 团体赛直播" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10174509_261130221130.jpg" group-title="Biliar",cbl联赛 团体赛直播
+https://hdl-broadcast-bdw.qiecdn.com/live/10174509r9FbDokw.flv?timestamp=1796048866&secret=00e1e721511d449e48e609845d98245b&token2=76d61f3febd11ac8a0c25ee787ecc7c5
+#EXTINF:-1 tvg-id="qie.others.10075793" tvg-name="广东省大学生篮球超级联赛总决赛收官战" tvg-logo="https://rpic.qiecdn.com/z2611/30/21/10075793_261130213047.jpg" group-title="Umum",广东省大学生篮球超级联赛总决赛收官战
+https://hdl-broadcast-bdw.qiecdn.com/live/10075793rIPFtvHz.flv?timestamp=1796048887&secret=4057c61406f27498067c41aaa76d59b0&token2=36b7695925d60a818a13a815c37abf48
+#EXTINF:-1 tvg-id="qie.football.10209615" tvg-name="【石头】U17世界杯 爱尔兰VS科特迪瓦" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209615_261130221131.jpg" group-title="Sepak Bola",【石头】U17世界杯 爱尔兰VS科特迪瓦
+http://static.qiecdn.com/f/forbidden.flv
+#EXTINF:-1 tvg-id="qie.football.10210201" tvg-name="国际友谊 意大利女足U23 葡萄牙女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210201_261130221127.jpg" group-title="Sepak Bola",国际友谊 意大利女足U23 葡萄牙女足U23
+http://static.qiecdn.com/f/forbidden.flv
+#EXTINF:-1 tvg-id="qie.football.10210639" tvg-name="纽卡斯尔联 U21 - 布伦特福德U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210639_261130221131.jpg" group-title="Sepak Bola",纽卡斯尔联 U21 - 布伦特福德U21
+http://static.qiecdn.com/f/forbidden.flv
