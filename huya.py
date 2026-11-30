@@ -1,8 +1,7 @@
-import requests
-from curl_cffi import requests as cffi_requests
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from curl_cffi import requests as cffi_requests
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 8.1.0)",
@@ -18,23 +17,32 @@ CATEGORIES = [
 def get_rooms(category, page=1):
     url = (f"https://live.qq.com/api/live/vlist"
            f"?page_size=60&shortName={category}&page={page}")
-    r = cffi_requests.get(url, headers=HEADERS,
-                          impersonate="chrome", timeout=10)
-    return r.json().get("data", {}).get("result", [])
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        data = r.json()
+        if isinstance(data, str):
+            return []
+        if not isinstance(data, dict):
+            return []
+        return data.get("data", {}).get("result", []) or []
+    except Exception:
+        return []
 
 def get_hls_url(room_id):
     url = f"https://m.live.qq.com/{room_id}"
-    r = cffi_requests.get(url, headers=HEADERS,
-                          impersonate="chrome", timeout=10)
-    m = re.search(r'"hls_url":"(.*?)"', r.text)
-    return m.group(1) if m else None
+    try:
+        r = cffi_requests.get(url, headers=HEADERS,
+                              impersonate="chrome", timeout=10)
+        m = re.search(r'"hls_url":"(.*?)"', r.text)
+        return m.group(1) if m else None
+    except Exception:
+        return None
 
 def fetch_room(room, category):
-    """Fetch hls_url untuk satu room (dipanggil parallel)"""
     room_id = room["room_id"]
     name = room["room_name"].strip()
     logo = room.get("room_src", "")
-    game = room.get("game_name", category).strip()
 
     hls = get_hls_url(room_id)
     if not hls:
@@ -53,14 +61,18 @@ def generate_m3u(output="playlist.m3u"):
     lines = ["#EXTM3U"]
     all_rooms = []
 
-    # 1. Fetch semua room list (sekuensial, cepat)
     for cat in CATEGORIES:
         rooms = get_rooms(cat)
         for r in rooms:
             all_rooms.append((r, cat))
         print(f"[{cat}] {len(rooms)} rooms")
 
-    # 2. Fetch hls_url parallel (5 thread)
+    if not all_rooms:
+        print("⚠️  Tidak ada room live saat ini")
+        with open(output, "w") as f:
+            f.write("#EXTM3U\n")
+        return
+
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = {
             pool.submit(fetch_room, room, cat): (room, cat)
@@ -69,15 +81,18 @@ def generate_m3u(output="playlist.m3u"):
         done = 0
         for fut in as_completed(futures):
             done += 1
-            result = fut.result()
-            if result:
-                lines.extend(result)
+            try:
+                result = fut.result()
+                if result:
+                    lines.extend(result)
+            except Exception:
+                pass
             if done % 20 == 0:
                 print(f"  progress: {done}/{len(all_rooms)}")
 
     with open(output, "w") as f:
         f.write("\n".join(lines))
-    print(f"\n✅ Selesai: {output} ({len(lines)-1} entries)")
+    print(f"\n✅ Selesai: {output} ({len(lines) - 1} entries)")
 
 if __name__ == "__main__":
     generate_m3u()   
