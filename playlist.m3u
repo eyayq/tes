@@ -1,13 +1,175 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="qie.football.10210663" tvg-name="弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210663_261130221132.jpg" group-title="Sepak Bola",弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足
-http://static.qiecdn.com/f/forbidden.flv
-#EXTINF:-1 tvg-id="qie.billiards.10174509" tvg-name="cbl联赛 团体赛直播" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10174509_261130221130.jpg" group-title="Biliar",cbl联赛 团体赛直播
-https://hdl-broadcast-bdw.qiecdn.com/live/10174509r9FbDokw.flv?timestamp=1796048866&secret=00e1e721511d449e48e609845d98245b&token2=76d61f3febd11ac8a0c25ee787ecc7c5
-#EXTINF:-1 tvg-id="qie.others.10075793" tvg-name="广东省大学生篮球超级联赛总决赛收官战" tvg-logo="https://rpic.qiecdn.com/z2611/30/21/10075793_261130213047.jpg" group-title="Umum",广东省大学生篮球超级联赛总决赛收官战
-https://hdl-broadcast-bdw.qiecdn.com/live/10075793rIPFtvHz.flv?timestamp=1796048887&secret=4057c61406f27498067c41aaa76d59b0&token2=36b7695925d60a818a13a815c37abf48
-#EXTINF:-1 tvg-id="qie.football.10209615" tvg-name="【石头】U17世界杯 爱尔兰VS科特迪瓦" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209615_261130221131.jpg" group-title="Sepak Bola",【石头】U17世界杯 爱尔兰VS科特迪瓦
-http://static.qiecdn.com/f/forbidden.flv
-#EXTINF:-1 tvg-id="qie.football.10210201" tvg-name="国际友谊 意大利女足U23 葡萄牙女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210201_261130221127.jpg" group-title="Sepak Bola",国际友谊 意大利女足U23 葡萄牙女足U23
-http://static.qiecdn.com/f/forbidden.flv
-#EXTINF:-1 tvg-id="qie.football.10210639" tvg-name="纽卡斯尔联 U21 - 布伦特福德U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10210639_261130221131.jpg" group-title="Sepak Bola",纽卡斯尔联 U21 - 布伦特福德U21
-http://static.qiecdn.com/f/forbidden.flv
+#EXTINF:-1 tvg-id="qie.basketball.10210617" tvg-name="【摩西】亚杯预 阿联酋VS哈萨克斯坦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210617_261130230200.jpg" group-title="Basketball",【摩西】亚杯预 阿联酋VS哈萨克斯坦
+https://hls-broadcast-bd1.qiecdn.com/live/10210617rjvhsvCK.m3u8?timestamp=1796051797&secret=13a3c2f68d17ef6bb87f75806a357cc0&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10199288" tvg-name="【阿牛】亚杯预 阿联酋vs哈萨克斯坦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10199288_261130230201.jpg" group-title="Basketball",【阿牛】亚杯预 阿联酋vs哈萨克斯坦
+https://hls-broadcast-bd1.qiecdn.com/live/10199288rbdK0CJJ.m3u8?timestamp=1796051797&secret=35c10d2ce5da9006653e84f6ca21d9b1&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210574" tvg-name="亚洲杯 哈萨克斯坦-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210574_261130230159.jpg" group-title="Basketball",亚洲杯 哈萨克斯坦-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10210574r5lTL0NI.m3u8?timestamp=1796051797&secret=aa1978bd5ba7e6d34d37d792c8833dcd&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10209857" tvg-name="【一休】亚杯预 哈萨克斯坦VS阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209857_261130225517.jpg" group-title="Basketball",【一休】亚杯预 哈萨克斯坦VS阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10209857reJIvCxU.m3u8?timestamp=1796051797&secret=076496819de32d103f4cd5636eaa7007&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10208930" tvg-name="【阿祖】亚杯预 阿联酋VS哈萨克斯坦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208930_261130230201.jpg" group-title="Basketball",【阿祖】亚杯预 阿联酋VS哈萨克斯坦
+https://hls-broadcast-bd1.qiecdn.com/live/10208930rJXbQW0I.m3u8?timestamp=1796051799&secret=fe35a7a47b8aad34ecd7eb8cbadd71bc&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210747" tvg-name="【大泽】亚杯 哈萨-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210747_261130230159.jpg" group-title="Basketball",【大泽】亚杯 哈萨-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10210747rPHkDGZT.m3u8?timestamp=1796051799&secret=801522ba85567a339d13daa5339f713c&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10202081" tvg-name="【旺仔】亚洲杯 哈萨克斯坦-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10202081_261130225517.jpg" group-title="Basketball",【旺仔】亚洲杯 哈萨克斯坦-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10202081rActluRO.m3u8?timestamp=1796051800&secret=b4c0bed2fffa8531499305ba0bac4311&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10208754" tvg-name="(大碗)亚预 哈萨克斯坦-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208754_261130230200.jpg" group-title="Basketball",(大碗)亚预 哈萨克斯坦-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10208754rZJOUhrL.m3u8?timestamp=1796051800&secret=298dd7b08ec747c61e59bd9d4ec9d41e&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210237" tvg-name="【阿毛】亚杯预 哈萨克斯坦VS阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210237_261130230200.jpg" group-title="Basketball",【阿毛】亚杯预 哈萨克斯坦VS阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10210237rELg27Wf.m3u8?timestamp=1796051801&secret=cd725e134cf0b6c6c339e1e16c78110f&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10208795" tvg-name="【姚】亚杯预 巴林vs巴勒斯坦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208795_261130230159.jpg" group-title="Basketball",【姚】亚杯预 巴林vs巴勒斯坦
+https://hls-broadcast-bd1.qiecdn.com/live/10208795rWiADo0N.m3u8?timestamp=1796051801&secret=59674993b7a48cebfb99f54307cfca32&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10202963" tvg-name="【途胜】亚杯预 哈萨克斯坦VS阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10202963_261130225517.jpg" group-title="Basketball",【途胜】亚杯预 哈萨克斯坦VS阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10202963rVgpGiaC.m3u8?timestamp=1796051802&secret=21b794758369de7e3c0a49f21a7fbe76&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210200" tvg-name="国际友谊 意大利女足U23    葡萄牙女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210200_261130230156.jpg" group-title="Basketball",国际友谊 意大利女足U23    葡萄牙女足U23
+https://hls-broadcast-bd1.qiecdn.com/live/10210200rDvs77eA.m3u8?timestamp=1796051803&secret=b8cf069d0255a5440dd89bb92c4fb2c7&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210368" tvg-name="【叶秋】亚杯预 阿联酋VS哈萨克斯坦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210368_261130230201.jpg" group-title="Basketball",【叶秋】亚杯预 阿联酋VS哈萨克斯坦
+https://hls-broadcast-bd1.qiecdn.com/live/10210368rt1E4Z7c.m3u8?timestamp=1796051803&secret=810614b5ac117e94b984ca05c099a5ca&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10209066" tvg-name="先驱者vs掠夺者" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10209066_261130230159.jpg" group-title="Basketball",先驱者vs掠夺者
+https://hls-broadcast-bd1.qiecdn.com/live/10209066rFlLzcoc.m3u8?timestamp=1796051803&secret=4f89679b4baf02f5c68620390f16d47c&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10210807" tvg-name="【多多】男篮亚洲杯 哈萨克斯坦-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210807_261130230200.jpg" group-title="Basketball",【多多】男篮亚洲杯 哈萨克斯坦-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10210807rKtQRrrm.m3u8?timestamp=1796051804&secret=0f7b7a2cf542e8a7e2b9b638c21164cc&token=2
+#EXTINF:-1 tvg-id="qie.basketball.10205035" tvg-name="【韩哥】亚杯预  哈萨克斯坦-阿联酋" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10205035_261130225517.jpg" group-title="Basketball",【韩哥】亚杯预  哈萨克斯坦-阿联酋
+https://hls-broadcast-bd1.qiecdn.com/live/10205035r71hjb9h.m3u8?timestamp=1796051805&secret=494a5533320077a3ee3527988534057c&token=2
+#EXTINF:-1 tvg-id="qie.football.10207909" tvg-name="狼 队U21 - 米德尔斯堡U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207909_261130230201.jpg" group-title="Football",狼 队U21 - 米德尔斯堡U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210732" tvg-name="【宽哥】印度超：东北联-旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210732_261130230159.jpg" group-title="Football",【宽哥】印度超：东北联-旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10170801" tvg-name="【 阿杰】印度超  东北联 VS 旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10170801_261130230201.jpg" group-title="Football",【 阿杰】印度超  东北联 VS 旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207572" tvg-name="【蛇哥】印度超-旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207572_261130230158.jpg" group-title="Football",【蛇哥】印度超-旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210573" tvg-name="【悟空】印度超 东北联-旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210573_261130230158.jpg" group-title="Football",【悟空】印度超 东北联-旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209615" tvg-name="【石头】U17世界杯 爱尔兰VS科特迪瓦" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10209615_261130230200.jpg" group-title="Football",【石头】U17世界杯 爱尔兰VS科特迪瓦
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207886" tvg-name="【教主】印度超 东北联vs旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207886_261130230159.jpg" group-title="Football",【教主】印度超 东北联vs旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208382" tvg-name="【阿浩】  印度超  东北联 -    旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208382_261130230159.jpg" group-title="Football",【阿浩】  印度超  东北联 -    旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207479" tvg-name="【年华】世界杯u17阿根廷vs墨西哥" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207479_261130230201.jpg" group-title="Football",【年华】世界杯u17阿根廷vs墨西哥
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207661" tvg-name="【军师】印度超 东北联VS旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207661_261130230202.jpg" group-title="Football",【军师】印度超 东北联VS旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208652" tvg-name="【阿刁】印度超 东北联 旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208652_261130230200.jpg" group-title="Football",【阿刁】印度超 东北联 旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207709" tvg-name="【老赵】U17世界杯 墨西哥-阿根廷" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207709_261130230200.jpg" group-title="Football",【老赵】U17世界杯 墨西哥-阿根廷
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210775" tvg-name="【九儿】印度超 东北联vs旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210775_261130230159.jpg" group-title="Football",【九儿】印度超 东北联vs旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10198044" tvg-name="【卢总】印度超东北联VS旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10198044_261130230159.jpg" group-title="Football",【卢总】印度超东北联VS旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210816" tvg-name="【佳一】印度超-东北联-旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210816_261130230201.jpg" group-title="Football",【佳一】印度超-东北联-旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209725" tvg-name="埃弗顿U21  - 利兹联U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10209725_261130230201.jpg" group-title="Football",埃弗顿U21  - 利兹联U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210662" tvg-name="科英 布拉大学 - 托伦斯" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210662_261130230201.jpg" group-title="Football",科英 布拉大学 - 托伦斯
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207658" tvg-name="【老李】印度超 东北联VS旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207658_261130230159.jpg" group-title="Football",【老李】印度超 东北联VS旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208457" tvg-name="内坦亚 马卡比 - 贝尔谢巴工人" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208457_261130230201.jpg" group-title="Football",内坦亚 马卡比 - 贝尔谢巴工人
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10160285" tvg-name="荷兰女足U 23 - 瑞典女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10160285_261130230158.jpg" group-title="Football",荷兰女足U 23 - 瑞典女足U23
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210488" tvg-name="法郎波兰斯 U21 - FC列日U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210488_261130230201.jpg" group-title="Football",法郎波兰斯 U21 - FC列日U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208758" tvg-name="【毛里甲】 ASC根德林 VS AS庞皮尔" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10208758_261130225517.jpg" group-title="Football",【毛里甲】 ASC根德林 VS AS庞皮尔
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209742" tvg-name="璐璐 印度超 东北联vs旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10209742_261130230201.jpg" group-title="Football",璐璐 印度超 东北联vs旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207159" tvg-name="【科特甲】 萨桑德拉 VS 班热维尔" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10207159_261130023047.jpg" group-title="Football",【科特甲】 萨桑德拉 VS 班热维尔
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208104" tvg-name="【英U21】 莱斯特城U21 VS 阿斯顿维拉U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10208104_261130023046.jpg" group-title="Football",【英U21】 莱斯特城U21 VS 阿斯顿维拉U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209366" tvg-name="【以甲】 里雄莱锡安工人 VS 伊罗尼莫迪恩" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209366_261130225517.jpg" group-title="Football",【以甲】 里雄莱锡安工人 VS 伊罗尼莫迪恩
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210724" tvg-name="【挪超】 利勒斯特罗姆 VS 汉坎" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210724_261130230200.jpg" group-title="Football",【挪超】 利勒斯特罗姆 VS 汉坎
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210716" tvg-name="利勒 斯特罗姆 - 汉坎" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210716_261130230201.jpg" group-title="Football",利勒 斯特罗姆 - 汉坎
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210746" tvg-name="【丹麦超】 欧登塞 VS 北西兰" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210746_261130230157.jpg" group-title="Football",【丹麦超】 欧登塞 VS 北西兰
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210745" tvg-name="【国际友谊】 德国女足U23 VS 美国女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210745_261130230158.jpg" group-title="Football",【国际友谊】 德国女足U23 VS 美国女足U23
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210738" tvg-name="【葡U23】 葡萄牙体育U23 VS 波尔蒂芒人U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210738_261130230158.jpg" group-title="Football",【葡U23】 葡萄牙体育U23 VS 波尔蒂芒人U23
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210885" tvg-name="克鲁萨德后备队  - 卡域克流浪后备队" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210885_261130230212.jpg" group-title="Football",克鲁萨德后备队  - 卡域克流浪后备队
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210735" tvg-name="【意甲】 莱切 VS 亚特兰大" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210735_261130230159.jpg" group-title="Football",【意甲】 莱切 VS 亚特兰大
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208709" tvg-name="【国际友谊】 约旦女足U20 VS 伊拉克女足U20" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10208709_261130225517.jpg" group-title="Football",【国际友谊】 约旦女足U20 VS 伊拉克女足U20
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208114" tvg-name="【英U21】 纽卡斯尔联U21 VS 布伦特福德U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10208114_261130023043.jpg" group-title="Football",【英U21】 纽卡斯尔联U21 VS 布伦特福德U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208374" tvg-name="【波兰甲】 凯尔采科罗纳 VS 克拉科维亚" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208374_261130230158.jpg" group-title="Football",【波兰甲】 凯尔采科罗纳 VS 克拉科维亚
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208603" tvg-name="【以甲】 阿富拉夏普尔 VS 贝尼叶胡达" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10208603_261130225517.jpg" group-title="Football",【以甲】 阿富拉夏普尔 VS 贝尼叶胡达
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208707" tvg-name="【国际友谊】 阿尔及利亚女足 VS 尼日利亚女足" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10208707_261130225517.jpg" group-title="Football",【国际友谊】 阿尔及利亚女足 VS 尼日利亚女足
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208454" tvg-name="【老九】印度超 东北联 VS 旁遮普" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208454_261130230201.jpg" group-title="Football",【老九】印度超 东北联 VS 旁遮普
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207708" tvg-name="【英U21】 伯恩茅斯U21 VS 雷丁U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10207708_261130023045.jpg" group-title="Football",【英U21】 伯恩茅斯U21 VS 雷丁U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207652" tvg-name="【英U21】 布莱克本U21 VS 阿森纳U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10207652_261130023045.jpg" group-title="Football",【英U21】 布莱克本U21 VS 阿森纳U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10167777" tvg-name="佐菲海 法 - 普尔布内" tvg-logo="https://upstatic.qiecdn.com/upload/web_pic/22fbe65b67fdeab7ffabd3409a3bbd98_thumb.jpg" group-title="Football",佐菲海 法 - 普尔布内
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210639" tvg-name="纽卡斯尔联 U21 - 布伦特福德U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210639_261130230201.jpg" group-title="Football",纽卡斯尔联 U21 - 布伦特福德U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210715" tvg-name="卡尔顿斯  - 维特利弗" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210715_261130230201.jpg" group-title="Football",卡尔顿斯  - 维特利弗
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207158" tvg-name="【国际友谊】 荷兰女足U23 VS 瑞典女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10207158_261130230524.jpg" group-title="Football",【国际友谊】 荷兰女足U23 VS 瑞典女足U23
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10207692" tvg-name="【英U21】 埃弗顿U21 VS 利兹联U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/17/10207692_261130174038.jpg" group-title="Football",【英U21】 埃弗顿U21 VS 利兹联U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10211094" tvg-name="伯 恩茅斯U21 - 雷丁U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10211094_261130230201.jpg" group-title="Football",伯 恩茅斯U21 - 雷丁U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10200809" tvg-name="【巴圣女杯】 圣保罗女足U20 VS 弗鲁米嫩塞女足U20" tvg-logo="https://rpic.qiecdn.com/z2611/30/05/10200809_261130050154.jpg" group-title="Football",【巴圣女杯】 圣保罗女足U20 VS 弗鲁米嫩塞女足U20
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210607" tvg-name="印女联 朱巴桑加女足 塞图乌斯女足" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210607_261130230156.jpg" group-title="Football",印女联 朱巴桑加女足 塞图乌斯女足
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210463" tvg-name="本菲卡 - 法 马利康" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210463_261130230201.jpg" group-title="Football",本菲卡 - 法 马利康
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210846" tvg-name="荷兰女足 U23 - 瑞典女足U23" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210846_261130230201.jpg" group-title="Football",荷兰女足 U23 - 瑞典女足U23
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208103" tvg-name="【比U21】 法郎波兰斯U21 VS FC列日U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/02/10208103_261130023048.jpg" group-title="Football",【比U21】 法郎波兰斯U21 VS FC列日U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210933" tvg-name="布莱克 本U21 - 阿森纳U21" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210933_261130230200.jpg" group-title="Football",布莱克 本U21 - 阿森纳U21
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210596" tvg-name="【 驴弟】U17世界杯 比利时-沙特阿拉伯" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210596_261130230201.jpg" group-title="Football",【 驴弟】U17世界杯 比利时-沙特阿拉伯
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10208087" tvg-name="欧 登塞 - 北西兰" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10208087_261130230200.jpg" group-title="Football",欧 登塞 - 北西兰
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209743" tvg-name="【塞浦甲】 萨拉米斯 VS 奥莫尼亚" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209743_261130225517.jpg" group-title="Football",【塞浦甲】 萨拉米斯 VS 奥莫尼亚
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210266" tvg-name="【李哥】u17世界杯 墨西哥vs阿根廷" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210266_261130230159.jpg" group-title="Football",【李哥】u17世界杯 墨西哥vs阿根廷
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10209965" tvg-name="【以甲】 拉那那工人 VS 阿什杜德" tvg-logo="https://rpic.qiecdn.com/z2611/30/22/10209965_261130225517.jpg" group-title="Football",【以甲】 拉那那工人 VS 阿什杜德
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.football.10210663" tvg-name="弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210663_261130230159.jpg" group-title="Football",弗鲁米嫩塞女足 - 弗 拉门戈圣佩德罗女足
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.nba.10006069" tvg-name="今日NBA森林狼-国王" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10006069_261130230200.jpg" group-title="NBA",今日NBA森林狼-国王
+https://static.qiecdn.com/f/forbidden.m3u8
+#EXTINF:-1 tvg-id="qie.billiards.10155103" tvg-name="德龙门的直播间" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10155103_261130230200.jpg" group-title="Billiards",德龙门的直播间
+https://hls-broadcast-bd1.qiecdn.com/live/10155103r474f38S.m3u8?timestamp=1796051830&secret=75e6fac4756ef596a79356150c9dd4b1&token=2
+#EXTINF:-1 tvg-id="qie.fight.10000419" tvg-name="【本周AEW炸药碰撞剪辑版】" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10000419_261130230158.jpg" group-title="Fight",【本周AEW炸药碰撞剪辑版】
+https://hls-broadcast-bd1.qiecdn.com/live/10000419rIbxifgP.m3u8?timestamp=1796051831&secret=20efceb4ce49fbf214f9ea98a996dfcc&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10001822" tvg-name="任务进行时-滨川对决+亚运精彩" tvg-logo="https://upstatic.qiecdn.com/upload/web_pic/bd7432e880168dbf5ae36aff9840f6f7_thumb.jpg" group-title="Tennis",任务进行时-滨川对决+亚运精彩
+https://hls-broadcast-bd1.qiecdn.com/live/10001822rC4mywQj.m3u8?timestamp=1796051832&secret=83e88760606f81efa8d385a0860362f5&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10015845" tvg-name="22点直播俄超 喀山vs乌法" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10015845_261130230158.jpg" group-title="Tennis",22点直播俄超 喀山vs乌法
+https://hls-broadcast-bd1.qiecdn.com/live/10015845rOUwlg0J.m3u8?timestamp=1796051832&secret=dcf829f3804c556c38fa8eab301e6e11&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10053497" tvg-name="助任务近期回放" tvg-logo="https://upstatic.qiecdn.com/upload/web_pic/19b86f89949af0d1f7d8f8a84d31e52e_thumb.jpg" group-title="Tennis",助任务近期回放
+https://hls-broadcast-bd1.qiecdn.com/live/10053497rrhkangs.m3u8?timestamp=1796051833&secret=bb7c685e0d18ee762506626b1de84035&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10007060" tvg-name="中国女排经典五局大战" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10007060_261130230200.jpg" group-title="Tennis",中国女排经典五局大战
+https://hls-broadcast-bd1.qiecdn.com/live/10007060rt0HVxHu.m3u8?timestamp=1796051833&secret=70c300cc80e3333905148fa8dea97859&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10210280" tvg-name="靠哥说网球·弗莱德萨姆VS·皮加图" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10210280_261130230200.jpg" group-title="Tennis",靠哥说网球·弗莱德萨姆VS·皮加图
+https://hls-broadcast-bd1.qiecdn.com/live/10210280raDXVpOl.m3u8?timestamp=1796051834&secret=68646efe91e75778340cb7dcc22ac93e&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10193188" tvg-name="【小叶】挑战赛" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10193188_261130230159.jpg" group-title="Tennis",【小叶】挑战赛
+https://hls-broadcast-bd1.qiecdn.com/live/10193188rZPjTS2l.m3u8?timestamp=1796051834&secret=df7f962063140ed213ae2cd6c4826d53&token=2
+#EXTINF:-1 tvg-id="qie.game.10003922" tvg-name="品棋论道 江湖军棋" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10003922_261130230158.jpg" group-title="Game",品棋论道 江湖军棋
+https://hls-broadcast-bd1.qiecdn.com/live/10003922rWA1gwOr.m3u8?timestamp=1796051834&secret=e2955e878a0b24f0259e6d3dda2afe87&token=2
+#EXTINF:-1 tvg-id="qie.tennis.10209520" tvg-name="【杰克】弗雷德萨姆vs皮加图" tvg-logo="https://rpic.qiecdn.com/z2611/30/23/10209520_261130230200.jpg" group-title="Tennis",【杰克】弗雷德萨姆vs皮加图
+https://hls-broadcast-bd1.qiecdn.com/live/10209520rqYVqrzo.m3u8?timestamp=1796051835&secret=4083b4fcfc4b376e1a6b2217baefad1f&token=2
+#EXTINF:-1 tvg-id="qie.others.10075793" tvg-name="广东省大学生篮球超级联赛总决赛收官战" tvg-logo="https://rpic.qiecdn.com/z2611/30/21/10075793_261130213047.jpg" group-title="Others",广东省大学生篮球超级联赛总决赛收官战
+https://hls-broadcast-bd1.qiecdn.com/live/10075793rIPFtvHz.m3u8?timestamp=1796051836&secret=07ef33c14442f1ccb89908aaf06bb807&token=2
