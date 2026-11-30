@@ -13,63 +13,90 @@ r = cffi_requests.get(wr_url, headers=HEADERS,
                       impersonate="chrome", timeout=15)
 wr = r.text
 
-# Extract KEDUA object mapping dari b.src function
-# Pattern: b.src=function(e){return i.p+"static/chunks/"+({name_map}[e]||e)+"."+({hash_map}[e]+".js"
-# Cari semua object literal di dalam b.src
-src_func_start = wr.find('b.src=function')
-src_func_end = wr.find('};', src_func_start + 200)
-src_func = wr[src_func_start:src_func_end]
-print("b.src function:")
-print(src_func[:500])
-print("...")
+# Extract b.src function secara lengkap
+start = wr.find('b.src=function')
+# Cari closing }; yang match
+depth = 0
+end = start
+for i in range(start, len(wr)):
+    if wr[i] == '{':
+        depth += 1
+    elif wr[i] == '}':
+        depth -= 1
+        if depth == 0:
+            end = i + 1
+            break
 
-# Extract semua key:value pairs
-# Object 1 (name): {0:"styles",4:"4f1c...",323:"31d6cfe0",...}
-# Object 2 (hash): {0:"11901e...",4:"636bc...",323:"XXXXXXXX",...}
+src_func = wr[start:end]
+print(f"b.src length: {len(src_func)}")
 
-# Cari semua object di dalam src_func
-objects = re.findall(r'\{(\d+:"[^"]+",?\s*)+\}', src_func)
-print(f"\nObjects found: {len(objects)}")
+# Extract semua key:value dari kedua object
+# Object 1: {0:"styles",4:"4f1c...",323:"31d6cfe0",...}
+# Object 2: {0:"11901e...",4:"636bc...",323:"xxxxx",...}
+# Split by "||e)+." untuk dapat kedua object
+parts = src_func.split('||e)')
+print(f"Parts: {len(parts)}")
 
-for i, obj in enumerate(objects):
-    # Parse key:value
-    pairs = dict(re.findall(r'(\d+):"([^"]+)"', obj))
-    if "323" in pairs:
-        print(f"\nObject {i}: chunk 323 = {pairs['323']}")
-        # Print semua untuk konteks
-        for k, v in sorted(pairs.items(), key=lambda x: int(x[0])):
-            print(f"  {k}: {v}")
+# Object 1 (name) - sebelum ||e)
+obj1_str = parts[0]
+pairs1 = dict(re.findall(r'(\d+):"([^"]+)"', obj1_str))
 
-# Construct URL
-name_323 = None
-hash_323 = None
-for obj in objects:
-    pairs = dict(re.findall(r'(\d+):"([^"]+)"', obj))
-    if "323" in pairs:
-        if name_323 is None:
-            name_323 = pairs["323"]
-        else:
-            hash_323 = pairs["323"]
-
-if name_323 and hash_323:
-    url = f"{BASE}chunks/{name_323}.{hash_323}.js"
-    print(f"\n✅ URL: {url}")
-    
-    r = cffi_requests.get(url, headers=HEADERS,
-                          impersonate="chrome", timeout=20)
-    print(f"Status: {r.status_code}, Size: {len(r.text)}")
-    
-    if r.status_code == 200 and len(r.text) > 500:
-        text = r.text
-        for kw in [".wasm", "WebAssembly", "wasm", "zpEF", "sign",
-                   "instantiate", "base64", "binary"]:
-            for m in re.finditer(re.escape(kw), text):
-                start = max(0, m.start() - 150)
-                end = min(len(text), m.end() + 150)
-                snippet = text[start:end]
-                print(f"\n  --- [{kw}] ---")
-                for i2 in range(0, len(snippet), 70):
-                    print(f"  {snippet[i2:i2+70]}")
+# Object 2 (hash) - setelah ||e)+.
+if len(parts) > 1:
+    obj2_str = parts[1]
+    pairs2 = dict(re.findall(r'(\d+):"([^"]+)"', obj2_str))
 else:
-    print(f"\nname_323={name_323}, hash_323={hash_323}")
-    print("Chunk 323 tidak ada di mapping. Cek apakah lazy load berbeda.")   
+    pairs2 = {}
+
+print(f"\nObject 1 (name): {len(pairs1)} chunks")
+print(f"Object 2 (hash): {len(pairs2)} chunks")
+
+# Cari chunk 323
+if "323" in pairs1:
+    name = pairs1["323"]
+    print(f"\n✅ Chunk 323 name: {name}")
+else:
+    print(f"\n❌ 323 tidak di object 1")
+    print(f"Keys available: {sorted(pairs1.keys(), key=int)}")
+    raise SystemExit
+
+if "323" in pairs2:
+    h = pairs2["323"]
+    print(f"✅ Chunk 323 hash: {h}")
+    url = f"{BASE}chunks/{name}.{h}.js"
+else:
+    print(f"❌ 323 tidak di object 2")
+    print(f"Keys available: {sorted(pairs2.keys(), key=int)}")
+    # Mungkin format berbeda: name.js tanpa hash
+    url = f"{BASE}chunks/{name}.js"
+
+print(f"\nURL: {url}")
+r = cffi_requests.get(url, headers=HEADERS,
+                      impersonate="chrome", timeout=20)
+print(f"Status: {r.status_code}, Size: {len(r.text)} bytes")
+
+if r.status_code == 200 and len(r.text) > 500:
+    text = r.text
+    print(f"\n{'='*50}")
+    print(f"CONTENTS ({len(text)} bytes):")
+    print(f"{'='*50}")
+    
+    # Print first 500 chars
+    print(text[:500])
+    print("...")
+    
+    for kw in [".wasm", "wasm", "zpEF", "sign", "instantiate",
+               "WebAssembly", "base64", "binary", "module"]:
+        for m in re.finditer(re.escape(kw), text):
+            s = max(0, m.start() - 100)
+            e = min(len(text), m.end() + 100)
+            print(f"\n  --- [{kw}] ---")
+            print(text[s:e])
+else:
+    print("Gagal download. Coba URL alternatif:")
+    # Mungkin tanpa dots
+    alt = f"{BASE}chunks/{name}.js"
+    print(f"  {alt}")
+    r2 = cffi_requests.get(alt, headers=HEADERS,
+                           impersonate="chrome", timeout=10)
+    print(f"  Status: {r2.status_code}, Size: {len(r2.text)}")   
