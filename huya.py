@@ -2,6 +2,7 @@ import requests
 import re
 import json
 from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib3
 
 urllib3.disable_warnings()
@@ -51,20 +52,14 @@ def fetch(url):
 
 
 def extract_matches(html):
-    """Ekstrak JSON dari self.__next_f.push([1,"..."])"""
     matches = []
-
-    # Ambil semua string di dalam self.__next_f.push([1,"..."])
     pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
     chunks = re.findall(pattern, html, re.DOTALL)
 
-    # Join semua chunks jadi satu string besar
     full_text = ""
     for chunk in chunks:
-        # Unescape JSON string
         full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
 
-    # Cari semua objek JSON yang punya "home_en"
     obj_pattern = r'\{[^{}]*"home_en"[^{}]*\}'
     for m in re.finditer(obj_pattern, full_text):
         try:
@@ -79,15 +74,12 @@ def extract_matches(html):
         stream_url = obj.get("stream_url", "")
         start_time = obj.get("startTime", 0)
         home_logo = obj.get("home_logo", "")
-        away_logo = obj.get("away_logo", "")
         league_logo = obj.get("league_logo", "")
 
         if not home or not away:
             continue
         if home_logo == "$undefined":
             home_logo = ""
-        if away_logo == "$undefined":
-            away_logo = ""
         if league_logo == "$undefined":
             league_logo = ""
 
@@ -98,11 +90,9 @@ def extract_matches(html):
             "stream_url": stream_url,
             "startTime": start_time,
             "home_logo": home_logo,
-            "away_logo": away_logo,
             "league_logo": league_logo,
         })
 
-    # Dedup by name + time
     seen = set()
     unique = []
     for m in matches:
@@ -114,14 +104,11 @@ def extract_matches(html):
 
 
 def get_wib_dt(match):
-    """Konversi startTime (unix ms) ke WIB"""
     st = match.get("startTime", 0)
     if st:
         dt_utc = datetime.fromtimestamp(st / 1000, tz=UTC)
         dt_wib = dt_utc.astimezone(WIB)
         return dt_wib.strftime("%d/%m/%Y %H:%M"), dt_wib
-
-    # Fallback: match_time "15:00" → asumsikan UTC
     try:
         h, m = map(int, match["match_time"].split(":"))
         now = datetime.now(tz=UTC).replace(hour=h, minute=m, second=0, microsecond=0)
@@ -132,10 +119,7 @@ def get_wib_dt(match):
 
 
 def parse_player_page(html):
-    """Ekstrak URL streaming dari halaman player."""
     streams = []
-
-    # Pattern 1: var d1="..." var d2="..." var d3="..." → concat
     var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
     variables = {}
     for m in re.finditer(var_pattern, html):
@@ -158,7 +142,6 @@ def parse_player_page(html):
                 if resolved not in streams:
                     streams.append(resolved)
 
-    # Pattern 2: URL langsung
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
@@ -170,7 +153,6 @@ def parse_player_page(html):
                 if url and url not in streams:
                     streams.append(url)
 
-    # Pattern 3: getRandomStream
     if not streams:
         btn_pattern = r"getRandomStream\('([^']+)',\s*'([^']+)'\)"
         btns = re.findall(btn_pattern, html)
@@ -180,7 +162,8 @@ def parse_player_page(html):
         dom_file = dom_file.group(1) if dom_file else "domainsz77.txt"
         domains = []
         try:
-            dom_html = fetch(dom_file if dom_file.startswith("http") else BASE_URL + "/" + dom_file)
+            dom_url = dom_file if dom_file.startswith("http") else BASE_URL + "/" + dom_file
+            dom_html = fetch(dom_url)
             domains = [d.strip() for d in dom_html.strip().split('\n') if d.strip()]
         except:
             pass
@@ -199,7 +182,6 @@ def parse_player_page(html):
 
 
 def get_logo(category, home_logo, league_logo):
-    # Prioritas: logo dari data → kategori → empty
     if home_logo and home_logo != "$undefined":
         return home_logo
     if league_logo and league_logo != "$undefined":
@@ -208,6 +190,33 @@ def get_logo(category, home_logo, league_logo):
         if key.lower() in category.lower():
             return logo
     return ""
+
+
+def process_match(match):
+    if not match["stream_url"]:
+        return None
+    try:
+        detail_html = fetch(match["stream_url"])
+    except Exception as ex:
+        print(f"      ⚠ {match['name']}: {ex}")
+        return None
+
+    streams = parse_player_page(detail_html)
+    if not streams:
+        print(f"      ⚠ {match['name']}: No stream")
+        return None
+
+    date_wib, wib_dt = get_wib_dt(match)
+    logo = get_logo(match["category"], match["home_logo"], match["league_logo"])
+
+    return {
+        "name": match["name"],
+        "category": match["category"],
+        "date_wib": date_wib,
+        "logo": logo,
+        "streams": streams,
+        "wib_dt": wib_dt,
+    }
 
 
 def generate_m3u(entries, filename="playlist.m3u"):
@@ -241,41 +250,36 @@ def main():
         print("   ⚠ Tidak ada match!")
         return
 
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+          "AppleWebKit/537.36 (KHTML, like Gecko) "
+          "Chrome/120.0.0.0 Safari/537.36")
+
     entries = []
-    for i, match in enumerate(matches, 1):
-        print(f"   [{i}/{len(matches)}] {match['name']} | {match['category']} | {match['match_time']}")
-        if not match["stream_url"]:
-            continue
-
-        try:
-            detail_html = fetch(match["stream_url"])
-        except Exception as ex:
-            print(f"      ⚠ {ex}")
-            continue
-
-        streams = parse_player_page(detail_html)
-        if not streams:
-            print(f"      ⚠ No stream")
-            continue
-
-        date_wib, wib_dt = get_wib_dt(match)
-        ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-              "AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/120.0.0.0 Safari/537.36")
-        logo = get_logo(match["category"], match["home_logo"], match["league_logo"])
-
-        for stream in streams:
-            entries.append({
-                "name": match["name"],
-                "category": match["category"],
-                "date_wib": date_wib,
-                "logo": logo,
-                "stream_url": stream,
-                "user_agent": ua,
-                "referrer": SITE_DOMAIN,
-                "sort_key": wib_dt,
-            })
-            print(f"      ✓ {stream}")
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        futures = {
+            pool.submit(process_match, m): m for m in matches
+        }
+        for future in as_completed(futures):
+            match = futures[future]
+            try:
+                result = future.result()
+            except Exception as ex:
+                print(f"   ⚠ {match['name']}: {ex}")
+                continue
+            if not result:
+                continue
+            for stream in result["streams"]:
+                entries.append({
+                    "name": result["name"],
+                    "category": result["category"],
+                    "date_wib": result["date_wib"],
+                    "logo": result["logo"],
+                    "stream_url": stream,
+                    "user_agent": ua,
+                    "referrer": SITE_DOMAIN,
+                    "sort_key": result["wib_dt"],
+                })
+                print(f"   ✓ {result['name']} → {stream}")
 
     entries.sort(key=lambda x: x["sort_key"])
     generate_m3u(entries)
