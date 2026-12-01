@@ -45,7 +45,7 @@ def fetch(url):
 def parse_events(html):
     soup = BeautifulSoup(html, "html.parser")
     events = []
-    for table in soup.select("table.schedule-table"):
+    for table in soup.find_all("table"):
         section = ""
         prev = table.find_previous(["h2", "h3"])
         if prev:
@@ -59,17 +59,34 @@ def parse_events(html):
                 continue
             name = link_el.get_text(strip=True)
             href = link_el.get("href", "").strip()
-            time_el = row.select_one("td.event-start-time")
-            if not time_el:
+            if not href:
                 continue
-            time_str = time_el.get_text(strip=True)
+            time_str = ""
+            for cell in cells[1:]:
+                t = cell.get_text(strip=True)
+                if re.match(r"^\d+d\s", t):
+                    continue
+                if re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Des)\s+\d", t) or \
+                   re.search(r"\d{1,2}:\d{2}\s*(AM|PM)?", t) or \
+                   re.search(r"\d{1,2}[.:]\d{2}", t):
+                    time_str = t
+                    break
+            if not time_str:
+                continue
             events.append({
                 "name": name,
                 "href": urljoin(BASE_URL, href),
                 "time_str": time_str,
                 "section": section,
             })
-    return events
+    seen = set()
+    unique = []
+    for e in events:
+        key = (e["name"], e["time_str"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(e)
+    return unique
 
 
 def parse_time_to_wib(time_str):
