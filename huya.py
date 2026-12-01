@@ -455,7 +455,7 @@ def main():
     # Phase 1: Parallel fetch player pages
     print(f"\n   Fetching {len(matches)} player pages (7 threads)...")
     entries = []
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=20) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
         for future in as_completed(futures):
             try:
