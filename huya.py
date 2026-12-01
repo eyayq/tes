@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+NontonGP M3U Playlist Generator
 """
 
 import re
@@ -12,16 +13,16 @@ from urllib.parse import urlparse
 BASE_URL = "https://esp32.nontonx.com"
 WIB = timezone(timedelta(hours=7))
 
-TVC_LOGO = (
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/"
-    "MotoGP_logo_%282024%29.svg/512px-MotoGP_logo_%282024%29.svg.png"
-)
+LOGOS = {
+    "MotoGP":   "https://imgs.search.brave.com/7C1qbXqUGcqNHKhZEFzEcOBU4J3HNz1-1kz0rl2kn9Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vYmpl/dG9zLXhsay5lc3Rh/dGljb3MtbWFyY2Eu/Y29tL3VwbG9hZHMv/MjAyNC8xMi8wNC8x/NzMxOTE5MjU4NjM0/Ny5qcGVn",
+    "F1":       "https://www.crash.net/sites/default/files/2025-03/XPB_1256792_HiRes.jpg?width=1200&format=webp&aspect_ratio=16:9",
+    "WorldSBK": "https://www.crash.net/sites/default/files/2025-03/XPB_1256792_HiRes.jpg?width=1200&format=webp&aspect_ratio=16:9",
+}
 
 CATEGORIES = {
-    "MotoGP":   f"{BASE_URL}/mgpplayer2",
     "WorldSBK": f"{BASE_URL}/wsbkplayer1",
+    "MotoGP":   f"{BASE_URL}/mgpplayer2",
     "F1":       f"{BASE_URL}/formulaplayer1",
-    "RandomTV": f"{BASE_URL}/randomplayer",
 }
 
 HEADERS = {
@@ -55,10 +56,6 @@ def is_proxy_url(url: str) -> bool:
 
 
 def extract_stream_urls(html: str) -> list:
-    """
-    Ambil SEMUA URL di HTML yang mengandung /hls/
-    dan berakhir stream.m3u8 atau master.m3u8.
-    """
     pattern = r'https?://[^\s"\'<>\\]+?/hls/(?:stream|master)\.m3u8'
     urls = re.findall(pattern, html)
 
@@ -146,6 +143,7 @@ def extract_match_info(html: str, category: str) -> list:
 def build_m3u_line(title: str, group: str, stream_url: str,
                    dt: datetime = None) -> str:
     referrer = f"{BASE_URL}/"
+    logo = LOGOS.get(group, LOGOS["WorldSBK"])
 
     display_title = title
     if dt:
@@ -153,7 +151,7 @@ def build_m3u_line(title: str, group: str, stream_url: str,
 
     extinf = (
         f'#EXTINF:-1 '
-        f'tvg-logo="{TVC_LOGO}" '
+        f'tvg-logo="{logo}" '
         f'group-title="{group}",'
         f'{display_title}'
     )
