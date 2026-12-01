@@ -2,13 +2,13 @@ import requests
 from bs4 import BeautifulSoup
 import re
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 import urllib3
 
 urllib3.disable_warnings()
 
 BASE_URL = "http://www.fawanews.sc/"
-SITE_DOMAIN = "http://www.fawanews.sc"  # untuk referrer
+SITE_DOMAIN = "http://www.fawanews.sc"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -62,18 +62,14 @@ def parse_main_page(html):
 
 def parse_detail_page(html):
     streams = []
-
-    # Ambil semua var, STRIP spasi di setiap value
     var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
     variables = {}
     for m in re.finditer(var_pattern, html):
-        variables[m.group(1)] = m.group(2).strip()  # ← FIX: strip()
+        variables[m.group(1)] = m.group(2)
 
-    # Cari array
     arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
     if arr_match:
-        exprs = arr_match.group(1)
-        for expr in exprs.split(','):
+        for expr in arr_match.group(1).split(','):
             expr = expr.strip()
             if not expr:
                 continue
@@ -82,12 +78,12 @@ def parse_detail_page(html):
                 lambda m: variables.get(m.group(1), m.group(1)),
                 expr
             )
-            resolved = resolved.replace('+', '').strip()  # ← FIX: strip()
+            resolved = resolved.replace('+', '')
+            resolved = re.sub(r'\s+', '', resolved)
             if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
                 if resolved not in streams:
                     streams.append(resolved)
 
-    # Fallback
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
@@ -95,7 +91,7 @@ def parse_detail_page(html):
             r'https?://[^\s"\'<>]+\.mpd[^\s"\'<>]*',
         ]:
             for url in re.findall(pat, html):
-                url = url.strip().rstrip('",)')
+                url = re.sub(r'\s+', '', url).rstrip('",)')
                 if url and url not in streams:
                     streams.append(url)
 
@@ -103,7 +99,6 @@ def parse_detail_page(html):
 
 
 def convert_to_wib(time_str):
-    """GMT+1 → WIB (+6 jam)"""
     h, m = map(int, time_str.split(":"))
     dt = datetime(2026, 12, 1, h, m, tzinfo=SITE_TZ)
     wib_dt = dt.astimezone(WIB)
@@ -135,11 +130,15 @@ def main():
     print("1. Fetch halaman utama...")
     html = fetch(BASE_URL)
     matches = parse_main_page(html)
-    print(f"2. Match: {len(matches)}")
+    print(f"2. Match ditemukan: {len(matches)}")
+
+    if not matches:
+        print("   ⚠ Tidak ada match!")
+        return
 
     entries = []
     for i, match in enumerate(matches, 1):
-        print(f"   [{i}] {match['name']} | {match['time']}")
+        print(f"   [{i}/{len(matches)}] {match['name']} | {match['time']}")
         try:
             detail_html = fetch(match["url"])
         except Exception as ex:
@@ -164,7 +163,7 @@ def main():
                 "logo": match["logo"],
                 "stream_url": stream,
                 "user_agent": ua,
-                "referrer": SITE_DOMAIN,  # ← FIX: domain web, bukan IP stream
+                "referrer": SITE_DOMAIN,
                 "sort_key": wib_dt,
             })
             print(f"      ✓ {stream}")
