@@ -17,7 +17,7 @@ HEADERS = {
     "Referer": SITE_DOMAIN,
 }
 WIB = timezone(timedelta(hours=7))
-SITE_TZ = timezone(timedelta(hours=1))  # CET (German site)
+SITE_TZ = timezone.utc
 
 CATEGORIES = [
     ("Soccer", "/soccer"),
@@ -29,7 +29,6 @@ CATEGORIES = [
     ("Motorsports", "/motorsports"),
 ]
 
-# German month abbreviations
 GERMAN_MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4,
     "Mai": 5, "Jun": 6, "Jul": 7, "Aug": 8,
@@ -44,69 +43,50 @@ def fetch(url):
 
 
 def parse_events(html):
-    """Parse table match per match dari halaman kategori."""
     soup = BeautifulSoup(html, "html.parser")
     events = []
-
-    # Cari semua table
-    for table in soup.find_all("table"):
+    for table in soup.select("table.schedule-table"):
+        section = ""
+        prev = table.find_previous(["h2", "h3"])
+        if prev:
+            section = prev.get_text(strip=True)
         for row in table.select("tbody tr"):
             cells = row.find_all("td")
             if len(cells) < 2:
                 continue
-
             link_el = cells[0].select_one("a")
             if not link_el:
-                # Mungkin nama match langsung di td tanpa link
-                text = cells[0].get_text(strip=True)
-                if not text:
-                    continue
-                name = text
-                href = ""
-            else:
-                name = link_el.get_text(strip=True)
-                href = link_el.get("href", "").strip()
-
-            # Ambil waktu dari cell berikutnya
-            time_text = ""
-            for cell in cells[1:]:
-                t = cell.get_text(strip=True)
-                if t and not t.startswith("0d"):
-                    time_text = t
-                    break
-                # Kalau cell-nya countdown "0d 3h 6m 6s", skip
-                if re.match(r"^\d+d\s", t):
-                    continue
-
-            if not time_text:
-                # Coba ambil dari class event-start-time
-                time_el = row.select_one(".event-start-time")
-                if time_el:
-                    time_text = time_el.get_text(strip=True)
-
-            if not time_text:
                 continue
-
+            name = link_el.get_text(strip=True)
+            href = link_el.get("href", "").strip()
+            time_el = row.select_one("td.event-start-time")
+            if not time_el:
+                continue
+            time_str = time_el.get_text(strip=True)
             events.append({
                 "name": name,
-                "href": urljoin(BASE_URL, href) if href else "",
-                "time_str": time_text,
+                "href": urljoin(BASE_URL, href),
+                "time_str": time_str,
+                "section": section,
             })
-
-    # Dedup
-    seen = set()
-    unique = []
-    for e in events:
-        key = (e["name"], e["time_str"])
-        if key not in seen:
-            seen.add(key)
-            unique.append(e)
-    return unique
+    return events
 
 
 def parse_time_to_wib(time_str):
-    """Parse '2 Des 2026, 2.45' atau 'Dec 1, 2026 11:45 AM' → WIB"""
-    # Format Jerman: "2 Des 2026, 2.45"
+    try:
+        dt = datetime.strptime(time_str, "%B %d, %Y %I:%M %p")
+        dt = dt.replace(tzinfo=SITE_TZ)
+        wib_dt = dt.astimezone(WIB)
+        return wib_dt.strftime("%d/%m/%Y %H:%M"), wib_dt
+    except:
+        pass
+    try:
+        dt = datetime.strptime(time_str, "%b %d, %Y %I:%M %p")
+        dt = dt.replace(tzinfo=SITE_TZ)
+        wib_dt = dt.astimezone(WIB)
+        return wib_dt.strftime("%d/%m/%Y %H:%M"), wib_dt
+    except:
+        pass
     m = re.match(r"(\d{1,2})\s+(\w{3})\s+(\d{4}),?\s+(\d{1,2})[.:](\d{2})", time_str)
     if m:
         day = int(m.group(1))
@@ -117,16 +97,6 @@ def parse_time_to_wib(time_str):
         dt = datetime(year, month, day, hour, minute, tzinfo=SITE_TZ)
         wib_dt = dt.astimezone(WIB)
         return wib_dt.strftime("%d/%m/%Y %H:%M"), wib_dt
-
-    # Format Inggris: "Dec 1, 2026 11:45 AM"
-    try:
-        dt = datetime.strptime(time_str, "%b %d, %Y %I:%M %p")
-        dt = dt.replace(tzinfo=SITE_TZ)
-        wib_dt = dt.astimezone(WIB)
-        return wib_dt.strftime("%d/%m/%Y %H:%M"), wib_dt
-    except:
-        pass
-
     return time_str, None
 
 
@@ -156,6 +126,7 @@ def parse_player_page(html, page_url):
     for stream_path, subdomain in btns:
         for domain in domains:
             url = f"https://{subdomain}.{domain}/{stream_path}"
+            url = re.sub(r'\s+', '', url)
             if url not in streams:
                 streams.append(url)
 
@@ -164,6 +135,7 @@ def parse_player_page(html, page_url):
         if auto_load:
             for domain in domains:
                 url = f"https://{sub_default}.{domain}/{auto_load.group(1)}"
+                url = re.sub(r'\s+', '', url)
                 if url not in streams:
                     streams.append(url)
 
@@ -193,7 +165,6 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 def main():
     entries = []
-
     for cat_name, cat_path in CATEGORIES:
         cat_url = urljoin(BASE_URL, cat_path)
         print(f"\n📂 {cat_name}")
@@ -212,7 +183,6 @@ def main():
             print(f"   [{i}] {ev['name']} | {ev['time_str']}")
             if not ev["href"]:
                 continue
-
             try:
                 detail_html = fetch(ev["href"])
             except Exception as ex:
@@ -228,11 +198,12 @@ def main():
             ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/120.0.0.0 Safari/537.36")
+            group = ev["section"] if ev.get("section") else cat_name
 
             for stream in streams:
                 entries.append({
                     "name": ev["name"],
-                    "category": cat_name,
+                    "category": group,
                     "date_wib": date_wib,
                     "logo": "",
                     "stream_url": stream,
