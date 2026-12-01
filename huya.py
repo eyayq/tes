@@ -104,6 +104,21 @@ def fetch_playwright(url, timeout=15000):
         return None
 
 
+def fetch_main_page():
+    """Fetch main page dengan Playwright (bypass Cloudflare)."""
+    browser = get_browser()
+    context = browser.new_context(
+        user_agent=HEADERS["User-Agent"],
+        ignore_https_errors=True,
+    )
+    page = context.new_page()
+    page.goto(BASE_URL + "/", wait_until="networkidle", timeout=30000)
+    page.wait_for_timeout(5000)
+    html = page.content()
+    context.close()
+    return html
+
+
 # ─── Decode ───
 def _decode_stream(encoded):
     try:
@@ -132,7 +147,6 @@ def extract_matches(html):
         except:
             continue
 
-        # HANYA LIVE
         if obj.get("status") != 1:
             continue
 
@@ -394,12 +408,13 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch halaman utama...")
-    html = fetch(BASE_URL + "/")
+    print("1. Fetch halaman utama (Playwright)...")
+    html = fetch_main_page()
     matches = extract_matches(html)
     print(f"2. Match LIVE: {len(matches)}")
     if not matches:
         print("   ⚠ Tidak ada match live!")
+        close_browser()
         return
 
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
