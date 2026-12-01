@@ -16,7 +16,7 @@ WIB = timezone(timedelta(hours=7))
 LOGOS = {
     "MotoGP":   "https://imgs.search.brave.com/7C1qbXqUGcqNHKhZEFzEcOBU4J3HNz1-1kz0rl2kn9Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vYmpl/dG9zLXhsay5lc3Rh/dGljb3MtbWFyY2Eu/Y29tL3VwbG9hZHMv/MjAyNC8xMi8wNC8x/NzMxOTE5MjU4NjM0/Ny5qcGVn",
     "F1":       "https://www.crash.net/sites/default/files/2025-03/XPB_1256792_HiRes.jpg?width=1200&format=webp&aspect_ratio=16:9",
-    "WorldSBK": "https://www.crash.net/sites/default/files/2025-03/XPB_1256792_HiRes.jpg?width=1200&format=webp&aspect_ratio=16:9",
+    "WorldSBK": "https://resources.motogp.pulselive.com/photo-resources/2026/04/29/e44bf345-1f5a-424c-8988-a4286433c27f/MGP26_Launch-copy.jpg?width=850&height=850",
 }
 
 CATEGORIES = {
