@@ -29,6 +29,16 @@ CATEGORIES = [
     ("Motorsports", "/motorsports"),
 ]
 
+CATEGORY_LOGOS = {
+    "Soccer": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "MLB": "https://commons.wikimedia.org/wiki/Special:FilePath/Major_League_Baseball_logo.svg?width=200",
+    "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
+    "NFL": "https://commons.wikimedia.org/wiki/Special:FilePath/NFL_50th_anniversary_logo.png?width=200",
+    "NHL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LNH_2025.png?width=200",
+    "Fighting": "https://commons.wikimedia.org/wiki/Special:FilePath/UFC_Logo.png?width=200",
+    "Motorsports": "https://commons.wikimedia.org/wiki/Special:FilePath/New_era_F1_logo.png?width=200",
+}
+
 GERMAN_MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4,
     "Mai": 5, "Jun": 6, "Jul": 7, "Aug": 8,
@@ -159,6 +169,15 @@ def parse_player_page(html, page_url):
     return streams
 
 
+def get_logo(group):
+    if group in CATEGORY_LOGOS:
+        return CATEGORY_LOGOS[group]
+    for key, logo in CATEGORY_LOGOS.items():
+        if key.lower() in group.lower():
+            return logo
+    return ""
+
+
 def generate_m3u(entries, filename="playlist.m3u"):
     lines = ["#EXTM3U"]
     for e in entries:
@@ -166,7 +185,7 @@ def generate_m3u(entries, filename="playlist.m3u"):
         inf = (
             f'#EXTINF:-1 '
             f'tvg-logo="{e["logo"]}" '
-            f'group-title="{e["category"]}" '
+            f'group-title="live & nantikan" '
             f'tvg-name="{e["name"]}",{title}'
         )
         lines.append(inf)
@@ -216,13 +235,14 @@ def main():
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/120.0.0.0 Safari/537.36")
             group = ev["section"] if ev.get("section") else cat_name
+            logo = get_logo(group)
 
             for stream in streams:
                 entries.append({
                     "name": ev["name"],
                     "category": group,
                     "date_wib": date_wib,
-                    "logo": "",
+                    "logo": logo,
                     "stream_url": stream,
                     "user_agent": ua,
                     "referrer": SITE_DOMAIN,
