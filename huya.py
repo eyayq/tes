@@ -52,7 +52,7 @@ CATEGORY_LOGOS = {
     "Hockey": "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.svg?width=200",
 }
 
-# ─── Playwright (singleton, thread-safe via lock) ───
+# ─── Playwright singleton ───
 _pw_instance = None
 _browser = None
 _pw_lock = threading.Lock()
@@ -85,7 +85,7 @@ def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
         h["Referer"] = referer
-    r = cffi_requests.get(url, headers=h, timeout=20, impersonate="chrome120")
+    r = cffi_requests.get(url, headers=h, timeout=15, impersonate="chrome120")
     r.raise_for_status()
     return r.text
 
@@ -102,26 +102,6 @@ def fetch_main_page():
     html = page.content()
     context.close()
     return html
-
-
-def fetch_playwright(url, timeout=15000):
-    """Fetch URL dengan Playwright (sequential, thread-safe)."""
-    with _pw_lock:
-        browser = get_browser()
-        context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
-            ignore_https_errors=True,
-        )
-        page = context.new_page()
-        try:
-            page.goto(url, wait_until="networkidle", timeout=timeout)
-            page.wait_for_timeout(3000)
-            html = page.content()
-            context.close()
-            return html
-        except:
-            context.close()
-            return None
 
 
 # ─── Decode ───
@@ -210,24 +190,20 @@ def get_wib_dt(match):
 def parse_player_page(html):
     streams = []
 
-    # Ch 1, Ch 2, Ch 3... dari loadStream
     for encoded in re.findall(r"loadStream\('([^']+)',\s*this\)", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    # Redirect Stream 1, 2, 3... dari __secure_nav
     for encoded in re.findall(r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    # ACE stream
     for ace_url in re.findall(r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
 
-    # Fallback: var JS concat
     if not streams:
         var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
         variables = {}
@@ -249,7 +225,6 @@ def parse_player_page(html):
                     if resolved not in streams:
                         streams.append(resolved)
 
-    # Fallback: URL langsung
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*',
@@ -263,77 +238,37 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Extract m3u8/flv/mpd dari HTML ───
-def _extract_from_html(html):
-    # 1. URL langsung
-    all_urls = re.findall(
-        r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*', html
-    )
-    for s in all_urls:
-        s = s.replace('\\/', '/').replace('\\u002F', '/').replace('\\u0026', '&')
-        s = re.sub(r'\s+', '', s).rstrip('",)')
-        if s and len(s) > 10:
-            return s
-
-    # 2. Var JS concat
-    var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
-    variables = {}
-    for m in re.finditer(var_pattern, html):
-        variables[m.group(1)] = m.group(2)
-    arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
-    if arr_match:
-        for expr in arr_match.group(1).split(','):
-            expr = expr.strip()
-            if not expr:
-                continue
-            resolved = re.sub(
-                r'\b(\w+)\b',
-                lambda m: variables.get(m.group(1), m.group(1)),
-                expr
-            )
-            resolved = resolved.replace('+', '').replace(' ', '')
-            if re.search(r'\.(m3u8|flv|mpd)', resolved):
-                return resolved
-
-    # 3. Base64
-    for encoded in re.findall(r'["\']([A-Za-z0-9+/=]{30,})["\']', html):
-        decoded = _decode_stream(encoded)
-        if decoded and re.search(r'\.(m3u8|flv|mpd)', decoded):
-            return decoded
-
-    # 4. src="..." di video/iframe
-    src_match = re.search(r'(?:src|source)\s*=\s*["\'](https?://[^"\']+?\.(?:m3u8|flv|mpd))["\']', html)
-    if src_match:
-        return src_match.group(1)
-
-    return None
-
-
-# ─── Resolve stream (curl_cffi → Playwright) ───
+# ─── Intercept: langsung keluar saat dapat stream ───
 def resolve_stream(url):
-    parsed = urlparse(url)
-    referer = f"{parsed.scheme}://{parsed.netloc}/"
+    with _pw_lock:
+        browser = get_browser()
+        context = browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            ignore_https_errors=True,
+        )
+        page = context.new_page()
+        captured = []
+        done = threading.Event()
 
-    # Step 1: curl_cffi (fast)
-    try:
-        html = fetch(url, referer=referer)
-        stream = _extract_from_html(html)
-        if stream:
-            return stream
-    except:
-        pass
+        def on_request(request):
+            if done.is_set():
+                return
+            req_url = request.url
+            if re.search(r'\.(m3u8|flv|mpd)', req_url):
+                captured.append(req_url)
+                done.set()
 
-    # Step 2: Playwright (render JS)
-    try:
-        html = fetch_playwright(url)
-        if html:
-            stream = _extract_from_html(html)
-            if stream:
-                return stream
-    except:
-        pass
+        page.on("request", on_request)
 
-    return None
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=10000)
+            done.wait(timeout=8)
+        except:
+            pass
+        finally:
+            context.close()
+
+        return captured[0] if captured else None
 
 
 # ─── Filter ───
@@ -359,9 +294,8 @@ def get_logo(category, home_logo, league_logo):
     return ""
 
 
-# ─── Phase 1: Fetch player pages (parallel) ───
+# ─── Phase 1: Fetch player page ───
 def fetch_player_page(match):
-    """Fetch player page & extract raw stream URLs (parallel-safe)."""
     if not match["stream_url"]:
         return None
     try:
@@ -374,7 +308,6 @@ def fetch_player_page(match):
     if not raw_streams:
         return None
 
-    # Filter yang nggak playable
     playable = [s for s in raw_streams if is_playable(s)]
     if not playable:
         return None
@@ -388,32 +321,6 @@ def fetch_player_page(match):
         "league_logo": match["league_logo"],
         "raw_streams": playable,
     }
-
-
-# ─── Phase 2: Resolve URLs (sequential, Playwright-safe) ───
-def resolve_all(entries):
-    """Resolve semua raw stream URLs → m3u8/flv (sequential)."""
-    print(f"\n3. Resolve stream URLs...")
-    total = sum(len(e["raw_streams"]) for e in entries)
-    count = 0
-
-    for e in entries:
-        resolved = []
-        for s in e["raw_streams"]:
-            count += 1
-            if re.search(r'\.(m3u8|flv|mpd)', s):
-                resolved.append(s)
-            else:
-                real = resolve_stream(s)
-                if real:
-                    resolved.append(real)
-                    print(f"   [{count}/{total}] ✓ {s[:45]} → {real[:55]}")
-                else:
-                    resolved.append(s)
-                    print(f"   [{count}/{total}] ⚠ {s[:45]} (unresolved)")
-        e["resolved_streams"] = resolved
-
-    return entries
 
 
 # ─── Generate M3U ───
@@ -452,10 +359,10 @@ def main():
           "AppleWebKit/537.36 (KHTML, like Gecko) "
           "Chrome/120.0.0.0 Safari/537.36")
 
-    # Phase 1: Parallel fetch player pages
-    print(f"\n   Fetching {len(matches)} player pages (7 threads)...")
+    # Phase 1: Parallel fetch
+    print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
-    with ThreadPoolExecutor(max_workers=20) as pool:
+    with ThreadPoolExecutor(max_workers=50) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
         for future in as_completed(futures):
             try:
@@ -468,12 +375,30 @@ def main():
                 continue
             entries.append(result)
 
-    print(f"   Got {len(entries)} matches with streams.")
+    print(f"   Got {len(entries)} matches.")
 
-    # Phase 2: Sequential resolve (Playwright-safe)
-    entries = resolve_all(entries)
+    # Phase 2: Intercept streams (sequential)
+    total = sum(len(e["raw_streams"]) for e in entries)
+    print(f"\n   Phase 2: Intercept {total} streams...")
+    count = 0
 
-    # Build final entries
+    for e in entries:
+        resolved = []
+        for s in e["raw_streams"]:
+            count += 1
+            if re.search(r'\.(m3u8|flv|mpd)', s):
+                resolved.append(s)
+                print(f"   [{count}/{total}] ✓ {s[:55]}")
+            else:
+                real = resolve_stream(s)
+                if real:
+                    resolved.append(real)
+                    print(f"   [{count}/{total}] ✓ {s[:35]} → {real[:50]}")
+                else:
+                    print(f"   [{count}/{total}] ✗ {s[:40]} (no stream)")
+        e["resolved_streams"] = resolved
+
+    # Build M3U
     final_entries = []
     for e in entries:
         date_wib, wib_dt = get_wib_dt(e)
