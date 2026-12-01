@@ -13,6 +13,12 @@ from urllib.parse import urlparse
 BASE_URL = "https://esp32.nontonx.com"
 WIB = timezone(timedelta(hours=7))
 
+# Logo MotoGP Valencia
+TVC_LOGO = (
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/"
+    "MotoGP_logo_%282024%29.svg/512px-MotoGP_logo_%282024%29.svg.png"
+)
+
 CATEGORIES = {
     "MotoGP":   f"{BASE_URL}/mgpplayer2",
     "WorldSBK": f"{BASE_URL}/wsbkplayer1",
@@ -40,6 +46,19 @@ def fetch_page(url: str) -> str:
             if attempt == 2:
                 print(f"  [WARN] Gagal fetch {url}: {e}")
     return ""
+
+
+def is_proxy_url(url: str) -> bool:
+    """
+    Filter URL proxy base64 seperti:
+    https://master.idxplayer.com/aHR0cDovLzE0OC4yNTEuNi4yMDc6ODA4OC9obHMvc3RyZWFtLm0zdTg=.m3u8
+    Path mengandung segmen base64 panjang (>20 char).
+    """
+    path = urlparse(url).path
+    for seg in path.split("/"):
+        if len(seg) > 20 and re.match(r'^[A-Za-z0-9+/=]+$', seg):
+            return True
+    return False
 
 
 def extract_stream_urls(html: str) -> list:
@@ -70,7 +89,13 @@ def extract_stream_urls(html: str) -> list:
             if val and (".m3u8" in val or ".flv" in val):
                 urls.add(val)
 
-    return list(urls)
+    # Filter URL proxy base64
+    filtered = [u for u in urls if not is_proxy_url(u)]
+    removed = len(urls) - len(filtered)
+    if removed:
+        print(f"    [FILTER] {removed} URL proxy base64 dihapus")
+
+    return filtered
 
 
 def parse_datetime(text: str):
@@ -142,7 +167,8 @@ def extract_match_info(html: str, category: str) -> list:
     return matches
 
 
-def build_m3u_line(title: str, stream_url: str, dt: datetime = None) -> str:
+def build_m3u_line(title: str, group: str, stream_url: str,
+                   dt: datetime = None) -> str:
     # Referrer = domain web player (NontonGP)
     referrer = f"{BASE_URL}/"
 
@@ -151,8 +177,13 @@ def build_m3u_line(title: str, stream_url: str, dt: datetime = None) -> str:
         dt_str = dt.strftime("%d/%m %H:%M")
         display_title = f"{title} [{dt_str} WIB]"
 
-    # TANPA tvg-logo, TANPA group-title
-    extinf = f'#EXTINF:-1,{display_title}'
+    # tvg-logo + group-title
+    extinf = (
+        f'#EXTINF:-1,'
+        f'tvg-logo="{TVC_LOGO}",'
+        f'group-title="{group}",'
+        f'{display_title}'
+    )
 
     vlc_opts = (
         f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}\n'
@@ -174,7 +205,7 @@ def main():
             continue
 
         stream_urls = extract_stream_urls(html)
-        print(f"    Ditemukan {len(stream_urls)} URL streaming")
+        print(f"    Ditemukan {len(stream_urls)} URL streaming (valid)")
 
         matches = extract_match_info(html, category)
         print(f"    Ditemukan {len(matches)} info pertandingan")
@@ -184,6 +215,7 @@ def main():
                 stream = stream_urls[i % len(stream_urls)]
                 all_entries.append({
                     "title": match["title"],
+                    "group": category,
                     "url": stream,
                     "datetime": match["datetime"],
                 })
@@ -191,6 +223,7 @@ def main():
             for i, stream in enumerate(stream_urls):
                 all_entries.append({
                     "title": f"{category} Channel {i+1}",
+                    "group": category,
                     "url": stream,
                     "datetime": datetime.now(WIB),
                 })
@@ -206,7 +239,7 @@ def main():
         if not e["url"]:
             continue
         m3u_lines.append(
-            build_m3u_line(e["title"], e["url"], e["datetime"])
+            build_m3u_line(e["title"], e["group"], e["url"], e["datetime"])
         )
 
     output = "\n".join(m3u_lines) + "\n"
