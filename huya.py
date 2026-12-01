@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """
-NontonGP M3U Playlist Generator
-Hanya scrape dari <source> dan <iframe>
 """
 
 import re
@@ -49,7 +47,6 @@ def fetch_page(url: str) -> str:
 
 
 def is_proxy_url(url: str) -> bool:
-    """Filter URL proxy base64 (path mengandung segmen >20 char)."""
     path = urlparse(url).path
     for seg in path.split("/"):
         if len(seg) > 20 and re.match(r'^[A-Za-z0-9+/=]+$', seg):
@@ -59,25 +56,12 @@ def is_proxy_url(url: str) -> bool:
 
 def extract_stream_urls(html: str) -> list:
     """
-    HANYA ekstrak dari tag <source> dan <iframe>.
-    Tidak dari JS array, regex, atau teks HTML lainnya.
+    Ambil SEMUA URL di HTML yang mengandung /hls/
+    dan berakhir stream.m3u8 atau master.m3u8.
     """
-    soup = BeautifulSoup(html, "html.parser")
-    urls = []
+    pattern = r'https?://[^\s"\'<>\\]+?/hls/(?:stream|master)\.m3u8'
+    urls = re.findall(pattern, html)
 
-    # 1. <source> tag (di dalam <video>)
-    for tag in soup.find_all("source"):
-        val = tag.get("src", "")
-        if val and (".m3u8" in val or ".flv" in val):
-            urls.append(val)
-
-    # 2. <iframe> tag
-    for tag in soup.find_all("iframe"):
-        val = tag.get("src", "")
-        if val and (".m3u8" in val or ".flv" in val):
-            urls.append(val)
-
-    # Deduplikasi + filter proxy
     seen = set()
     filtered = []
     for u in urls:
@@ -194,7 +178,7 @@ def main():
             continue
 
         stream_urls = extract_stream_urls(html)
-        print(f"    Ditemukan {len(stream_urls)} URL dari <source>/<iframe>")
+        print(f"    Ditemukan {len(stream_urls)} URL /hls/ (valid)")
 
         matches = extract_match_info(html, category)
         print(f"    Ditemukan {len(matches)} info pertandingan")
