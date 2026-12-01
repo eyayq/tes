@@ -1,13 +1,12 @@
 import requests
-from bs4 import BeautifulSoup
 import re
+import json
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urljoin
 import urllib3
 
 urllib3.disable_warnings()
 
-BASE_URL = "https://fawanewss.co.uk/"
+BASE_URL = "https://fawanewss.co.uk"
 SITE_DOMAIN = "https://fawanewss.co.uk"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -17,19 +16,31 @@ HEADERS = {
     "Referer": SITE_DOMAIN,
 }
 WIB = timezone(timedelta(hours=7))
-SITE_TZ = timezone(timedelta(hours=1))  # GMT+1
+UTC = timezone.utc
 
 CATEGORY_LOGOS = {
-    "Soccer": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "MLB": "https://commons.wikimedia.org/wiki/Special:FilePath/Major_League_Baseball_logo.svg?width=200",
+    "Premiership": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Championship": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "League": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "URC": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_ball.svg?width=200",
+    "England": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Scotland": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Spain": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Italy": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Germany": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "France": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
     "NFL": "https://commons.wikimedia.org/wiki/Special:FilePath/NFL_50th_anniversary_logo.png?width=200",
     "NHL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LNH_2025.png?width=200",
-    "Fighting": "https://commons.wikimedia.org/wiki/Special:FilePath/UFC_Logo.png?width=200",
-    "Motorsports": "https://commons.wikimedia.org/wiki/Special:FilePath/New_era_F1_logo.png?width=200",
+    "MLB": "https://commons.wikimedia.org/wiki/Special:FilePath/Major_League_Baseball_logo.svg?width=200",
+    "F1": "https://commons.wikimedia.org/wiki/Special:FilePath/New_era_F1_logo.png?width=200",
+    "MotoGP": "https://commons.wikimedia.org/wiki/Special:FilePath/Motogp_logo.svg?width=200",
     "Cricket": "https://commons.wikimedia.org/wiki/Special:FilePath/Cricket_ball.svg?width=200",
+    "Tennis": "https://commons.wikimedia.org/wiki/Special:FilePath/Tennis_ball.svg?width=200",
     "Snooker": "https://commons.wikimedia.org/wiki/Special:FilePath/Pool-8-ball.svg?width=200",
-    "Horse Racing": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse_head.svg?width=200",
+    "Horse": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse_head.svg?width=200",
+    "UFC": "https://commons.wikimedia.org/wiki/Special:FilePath/UFC_Logo.png?width=200",
+    "Boxing": "https://commons.wikimedia.org/wiki/Special:FilePath/Boxing_gloves.svg?width=200",
 }
 
 
@@ -39,42 +50,92 @@ def fetch(url):
     return r.text
 
 
-def parse_main_page(html):
-    soup = BeautifulSoup(html, "html.parser")
+def extract_matches(html):
+    """Ekstrak JSON dari self.__next_f.push([1,"..."])"""
     matches = []
-    for item in soup.select("div.user-item"):
-        name_el = item.select_one(".user-item__name")
-        playing_el = item.select_one(".user-item__playing")
-        logo_el = item.select_one(".user-item__avatar img")
-        link_el = item.select_one("a[href]")
 
-        if not (name_el and playing_el and link_el):
+    # Ambil semua string di dalam self.__next_f.push([1,"..."])
+    pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
+    chunks = re.findall(pattern, html, re.DOTALL)
+
+    # Join semua chunks jadi satu string besar
+    full_text = ""
+    for chunk in chunks:
+        # Unescape JSON string
+        full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
+
+    # Cari semua objek JSON yang punya "home_en"
+    obj_pattern = r'\{[^{}]*"home_en"[^{}]*\}'
+    for m in re.finditer(obj_pattern, full_text):
+        try:
+            obj = json.loads(m.group(0))
+        except:
             continue
 
-        name = name_el.get_text(strip=True)
-        playing = playing_el.get_text(strip=True)
+        home = obj.get("home_en", "")
+        away = obj.get("away_en", "")
+        league = obj.get("league_en", "")
+        match_time = obj.get("match_time", "")
+        stream_url = obj.get("stream_url", "")
+        start_time = obj.get("startTime", 0)
+        home_logo = obj.get("home_logo", "")
+        away_logo = obj.get("away_logo", "")
+        league_logo = obj.get("league_logo", "")
 
-        m = re.search(r"(\d{1,2}:\d{2})\s*$", playing)
-        if not m:
+        if not home or not away:
             continue
-
-        time_str = m.group(1)
-        category = playing[:m.start()].strip() or "General"
-        logo = logo_el["src"] if logo_el and logo_el.has_attr("src") else ""
-        href = link_el["href"].strip()
+        if home_logo == "$undefined":
+            home_logo = ""
+        if away_logo == "$undefined":
+            away_logo = ""
+        if league_logo == "$undefined":
+            league_logo = ""
 
         matches.append({
-            "name": name,
-            "category": category,
-            "time": time_str,
-            "logo": logo,
-            "url": urljoin(BASE_URL, href),
+            "name": f"{home} vs {away}",
+            "category": league,
+            "match_time": match_time,
+            "stream_url": stream_url,
+            "startTime": start_time,
+            "home_logo": home_logo,
+            "away_logo": away_logo,
+            "league_logo": league_logo,
         })
-    return matches
+
+    # Dedup by name + time
+    seen = set()
+    unique = []
+    for m in matches:
+        key = (m["name"], m["match_time"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(m)
+    return unique
 
 
-def parse_detail_page(html):
+def get_wib_dt(match):
+    """Konversi startTime (unix ms) ke WIB"""
+    st = match.get("startTime", 0)
+    if st:
+        dt_utc = datetime.fromtimestamp(st / 1000, tz=UTC)
+        dt_wib = dt_utc.astimezone(WIB)
+        return dt_wib.strftime("%d/%m/%Y %H:%M"), dt_wib
+
+    # Fallback: match_time "15:00" → asumsikan UTC
+    try:
+        h, m = map(int, match["match_time"].split(":"))
+        now = datetime.now(tz=UTC).replace(hour=h, minute=m, second=0, microsecond=0)
+        dt_wib = now.astimezone(WIB)
+        return dt_wib.strftime("%d/%m/%Y %H:%M"), dt_wib
+    except:
+        return match["match_time"], datetime.now(tz=WIB)
+
+
+def parse_player_page(html):
+    """Ekstrak URL streaming dari halaman player."""
     streams = []
+
+    # Pattern 1: var d1="..." var d2="..." var d3="..." → concat
     var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
     variables = {}
     for m in re.finditer(var_pattern, html):
@@ -97,6 +158,7 @@ def parse_detail_page(html):
                 if resolved not in streams:
                     streams.append(resolved)
 
+    # Pattern 2: URL langsung
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
@@ -108,19 +170,40 @@ def parse_detail_page(html):
                 if url and url not in streams:
                     streams.append(url)
 
+    # Pattern 3: getRandomStream
+    if not streams:
+        btn_pattern = r"getRandomStream\('([^']+)',\s*'([^']+)'\)"
+        btns = re.findall(btn_pattern, html)
+        sub_default = re.search(r"var\s+subdomain\s*=\s*'([^']+)'", html)
+        sub_default = sub_default.group(1) if sub_default else "admin2"
+        dom_file = re.search(r"fetch\('([^']+\.txt)'\)", html)
+        dom_file = dom_file.group(1) if dom_file else "domainsz77.txt"
+        domains = []
+        try:
+            dom_html = fetch(dom_file if dom_file.startswith("http") else BASE_URL + "/" + dom_file)
+            domains = [d.strip() for d in dom_html.strip().split('\n') if d.strip()]
+        except:
+            pass
+        fallback = re.search(r"return\s+`https://\$\{subdomain\}\.([\w.-]+)/", html)
+        fallback_domain = fallback.group(1) if fallback else ""
+        if not domains and fallback_domain:
+            domains = [fallback_domain]
+        for stream_path, subdomain in btns:
+            for domain in domains:
+                url = f"https://{subdomain}.{domain}/{stream_path}"
+                url = re.sub(r'\s+', '', url)
+                if url not in streams:
+                    streams.append(url)
+
     return streams
 
 
-def convert_to_wib(time_str):
-    h, m = map(int, time_str.split(":"))
-    dt = datetime(2026, 12, 1, h, m, tzinfo=SITE_TZ)
-    wib_dt = dt.astimezone(WIB)
-    return wib_dt.strftime("%d/%m/%Y %H:%M"), wib_dt
-
-
-def get_logo(category):
-    if category in CATEGORY_LOGOS:
-        return CATEGORY_LOGOS[category]
+def get_logo(category, home_logo, league_logo):
+    # Prioritas: logo dari data → kategori → empty
+    if home_logo and home_logo != "$undefined":
+        return home_logo
+    if league_logo and league_logo != "$undefined":
+        return league_logo
     for key, logo in CATEGORY_LOGOS.items():
         if key.lower() in category.lower():
             return logo
@@ -150,8 +233,8 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 def main():
     print("1. Fetch halaman utama...")
-    html = fetch(BASE_URL)
-    matches = parse_main_page(html)
+    html = fetch(BASE_URL + "/")
+    matches = extract_matches(html)
     print(f"2. Match ditemukan: {len(matches)}")
 
     if not matches:
@@ -160,23 +243,26 @@ def main():
 
     entries = []
     for i, match in enumerate(matches, 1):
-        print(f"   [{i}/{len(matches)}] {match['name']} | {match['category']} | {match['time']}")
+        print(f"   [{i}/{len(matches)}] {match['name']} | {match['category']} | {match['match_time']}")
+        if not match["stream_url"]:
+            continue
+
         try:
-            detail_html = fetch(match["url"])
+            detail_html = fetch(match["stream_url"])
         except Exception as ex:
             print(f"      ⚠ {ex}")
             continue
 
-        streams = parse_detail_page(detail_html)
+        streams = parse_player_page(detail_html)
         if not streams:
             print(f"      ⚠ No stream")
             continue
 
-        date_wib, wib_dt = convert_to_wib(match["time"])
+        date_wib, wib_dt = get_wib_dt(match)
         ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
               "AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/120.0.0.0 Safari/537.36")
-        logo = match["logo"] if match["logo"] else get_logo(match["category"])
+        logo = get_logo(match["category"], match["home_logo"], match["league_logo"])
 
         for stream in streams:
             entries.append({
