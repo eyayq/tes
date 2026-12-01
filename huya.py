@@ -329,7 +329,7 @@ def main():
           "Chrome/120.0.0.0 Safari/537.36")
 
     entries = []
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=50) as pool:
         futures = {pool.submit(process_match, m): m for m in matches}
         for future in as_completed(futures):
             match = futures[future]
