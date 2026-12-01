@@ -17,7 +17,17 @@ HEADERS = {
     "Referer": SITE_DOMAIN,
 }
 WIB = timezone(timedelta(hours=7))
-SITE_TZ = timezone.utc  # "Local" = UTC
+SITE_TZ = timezone.utc
+
+CATEGORIES = [
+    ("Soccer", "/soccer"),
+    ("MLB", "/mlb"),
+    ("NBA", "/nba"),
+    ("NFL", "/nfl"),
+    ("NHL", "/nhl"),
+    ("Fighting", "/fighting"),
+    ("Motorsports", "/motorsports"),
+]
 
 
 def fetch(url):
@@ -26,34 +36,30 @@ def fetch(url):
     return r.text
 
 
-def parse_main_page(html):
+def parse_events(html):
+    """Parse table events dari halaman kategori."""
     soup = BeautifulSoup(html, "html.parser")
-    matches = []
+    events = []
     table = soup.select_one("#eventsTable")
     if not table:
-        return matches
-
+        return events
     for row in table.select("tbody tr"):
         link_el = row.select_one("td a")
         time_el = row.select_one("td.event-start-time")
-
         if not (link_el and time_el):
             continue
-
         name = link_el.get_text(strip=True)
         href = link_el["href"].strip()
         time_str = time_el.get_text(strip=True)
-
-        matches.append({
+        events.append({
             "name": name,
             "href": urljoin(BASE_URL, href),
             "time_str": time_str,
         })
-    return matches
+    return events
 
 
 def parse_time_to_wib(time_str):
-    """'Dec 1, 2026 11:45 AM' → WIB datetime"""
     try:
         dt = datetime.strptime(time_str, "%b %d, %Y %I:%M %p")
         dt = dt.replace(tzinfo=SITE_TZ)
@@ -64,56 +70,39 @@ def parse_time_to_wib(time_str):
 
 
 def parse_player_page(html, page_url):
-    """Ekstrak stream paths + subdomains dari tombol, lalu fetch domains txt."""
     streams = []
-
-    # Cari semua getRandomStream('path', 'subdomain') dari tombol
     btn_pattern = r"getRandomStream\('([^']+)',\s*'([^']+)'\)"
     btns = re.findall(btn_pattern, html)
 
-    # Cari subdomain default
     sub_default = re.search(r"var\s+subdomain\s*=\s*'([^']+)'", html)
     sub_default = sub_default.group(1) if sub_default else "admin2"
 
-    # Cari nama file domains
     dom_file = re.search(r"fetch\('([^']+\.txt)'\)", html)
     dom_file = dom_file.group(1) if dom_file else "domainsz77.txt"
 
-    # Fetch domains file
     domains = []
-    dom_url = urljoin(page_url, dom_file)
     try:
-        dom_html = fetch(dom_url)
+        dom_html = fetch(urljoin(page_url, dom_file))
         domains = [d.strip() for d in dom_html.strip().split('\n') if d.strip()]
     except:
         pass
 
-    # Fallback domain
-    fallback = re.search(
-        r"return\s+`https://\$\{subdomain\}\.([\w.-]+)/", html
-    )
+    fallback = re.search(r"return\s+`https://\$\{subdomain\}\.([\w.-]+)/", html)
     fallback_domain = fallback.group(1) if fallback else "shadow-ran.online"
-
-    # Jika domains kosong, pakai fallback
     if not domains:
         domains = [fallback_domain]
 
-    # Bangun semua URL stream
     for stream_path, subdomain in btns:
         for domain in domains:
             url = f"https://{subdomain}.{domain}/{stream_path}"
             if url not in streams:
                 streams.append(url)
 
-    # Kalau nggak ada tombol tapi ada var subdomain + path di auto-load
     if not streams:
-        auto_load = re.search(
-            r"getRandomStream\('([^']+)'\)", html
-        )
+        auto_load = re.search(r"getRandomStream\('([^']+)'\)", html)
         if auto_load:
-            stream_path = auto_load.group(1)
             for domain in domains:
-                url = f"https://{sub_default}.{domain}/{stream_path}"
+                url = f"https://{sub_default}.{domain}/{auto_load.group(1)}"
                 if url not in streams:
                     streams.append(url)
 
@@ -142,46 +131,52 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 
 def main():
-    print("1. Fetch halaman utama...")
-    html = fetch(BASE_URL)
-    matches = parse_main_page(html)
-    print(f"2. Event ditemukan: {len(matches)}")
-
-    if not matches:
-        print("   ⚠ Tidak ada event!")
-        return
-
     entries = []
-    for i, match in enumerate(matches, 1):
-        print(f"   [{i}] {match['name']} | {match['time_str']}")
+
+    for cat_name, cat_path in CATEGORIES:
+        cat_url = urljoin(BASE_URL, cat_path)
+        print(f"\n📂 {cat_name} ({cat_url})")
         try:
-            detail_html = fetch(match["href"])
+            html = fetch(cat_url)
         except Exception as ex:
-            print(f"      ⚠ {ex}")
+            print(f"   ⚠ Gagal fetch: {ex}")
             continue
 
-        streams = parse_player_page(detail_html, match["href"])
-        if not streams:
-            print(f"      ⚠ No stream")
+        events = parse_events(html)
+        if not events:
+            print(f"   ⚠ Tidak ada event")
             continue
 
-        date_wib, wib_dt = parse_time_to_wib(match["time_str"])
-        ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-              "AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/120.0.0.0 Safari/537.36")
+        for i, ev in enumerate(events, 1):
+            print(f"   [{i}/{len(events)}] {ev['name']} | {ev['time_str']}")
+            try:
+                detail_html = fetch(ev["href"])
+            except Exception as ex:
+                print(f"      ⚠ {ex}")
+                continue
 
-        for stream in streams:
-            entries.append({
-                "name": match["name"],
-                "category": match["name"],
-                "date_wib": date_wib,
-                "logo": "",
-                "stream_url": stream,
-                "user_agent": ua,
-                "referrer": SITE_DOMAIN,
-                "sort_key": wib_dt or datetime.now(tz=WIB),
-            })
-            print(f"      ✓ {stream}")
+            streams = parse_player_page(detail_html, ev["href"])
+            if not streams:
+                print(f"      ⚠ No stream")
+                continue
+
+            date_wib, wib_dt = parse_time_to_wib(ev["time_str"])
+            ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/120.0.0.0 Safari/537.36")
+
+            for stream in streams:
+                entries.append({
+                    "name": ev["name"],
+                    "category": cat_name,
+                    "date_wib": date_wib,
+                    "logo": "",
+                    "stream_url": stream,
+                    "user_agent": ua,
+                    "referrer": SITE_DOMAIN,
+                    "sort_key": wib_dt or datetime.now(tz=WIB),
+                })
+                print(f"      ✓ {stream}")
 
     entries.sort(key=lambda x: x["sort_key"])
     generate_m3u(entries)
