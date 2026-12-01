@@ -1,15 +1,11 @@
 import re
 import json
 import base64
-import subprocess
 from urllib.parse import unquote, urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# curl_cffi untuk TLS fingerprint (bypass Cloudflare/bot detection)
 from curl_cffi import requests as cffi_requests
-
-# Playwright sebagai fallback (render JS)
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://fawanewss.co.uk"
@@ -47,11 +43,18 @@ CATEGORY_LOGOS = {
     "Horse": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse_head.svg?width=200",
     "UFC": "https://commons.wikimedia.org/wiki/Special:FilePath/UFC_Logo.png?width=200",
     "Boxing": "https://commons.wikimedia.org/wiki/Special:FilePath/Boxing_gloves.svg?width=200",
+    "Champions": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Cup": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "World Cup": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "Volleyball": "https://commons.wikimedia.org/wiki/Special:FilePath/Volleyball.svg?width=200",
+    "Handball": "https://commons.wikimedia.org/wiki/Special:FilePath/Handball.svg?width=200",
+    "Hockey": "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.svg?width=200",
 }
 
 # ─── Playwright singleton ───
 _pw_instance = None
 _browser = None
+
 
 def get_browser():
     global _pw_instance, _browser
@@ -73,21 +76,17 @@ def close_browser():
         _pw_instance = None
 
 
-# ─── Fetch dengan curl_cffi ───
+# ─── Fetch ───
 def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
         h["Referer"] = referer
-    r = cffi_requests.get(
-        url, headers=h, timeout=20,
-        impersonate="chrome120",
-    )
+    r = cffi_requests.get(url, headers=h, timeout=20, impersonate="chrome120")
     r.raise_for_status()
     return r.text
 
 
-def fetch_playwright(url, wait_selector="video, iframe[src]", timeout=15000):
-    """Fallback: render JS dengan Playwright."""
+def fetch_playwright(url, timeout=15000):
     browser = get_browser()
     context = browser.new_context(
         user_agent=HEADERS["User-Agent"],
@@ -117,7 +116,7 @@ def _decode_stream(encoded):
             return None
 
 
-# ─── Extract matches dari main page ───
+# ─── Extract matches (HANYA LIVE) ───
 def extract_matches(html):
     matches = []
     pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
@@ -132,6 +131,11 @@ def extract_matches(html):
             obj = json.loads(m.group(0))
         except:
             continue
+
+        # HANYA LIVE
+        if obj.get("status") != 1:
+            continue
+
         home = obj.get("home_en", "")
         away = obj.get("away_en", "")
         league = obj.get("league_en", "")
@@ -139,13 +143,18 @@ def extract_matches(html):
         stream_url = obj.get("stream_url", "")
         start_time = obj.get("startTime", 0)
         home_logo = obj.get("home_logo", "")
+        away_logo = obj.get("away_logo", "")
         league_logo = obj.get("league_logo", "")
+
         if not home or not away:
             continue
         if home_logo == "$undefined":
             home_logo = ""
+        if away_logo == "$undefined":
+            away_logo = ""
         if league_logo == "$undefined":
             league_logo = ""
+
         matches.append({
             "name": f"{home} vs {away}",
             "category": league,
@@ -153,8 +162,10 @@ def extract_matches(html):
             "stream_url": stream_url,
             "startTime": start_time,
             "home_logo": home_logo,
+            "away_logo": away_logo,
             "league_logo": league_logo,
         })
+
     seen = set()
     unique = []
     for m in matches:
@@ -185,24 +196,20 @@ def get_wib_dt(match):
 def parse_player_page(html):
     streams = []
 
-    # 1. loadStream('base64', this)
     for encoded in re.findall(r"loadStream\('([^']+)',\s*this\)", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    # 2. __secure_nav
     for encoded in re.findall(r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    # 3. ACE stream
     for ace_url in re.findall(r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
 
-    # 4. Fallback: var JS concat
     if not streams:
         var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
         variables = {}
@@ -224,7 +231,6 @@ def parse_player_page(html):
                     if resolved not in streams:
                         streams.append(resolved)
 
-    # 5. Fallback: URL langsung
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*',
@@ -238,37 +244,8 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Resolve stream (curl_cffi → playwright) ───
-def resolve_stream(url):
-    """Fetch player page → extract m3u8/flv/mpd."""
-    parsed = urlparse(url)
-    referer = f"{parsed.scheme}://{parsed.netloc}/"
-
-    # Step 1: curl_cffi
-    try:
-        html = fetch(url, referer=referer)
-        stream = _extract_from_html(html)
-        if stream:
-            return stream
-    except:
-        pass
-
-    # Step 2: Playwright (render JS)
-    try:
-        html = fetch_playwright(url)
-        if html:
-            stream = _extract_from_html(html)
-            if stream:
-                return stream
-    except:
-        pass
-
-    return None
-
-
+# ─── Resolve stream ───
 def _extract_from_html(html):
-    """Cari m3u8/flv/mpd dari HTML."""
-    # 1. URL langsung
     all_urls = re.findall(
         r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*', html
     )
@@ -278,7 +255,6 @@ def _extract_from_html(html):
         if s and len(s) > 10:
             return s
 
-    # 2. Var JS concat
     var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
     variables = {}
     for m in re.finditer(var_pattern, html):
@@ -298,11 +274,34 @@ def _extract_from_html(html):
             if re.search(r'\.(m3u8|flv|mpd)', resolved):
                 return resolved
 
-    # 3. Base64
     for encoded in re.findall(r'["\']([A-Za-z0-9+/=]{30,})["\']', html):
         decoded = _decode_stream(encoded)
         if decoded and re.search(r'\.(m3u8|flv|mpd)', decoded):
             return decoded
+
+    return None
+
+
+def resolve_stream(url):
+    parsed = urlparse(url)
+    referer = f"{parsed.scheme}://{parsed.netloc}/"
+
+    try:
+        html = fetch(url, referer=referer)
+        stream = _extract_from_html(html)
+        if stream:
+            return stream
+    except:
+        pass
+
+    try:
+        html = fetch_playwright(url)
+        if html:
+            stream = _extract_from_html(html)
+            if stream:
+                return stream
+    except:
+        pass
 
     return None
 
@@ -355,7 +354,6 @@ def process_match(match):
             if real:
                 resolved_streams.append(real)
             else:
-                # Tetap masukkan (VLC mungkin bisa handle)
                 resolved_streams.append(s)
 
     if not resolved_streams:
@@ -399,9 +397,9 @@ def main():
     print("1. Fetch halaman utama...")
     html = fetch(BASE_URL + "/")
     matches = extract_matches(html)
-    print(f"2. Match ditemukan: {len(matches)}")
+    print(f"2. Match LIVE: {len(matches)}")
     if not matches:
-        print("   ⚠ Tidak ada match!")
+        print("   ⚠ Tidak ada match live!")
         return
 
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -409,7 +407,7 @@ def main():
           "Chrome/120.0.0.0 Safari/537.36")
 
     entries = []
-    with ThreadPoolExecutor(max_workers=50) as pool:
+    with ThreadPoolExecutor(max_workers=7) as pool:
         futures = {pool.submit(process_match, m): m for m in matches}
         for future in as_completed(futures):
             match = futures[future]
@@ -431,6 +429,7 @@ def main():
                     "referrer": SITE_DOMAIN,
                     "sort_key": result["wib_dt"],
                 })
+                print(f"   ✓ {result['name']} → {stream[:60]}")
 
     close_browser()
     entries.sort(key=lambda x: x["sort_key"])
