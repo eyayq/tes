@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 NontonGP M3U Playlist Generator
+Hanya scrape dari <source> dan <iframe>
 """
 
 import re
@@ -13,7 +14,6 @@ from urllib.parse import urlparse
 BASE_URL = "https://esp32.nontonx.com"
 WIB = timezone(timedelta(hours=7))
 
-# Logo MotoGP Valencia
 TVC_LOGO = (
     "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/"
     "MotoGP_logo_%282024%29.svg/512px-MotoGP_logo_%282024%29.svg.png"
@@ -49,11 +49,7 @@ def fetch_page(url: str) -> str:
 
 
 def is_proxy_url(url: str) -> bool:
-    """
-    Filter URL proxy base64 seperti:
-    https://master.idxplayer.com/aHR0cDovLzE0OC4yNTEuNi4yMDc6ODA4OC9obHMvc3RyZWFtLm0zdTg=.m3u8
-    Path mengandung segmen base64 panjang (>20 char).
-    """
+    """Filter URL proxy base64 (path mengandung segmen >20 char)."""
     path = urlparse(url).path
     for seg in path.split("/"):
         if len(seg) > 20 and re.match(r'^[A-Za-z0-9+/=]+$', seg):
@@ -62,38 +58,35 @@ def is_proxy_url(url: str) -> bool:
 
 
 def extract_stream_urls(html: str) -> list:
-    urls = set()
-    patterns = [
-        r'https?://[^\s"\'<>]+?\.m3u8[^\s"\'<>]*',
-        r'https?://[^\s"\'<>]+?\.flv[^\s"\'<>]*',
-        r'https?://[^\s"\'<>]+?/live/[^\s"\'<>]+',
-    ]
-    for pat in patterns:
-        urls.update(re.findall(pat, html))
-
-    # JS player patterns
-    js_patterns = [
-        r'file\s*:\s*["\'](https?://[^"\']+\.m3u8[^"\']*)["\']',
-        r'source\s*:\s*["\'](https?://[^"\']+\.m3u8[^"\']*)["\']',
-        r'hlsUrl\s*[:=]\s*["\'](https?://[^"\']+\.m3u8[^"\']*)["\']',
-        r'["\'](https?://[^"\']+/live/[^"\']+)["\']',
-    ]
-    for pat in js_patterns:
-        urls.update(re.findall(pat, html))
-
-    # iframe / source / video
+    """
+    HANYA ekstrak dari tag <source> dan <iframe>.
+    Tidak dari JS array, regex, atau teks HTML lainnya.
+    """
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup.find_all(["iframe", "source", "video"]):
-        for attr in ("src", "data-src", "data-url", "data-hls"):
-            val = tag.get(attr, "")
-            if val and (".m3u8" in val or ".flv" in val):
-                urls.add(val)
+    urls = []
 
-    # Filter URL proxy base64
-    filtered = [u for u in urls if not is_proxy_url(u)]
-    removed = len(urls) - len(filtered)
-    if removed:
-        print(f"    [FILTER] {removed} URL proxy base64 dihapus")
+    # 1. <source> tag (di dalam <video>)
+    for tag in soup.find_all("source"):
+        val = tag.get("src", "")
+        if val and (".m3u8" in val or ".flv" in val):
+            urls.append(val)
+
+    # 2. <iframe> tag
+    for tag in soup.find_all("iframe"):
+        val = tag.get("src", "")
+        if val and (".m3u8" in val or ".flv" in val):
+            urls.append(val)
+
+    # Deduplikasi + filter proxy
+    seen = set()
+    filtered = []
+    for u in urls:
+        if u not in seen:
+            seen.add(u)
+            if not is_proxy_url(u):
+                filtered.append(u)
+            else:
+                print(f"    [FILTER] proxy: {u[:60]}...")
 
     return filtered
 
@@ -143,8 +136,7 @@ def extract_match_info(html: str, category: str) -> list:
         title = item.get_text(strip=True)
         if len(title) < 3:
             continue
-        text_block = item.get_text(" ", strip=True)
-        dt = parse_datetime(text_block)
+        dt = parse_datetime(item.get_text(" ", strip=True))
         if dt:
             matches.append({"title": title[:80], "datetime": dt})
 
@@ -169,18 +161,15 @@ def extract_match_info(html: str, category: str) -> list:
 
 def build_m3u_line(title: str, group: str, stream_url: str,
                    dt: datetime = None) -> str:
-    # Referrer = domain web player (NontonGP)
     referrer = f"{BASE_URL}/"
 
     display_title = title
     if dt:
-        dt_str = dt.strftime("%d/%m %H:%M")
-        display_title = f"{title} [{dt_str} WIB]"
+        display_title = f"{title} [{dt.strftime('%d/%m %H:%M')} WIB]"
 
-    # tvg-logo + group-title
     extinf = (
-        f'#EXTINF:-1,'
-        f'tvg-logo="{TVC_LOGO}",'
+        f'#EXTINF:-1 '
+        f'tvg-logo="{TVC_LOGO}" '
         f'group-title="{group}",'
         f'{display_title}'
     )
@@ -205,7 +194,7 @@ def main():
             continue
 
         stream_urls = extract_stream_urls(html)
-        print(f"    Ditemukan {len(stream_urls)} URL streaming (valid)")
+        print(f"    Ditemukan {len(stream_urls)} URL dari <source>/<iframe>")
 
         matches = extract_match_info(html, category)
         print(f"    Ditemukan {len(matches)} info pertandingan")
@@ -228,12 +217,10 @@ def main():
                     "datetime": datetime.now(WIB),
                 })
 
-    # Urutkan berdasarkan datetime
     all_entries.sort(
         key=lambda x: x["datetime"] or datetime.min.replace(tzinfo=WIB)
     )
 
-    # Generate M3U
     m3u_lines = ["#EXTM3U"]
     for e in all_entries:
         if not e["url"]:
