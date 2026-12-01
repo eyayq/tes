@@ -8,12 +8,13 @@ import urllib3
 urllib3.disable_warnings()
 
 BASE_URL = "http://www.fawanews.sc/"
+SITE_DOMAIN = "http://www.fawanews.sc"  # untuk referrer
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/120.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml",
-    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": SITE_DOMAIN,
 }
 WIB = timezone(timedelta(hours=7))
 SITE_TZ = timezone(timedelta(hours=1))
@@ -28,42 +29,24 @@ def fetch(url):
 def parse_main_page(html):
     soup = BeautifulSoup(html, "html.parser")
     matches = []
-
-    # Debug: cek berapa div.user-item yang ditemukan
-    all_items = soup.select("div.user-item")
-    print(f"  [DEBUG] Total div.user-item: {len(all_items)}")
-
-    for item in all_items:
+    for item in soup.select("div.user-item"):
         name_el = item.select_one(".user-item__name")
         playing_el = item.select_one(".user-item__playing")
         logo_el = item.select_one(".user-item__avatar img")
         link_el = item.select_one("a[href]")
 
-        # Debug
-        if name_el:
-            name = name_el.get_text(strip=True)
-            playing = playing_el.get_text(strip=True) if playing_el else "N/A"
-            print(f"  [DEBUG] name='{name}' | playing='{playing}'")
-
-        if not name_el or not playing_el or not link_el:
+        if not (name_el and playing_el and link_el):
             continue
 
         name = name_el.get_text(strip=True)
         playing = playing_el.get_text(strip=True)
 
-        # Regex: ambil kategori + jam
-        # Contoh: "World Cup U17 15:30" → cat="World Cup U17", time="15:30"
         m = re.search(r"(\d{1,2}:\d{2})\s*$", playing)
         if not m:
-            print(f"  [SKIP] No time found in: '{playing}'")
             continue
 
         time_str = m.group(1)
-        category = playing[:m.start()].strip()
-
-        if not category:
-            category = "General"
-
+        category = playing[:m.start()].strip() or "General"
         logo = logo_el["src"] if logo_el and logo_el.has_attr("src") else ""
         href = link_el["href"].strip()
 
@@ -74,21 +57,19 @@ def parse_main_page(html):
             "logo": logo,
             "url": urljoin(BASE_URL, href),
         })
-
     return matches
 
 
 def parse_detail_page(html):
     streams = []
-    player_domain = ""
 
-    # Ambil semua var
+    # Ambil semua var, STRIP spasi di setiap value
     var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
     variables = {}
     for m in re.finditer(var_pattern, html):
-        variables[m.group(1)] = m.group(2)
+        variables[m.group(1)] = m.group(2).strip()  # ← FIX: strip()
 
-    # Cari array [expr1, expr2, ...]
+    # Cari array
     arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
     if arr_match:
         exprs = arr_match.group(1)
@@ -101,12 +82,12 @@ def parse_detail_page(html):
                 lambda m: variables.get(m.group(1), m.group(1)),
                 expr
             )
-            resolved = resolved.replace('+', '').strip()
+            resolved = resolved.replace('+', '').strip()  # ← FIX: strip()
             if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
                 if resolved not in streams:
                     streams.append(resolved)
 
-    # Fallback: regex langsung
+    # Fallback
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
@@ -114,18 +95,15 @@ def parse_detail_page(html):
             r'https?://[^\s"\'<>]+\.mpd[^\s"\'<>]*',
         ]:
             for url in re.findall(pat, html):
-                url = url.rstrip('",)')
-                if url not in streams:
+                url = url.strip().rstrip('",)')
+                if url and url not in streams:
                     streams.append(url)
 
-    if streams:
-        p = urlparse(streams[0])
-        player_domain = f"{p.scheme}://{p.netloc}"
-
-    return streams, player_domain
+    return streams
 
 
 def convert_to_wib(time_str):
+    """GMT+1 → WIB (+6 jam)"""
     h, m = map(int, time_str.split(":"))
     dt = datetime(2026, 12, 1, h, m, tzinfo=SITE_TZ)
     wib_dt = dt.astimezone(WIB)
@@ -156,34 +134,27 @@ def generate_m3u(entries, filename="playlist.m3u"):
 def main():
     print("1. Fetch halaman utama...")
     html = fetch(BASE_URL)
-    print(f"   HTML length: {len(html)} chars")
-
     matches = parse_main_page(html)
-    print(f"\n2. Match ditemukan: {len(matches)}")
-
-    if not matches:
-        print("   ⚠ Tidak ada match! Cek output [DEBUG] di atas.")
-        return
+    print(f"2. Match: {len(matches)}")
 
     entries = []
     for i, match in enumerate(matches, 1):
-        print(f"   [{i}/{len(matches)}] {match['name']} | {match['category']} | {match['time']}")
+        print(f"   [{i}] {match['name']} | {match['time']}")
         try:
             detail_html = fetch(match["url"])
         except Exception as ex:
-            print(f"      ⚠ Gagal: {ex}")
+            print(f"      ⚠ {ex}")
             continue
 
-        streams, player_domain = parse_detail_page(detail_html)
+        streams = parse_detail_page(detail_html)
         if not streams:
-            print(f"      ⚠ No stream. Vars found: (cek HTML)")
+            print(f"      ⚠ No stream")
             continue
 
         date_wib, wib_dt = convert_to_wib(match["time"])
         ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
               "AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/120.0.0.0 Safari/537.36")
-        referrer = player_domain or match["url"]
 
         for stream in streams:
             entries.append({
@@ -193,7 +164,7 @@ def main():
                 "logo": match["logo"],
                 "stream_url": stream,
                 "user_agent": ua,
-                "referrer": referrer,
+                "referrer": SITE_DOMAIN,  # ← FIX: domain web, bukan IP stream
                 "sort_key": wib_dt,
             })
             print(f"      ✓ {stream}")
