@@ -120,7 +120,7 @@ def parse_player_page(html, page_url):
     return streams
 
 
-def generate_m3u(entries, filename="playlist_roxie.m3u"):
+def generate_m3u(entries, filename="playlist.m3u"):
     lines = ["#EXTM3U"]
     for e in entries:
         title = f'{e["name"]} - {e["date_wib"]}'
