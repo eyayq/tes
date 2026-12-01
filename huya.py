@@ -1,13 +1,16 @@
-import requests
 import re
 import json
 import base64
-from urllib.parse import unquote
+import subprocess
+from urllib.parse import unquote, urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import urllib3
 
-urllib3.disable_warnings()
+# curl_cffi untuk TLS fingerprint (bypass Cloudflare/bot detection)
+from curl_cffi import requests as cffi_requests
+
+# Playwright sebagai fallback (render JS)
+from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://fawanewss.co.uk"
 SITE_DOMAIN = "https://fawanewss.co.uk"
@@ -46,13 +49,63 @@ CATEGORY_LOGOS = {
     "Boxing": "https://commons.wikimedia.org/wiki/Special:FilePath/Boxing_gloves.svg?width=200",
 }
 
+# ─── Playwright singleton ───
+_pw_instance = None
+_browser = None
 
-def fetch(url):
-    r = requests.get(url, headers=HEADERS, timeout=20, verify=False)
+def get_browser():
+    global _pw_instance, _browser
+    if _browser is None:
+        _pw_instance = sync_playwright().start()
+        _browser = _pw_instance.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"]
+        )
+    return _browser
+
+
+def close_browser():
+    global _pw_instance, _browser
+    if _browser:
+        _browser.close()
+        _pw_instance.stop()
+        _browser = None
+        _pw_instance = None
+
+
+# ─── Fetch dengan curl_cffi ───
+def fetch(url, referer=None):
+    h = {**HEADERS}
+    if referer:
+        h["Referer"] = referer
+    r = cffi_requests.get(
+        url, headers=h, timeout=20,
+        impersonate="chrome120",
+    )
     r.raise_for_status()
     return r.text
 
 
+def fetch_playwright(url, wait_selector="video, iframe[src]", timeout=15000):
+    """Fallback: render JS dengan Playwright."""
+    browser = get_browser()
+    context = browser.new_context(
+        user_agent=HEADERS["User-Agent"],
+        ignore_https_errors=True,
+    )
+    page = context.new_page()
+    try:
+        page.goto(url, wait_until="networkidle", timeout=timeout)
+        page.wait_for_timeout(3000)
+        html = page.content()
+        context.close()
+        return html
+    except:
+        context.close()
+        return None
+
+
+# ─── Decode ───
 def _decode_stream(encoded):
     try:
         raw = base64.b64decode(encoded).decode('utf-8')
@@ -64,6 +117,7 @@ def _decode_stream(encoded):
             return None
 
 
+# ─── Extract matches dari main page ───
 def extract_matches(html):
     matches = []
     pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
@@ -111,6 +165,7 @@ def extract_matches(html):
     return unique
 
 
+# ─── Waktu ───
 def get_wib_dt(match):
     st = match.get("startTime", 0)
     if st:
@@ -126,32 +181,30 @@ def get_wib_dt(match):
         return match["match_time"], datetime.now(tz=WIB)
 
 
+# ─── Parse player page ───
 def parse_player_page(html):
     streams = []
 
     # 1. loadStream('base64', this)
-    btn_pattern = r"loadStream\('([^']+)',\s*this\)"
-    for encoded in re.findall(btn_pattern, html):
+    for encoded in re.findall(r"loadStream\('([^']+)',\s*this\)", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
     # 2. __secure_nav
-    nav_pattern = r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\""
-    for encoded in re.findall(nav_pattern, html):
+    for encoded in re.findall(r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
     # 3. ACE stream
-    ace_pattern = r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\""
-    for ace_url in re.findall(ace_pattern, html):
+    for ace_url in re.findall(r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
 
     # 4. Fallback: var JS concat
     if not streams:
-        var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
+        var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
         variables = {}
         for m in re.finditer(var_pattern, html):
             variables[m.group(1)] = m.group(2)
@@ -167,79 +220,105 @@ def parse_player_page(html):
                     expr
                 )
                 resolved = resolved.replace('+', '').replace(' ', '')
-                if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
+                if re.search(r'\.(m3u8|flv|mpd)', resolved):
                     if resolved not in streams:
                         streams.append(resolved)
 
     # 5. Fallback: URL langsung
     if not streams:
         for pat in [
-            r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
-            r'https?://[^\s"\'<>]+\.flv[^\s"\'<>]*',
-            r'https?://[^\s"\'<>]+\.mpd[^\s"\'<>]*',
+            r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*',
         ]:
             for url in re.findall(pat, html):
+                url = url.replace('\\/', '/').replace('\\u002F', '/')
                 url = re.sub(r'\s+', '', url).rstrip('",)')
-                if url and url not in streams:
+                if url and len(url) > 10 and url not in streams:
                     streams.append(url)
 
     return streams
 
 
+# ─── Resolve stream (curl_cffi → playwright) ───
 def resolve_stream(url):
-    """Fetch URL p2p/iframe → extract m3u8/flv/mpd langsung."""
+    """Fetch player page → extract m3u8/flv/mpd."""
+    parsed = urlparse(url)
+    referer = f"{parsed.scheme}://{parsed.netloc}/"
+
+    # Step 1: curl_cffi
     try:
-        r = requests.get(url, headers=HEADERS, timeout=15, verify=False,
-                         allow_redirects=True)
-        html = r.text
-
-        # 1. URL langsung
-        for pat in [
-            r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
-            r'https?://[^\s"\'<>]+\.flv[^\s"\'<>]*',
-            r'https?://[^\s"\'<>]+\.mpd[^\s"\'<>]*',
-        ]:
-            for s in re.findall(pat, html):
-                s = re.sub(r'\s+', '', s).rstrip('",)')
-                if s:
-                    return s
-
-        # 2. Var JS concat
-        var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
-        variables = {}
-        for m in re.finditer(var_pattern, html):
-            variables[m.group(1)] = m.group(2)
-        arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
-        if arr_match:
-            for expr in arr_match.group(1).split(','):
-                expr = expr.strip()
-                if not expr:
-                    continue
-                resolved = re.sub(
-                    r'\b(\w+)\b',
-                    lambda m: variables.get(m.group(1), m.group(1)),
-                    expr
-                )
-                resolved = resolved.replace('+', '').replace(' ', '')
-                if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
-                    return resolved
-
-        # 3. Base64 layer lagi
-        b64_pattern = r'(?:loadStream|src|source)[^"]*"([A-Za-z0-9+/=]{20,})"'
-        for encoded in re.findall(b64_pattern, html):
-            decoded = _decode_stream(encoded)
-            if decoded and re.search(r'\.(m3u8|flv|mpd)', decoded):
-                return decoded
-
-        # 4. Redirect
-        if r.url and re.search(r'\.(m3u8|flv|mpd)', r.url):
-            return r.url
-
+        html = fetch(url, referer=referer)
+        stream = _extract_from_html(html)
+        if stream:
+            return stream
     except:
         pass
+
+    # Step 2: Playwright (render JS)
+    try:
+        html = fetch_playwright(url)
+        if html:
+            stream = _extract_from_html(html)
+            if stream:
+                return stream
+    except:
+        pass
+
     return None
 
 
+def _extract_from_html(html):
+    """Cari m3u8/flv/mpd dari HTML."""
+    # 1. URL langsung
+    all_urls = re.findall(
+        r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*', html
+    )
+    for s in all_urls:
+        s = s.replace('\\/', '/').replace('\\u002F', '/').replace('\\u0026', '&')
+        s = re.sub(r'\s+', '', s).rstrip('",)')
+        if s and len(s) > 10:
+            return s
+
+    # 2. Var JS concat
+    var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
+    variables = {}
+    for m in re.finditer(var_pattern, html):
+        variables[m.group(1)] = m.group(2)
+    arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
+    if arr_match:
+        for expr in arr_match.group(1).split(','):
+            expr = expr.strip()
+            if not expr:
+                continue
+            resolved = re.sub(
+                r'\b(\w+)\b',
+                lambda m: variables.get(m.group(1), m.group(1)),
+                expr
+            )
+            resolved = resolved.replace('+', '').replace(' ', '')
+            if re.search(r'\.(m3u8|flv|mpd)', resolved):
+                return resolved
+
+    # 3. Base64
+    for encoded in re.findall(r'["\']([A-Za-z0-9+/=]{30,})["\']', html):
+        decoded = _decode_stream(encoded)
+        if decoded and re.search(r'\.(m3u8|flv|mpd)', decoded):
+            return decoded
+
+    return None
+
+
+# ─── Filter ───
+def is_playable(url):
+    if not url:
+        return False
+    if url.startswith("acestream://"):
+        return False
+    if "youtube.com" in url or "youtu.be" in url:
+        return False
+    return True
+
+
+# ─── Logo ───
 def get_logo(category, home_logo, league_logo):
     if home_logo and home_logo != "$undefined":
         return home_logo
@@ -251,6 +330,7 @@ def get_logo(category, home_logo, league_logo):
     return ""
 
 
+# ─── Process 1 match ───
 def process_match(match):
     if not match["stream_url"]:
         return None
@@ -262,29 +342,27 @@ def process_match(match):
 
     raw_streams = parse_player_page(detail_html)
     if not raw_streams:
-        print(f"      ⚠ {match['name']}: No stream")
         return None
 
-    # Resolve tiap URL → m3u8/flv asli
     resolved_streams = []
     for s in raw_streams:
+        if not is_playable(s):
+            continue
         if re.search(r'\.(m3u8|flv|mpd)', s):
             resolved_streams.append(s)
         else:
             real = resolve_stream(s)
             if real:
                 resolved_streams.append(real)
-                print(f"      ✓ {s[:50]}... → {real[:60]}")
             else:
+                # Tetap masukkan (VLC mungkin bisa handle)
                 resolved_streams.append(s)
-                print(f"      ⚠ {s[:50]}... (unresolved)")
 
     if not resolved_streams:
         return None
 
     date_wib, wib_dt = get_wib_dt(match)
     logo = get_logo(match["category"], match["home_logo"], match["league_logo"])
-
     return {
         "name": match["name"],
         "category": match["category"],
@@ -295,6 +373,7 @@ def process_match(match):
     }
 
 
+# ─── Generate M3U ───
 def generate_m3u(entries, filename="playlist.m3u"):
     lines = ["#EXTM3U"]
     for e in entries:
@@ -315,6 +394,7 @@ def generate_m3u(entries, filename="playlist.m3u"):
     print(f"\n✅ {filename} → {len(entries)} stream")
 
 
+# ─── Main ───
 def main():
     print("1. Fetch halaman utama...")
     html = fetch(BASE_URL + "/")
@@ -352,6 +432,7 @@ def main():
                     "sort_key": result["wib_dt"],
                 })
 
+    close_browser()
     entries.sort(key=lambda x: x["sort_key"])
     generate_m3u(entries)
 
