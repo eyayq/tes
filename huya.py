@@ -1,6 +1,8 @@
 import requests
 import re
 import json
+import base64
+from urllib.parse import unquote
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib3
@@ -51,11 +53,21 @@ def fetch(url):
     return r.text
 
 
+def _decode_stream(encoded):
+    try:
+        raw = base64.b64decode(encoded).decode('utf-8')
+        return unquote(raw)
+    except:
+        try:
+            return base64.b64decode(encoded).decode('utf-8')
+        except:
+            return None
+
+
 def extract_matches(html):
     matches = []
     pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
     chunks = re.findall(pattern, html, re.DOTALL)
-
     full_text = ""
     for chunk in chunks:
         full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
@@ -66,7 +78,6 @@ def extract_matches(html):
             obj = json.loads(m.group(0))
         except:
             continue
-
         home = obj.get("home_en", "")
         away = obj.get("away_en", "")
         league = obj.get("league_en", "")
@@ -75,14 +86,12 @@ def extract_matches(html):
         start_time = obj.get("startTime", 0)
         home_logo = obj.get("home_logo", "")
         league_logo = obj.get("league_logo", "")
-
         if not home or not away:
             continue
         if home_logo == "$undefined":
             home_logo = ""
         if league_logo == "$undefined":
             league_logo = ""
-
         matches.append({
             "name": f"{home} vs {away}",
             "category": league,
@@ -92,7 +101,6 @@ def extract_matches(html):
             "home_logo": home_logo,
             "league_logo": league_logo,
         })
-
     seen = set()
     unique = []
     for m in matches:
@@ -120,28 +128,50 @@ def get_wib_dt(match):
 
 def parse_player_page(html):
     streams = []
-    var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
-    variables = {}
-    for m in re.finditer(var_pattern, html):
-        variables[m.group(1)] = m.group(2)
 
-    arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
-    if arr_match:
-        for expr in arr_match.group(1).split(','):
-            expr = expr.strip()
-            if not expr:
-                continue
-            resolved = re.sub(
-                r'\b(\w+)\b',
-                lambda m: variables.get(m.group(1), m.group(1)),
-                expr
-            )
-            resolved = resolved.replace('+', '')
-            resolved = re.sub(r'\s+', '', resolved)
-            if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
-                if resolved not in streams:
-                    streams.append(resolved)
+    # 1. loadStream('base64', this)
+    btn_pattern = r"loadStream\('([^']+)',\s*this\)"
+    for encoded in re.findall(btn_pattern, html):
+        decoded = _decode_stream(encoded)
+        if decoded and decoded not in streams:
+            streams.append(decoded)
 
+    # 2. __secure_nav
+    nav_pattern = r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\""
+    for encoded in re.findall(nav_pattern, html):
+        decoded = _decode_stream(encoded)
+        if decoded and decoded not in streams:
+            streams.append(decoded)
+
+    # 3. ACE stream
+    ace_pattern = r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\""
+    for ace_url in re.findall(ace_pattern, html):
+        if ace_url and ace_url not in streams:
+            streams.append(ace_url)
+
+    # 4. Fallback: var JS concat
+    if not streams:
+        var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
+        variables = {}
+        for m in re.finditer(var_pattern, html):
+            variables[m.group(1)] = m.group(2)
+        arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
+        if arr_match:
+            for expr in arr_match.group(1).split(','):
+                expr = expr.strip()
+                if not expr:
+                    continue
+                resolved = re.sub(
+                    r'\b(\w+)\b',
+                    lambda m: variables.get(m.group(1), m.group(1)),
+                    expr
+                )
+                resolved = resolved.replace('+', '').replace(' ', '')
+                if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
+                    if resolved not in streams:
+                        streams.append(resolved)
+
+    # 5. Fallback: URL langsung
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
@@ -153,32 +183,61 @@ def parse_player_page(html):
                 if url and url not in streams:
                     streams.append(url)
 
-    if not streams:
-        btn_pattern = r"getRandomStream\('([^']+)',\s*'([^']+)'\)"
-        btns = re.findall(btn_pattern, html)
-        sub_default = re.search(r"var\s+subdomain\s*=\s*'([^']+)'", html)
-        sub_default = sub_default.group(1) if sub_default else "admin2"
-        dom_file = re.search(r"fetch\('([^']+\.txt)'\)", html)
-        dom_file = dom_file.group(1) if dom_file else "domainsz77.txt"
-        domains = []
-        try:
-            dom_url = dom_file if dom_file.startswith("http") else BASE_URL + "/" + dom_file
-            dom_html = fetch(dom_url)
-            domains = [d.strip() for d in dom_html.strip().split('\n') if d.strip()]
-        except:
-            pass
-        fallback = re.search(r"return\s+`https://\$\{subdomain\}\.([\w.-]+)/", html)
-        fallback_domain = fallback.group(1) if fallback else ""
-        if not domains and fallback_domain:
-            domains = [fallback_domain]
-        for stream_path, subdomain in btns:
-            for domain in domains:
-                url = f"https://{subdomain}.{domain}/{stream_path}"
-                url = re.sub(r'\s+', '', url)
-                if url not in streams:
-                    streams.append(url)
-
     return streams
+
+
+def resolve_stream(url):
+    """Fetch URL p2p/iframe → extract m3u8/flv/mpd langsung."""
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15, verify=False,
+                         allow_redirects=True)
+        html = r.text
+
+        # 1. URL langsung
+        for pat in [
+            r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
+            r'https?://[^\s"\'<>]+\.flv[^\s"\'<>]*',
+            r'https?://[^\s"\'<>]+\.mpd[^\s"\'<>]*',
+        ]:
+            for s in re.findall(pat, html):
+                s = re.sub(r'\s+', '', s).rstrip('",)')
+                if s:
+                    return s
+
+        # 2. Var JS concat
+        var_pattern = r'var\s+(\w+)\s*=\s*"([^"]*)"'
+        variables = {}
+        for m in re.finditer(var_pattern, html):
+            variables[m.group(1)] = m.group(2)
+        arr_match = re.search(r'var\s+\w+\s*=\s*\[(.*?)\]', html, re.DOTALL)
+        if arr_match:
+            for expr in arr_match.group(1).split(','):
+                expr = expr.strip()
+                if not expr:
+                    continue
+                resolved = re.sub(
+                    r'\b(\w+)\b',
+                    lambda m: variables.get(m.group(1), m.group(1)),
+                    expr
+                )
+                resolved = resolved.replace('+', '').replace(' ', '')
+                if resolved and re.search(r'\.(m3u8|flv|mpd)', resolved):
+                    return resolved
+
+        # 3. Base64 layer lagi
+        b64_pattern = r'(?:loadStream|src|source)[^"]*"([A-Za-z0-9+/=]{20,})"'
+        for encoded in re.findall(b64_pattern, html):
+            decoded = _decode_stream(encoded)
+            if decoded and re.search(r'\.(m3u8|flv|mpd)', decoded):
+                return decoded
+
+        # 4. Redirect
+        if r.url and re.search(r'\.(m3u8|flv|mpd)', r.url):
+            return r.url
+
+    except:
+        pass
+    return None
 
 
 def get_logo(category, home_logo, league_logo):
@@ -201,9 +260,26 @@ def process_match(match):
         print(f"      ⚠ {match['name']}: {ex}")
         return None
 
-    streams = parse_player_page(detail_html)
-    if not streams:
+    raw_streams = parse_player_page(detail_html)
+    if not raw_streams:
         print(f"      ⚠ {match['name']}: No stream")
+        return None
+
+    # Resolve tiap URL → m3u8/flv asli
+    resolved_streams = []
+    for s in raw_streams:
+        if re.search(r'\.(m3u8|flv|mpd)', s):
+            resolved_streams.append(s)
+        else:
+            real = resolve_stream(s)
+            if real:
+                resolved_streams.append(real)
+                print(f"      ✓ {s[:50]}... → {real[:60]}")
+            else:
+                resolved_streams.append(s)
+                print(f"      ⚠ {s[:50]}... (unresolved)")
+
+    if not resolved_streams:
         return None
 
     date_wib, wib_dt = get_wib_dt(match)
@@ -214,7 +290,7 @@ def process_match(match):
         "category": match["category"],
         "date_wib": date_wib,
         "logo": logo,
-        "streams": streams,
+        "streams": resolved_streams,
         "wib_dt": wib_dt,
     }
 
@@ -234,7 +310,6 @@ def generate_m3u(entries, filename="playlist.m3u"):
         lines.append(f'#EXTVLCOPT:http-referrer={e["referrer"]}')
         lines.append(e["stream_url"])
         lines.append("")
-
     with open(filename, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"\n✅ {filename} → {len(entries)} stream")
@@ -245,7 +320,6 @@ def main():
     html = fetch(BASE_URL + "/")
     matches = extract_matches(html)
     print(f"2. Match ditemukan: {len(matches)}")
-
     if not matches:
         print("   ⚠ Tidak ada match!")
         return
@@ -256,9 +330,7 @@ def main():
 
     entries = []
     with ThreadPoolExecutor(max_workers=7) as pool:
-        futures = {
-            pool.submit(process_match, m): m for m in matches
-        }
+        futures = {pool.submit(process_match, m): m for m in matches}
         for future in as_completed(futures):
             match = futures[future]
             try:
@@ -279,7 +351,6 @@ def main():
                     "referrer": SITE_DOMAIN,
                     "sort_key": result["wib_dt"],
                 })
-                print(f"   ✓ {result['name']} → {stream}")
 
     entries.sort(key=lambda x: x["sort_key"])
     generate_m3u(entries)
