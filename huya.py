@@ -22,7 +22,7 @@ HEADERS = {
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
 
-PROXY_URL = "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@65.111.8.235:3129"
+PROXY_URL = "http://svr00000:bhns0000@198.23.243.226:6361"
 
 CATEGORY_LOGOS = {
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
@@ -373,7 +373,7 @@ def main():
 
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=50) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
         for future in as_completed(futures):
             try:
