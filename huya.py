@@ -2,6 +2,7 @@ import re
 import json
 import base64
 import threading
+import time
 from urllib.parse import unquote, urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -10,28 +11,19 @@ from curl_cffi import requests as cffi_requests
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://fawanewss.co.uk"
+API_URL = "https://fawanewss.co.uk/api/matches/"
 SITE_DOMAIN = "https://fawanewss.co.uk"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
-                  "Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml",
-    "Referer": SITE_DOMAIN,
+                  "Chrome/158.0.0.0 Mobile Safari/537.36",
+    "Accept": "*/*",
+    "Referer": "https://fawanewss.co.uk/",
 }
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
 
 CATEGORY_LOGOS = {
-    "Premiership": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "Championship": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "League": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "URC": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_ball.svg?width=200",
-    "England": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "Scotland": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "Spain": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "Italy": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "Germany": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
-    "France": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
     "NFL": "https://commons.wikimedia.org/wiki/Special:FilePath/NFL_50th_anniversary_logo.png?width=200",
     "NHL": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LNH_2025.png?width=200",
@@ -39,6 +31,7 @@ CATEGORY_LOGOS = {
     "F1": "https://commons.wikimedia.org/wiki/Special:FilePath/New_era_F1_logo.png?width=200",
     "MotoGP": "https://commons.wikimedia.org/wiki/Special:FilePath/Motogp_logo.svg?width=200",
     "Cricket": "https://commons.wikimedia.org/wiki/Special:FilePath/Cricket_ball.svg?width=200",
+    "ODI": "https://commons.wikimedia.org/wiki/Special:FilePath/Cricket_ball.svg?width=200",
     "Tennis": "https://commons.wikimedia.org/wiki/Special:FilePath/Tennis_ball.svg?width=200",
     "Snooker": "https://commons.wikimedia.org/wiki/Special:FilePath/Pool-8-ball.svg?width=200",
     "Horse": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse_head.svg?width=200",
@@ -50,6 +43,10 @@ CATEGORY_LOGOS = {
     "Volleyball": "https://commons.wikimedia.org/wiki/Special:FilePath/Volleyball.svg?width=200",
     "Handball": "https://commons.wikimedia.org/wiki/Special:FilePath/Handball.svg?width=200",
     "Hockey": "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.svg?width=200",
+    "football": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
+    "ice-hockey": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LNH_2025.png?width=200",
+    "basketball": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
+    "Cricket": "https://commons.wikimedia.org/wiki/Special:FilePath/Cricket_ball.svg?width=200",
 }
 
 # ─── Playwright singleton ───
@@ -90,7 +87,18 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch ───
+# ─── Fetch API ───
+def fetch_api():
+    r = cffi_requests.get(
+        API_URL,
+        headers=HEADERS,
+        timeout=15,
+        impersonate="chrome120",
+    )
+    r.raise_for_status()
+    return r.json()
+
+
 def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
@@ -98,20 +106,6 @@ def fetch(url, referer=None):
     r = cffi_requests.get(url, headers=h, timeout=15, impersonate="chrome120")
     r.raise_for_status()
     return r.text
-
-
-def fetch_main_page():
-    browser = get_browser()
-    context = browser.new_context(
-        user_agent=HEADERS["User-Agent"],
-        ignore_https_errors=True,
-    )
-    page = context.new_page()
-    page.goto(BASE_URL + "/", wait_until="domcontentloaded", timeout=20000)
-    page.wait_for_timeout(3000)
-    html = page.content()
-    context.close()
-    return html
 
 
 # ─── Decode ───
@@ -126,77 +120,44 @@ def _decode_stream(encoded):
             return None
 
 
-# ─── Extract matches (HANYA LIVE) ───
-def extract_matches(html):
+# ─── Extract LIVE matches dari API ───
+def extract_live_matches(data):
+    now_ms = int(time.time() * 1000)
     matches = []
-    pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
-    chunks = re.findall(pattern, html, re.DOTALL)
-    full_text = ""
-    for chunk in chunks:
-        full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
 
-    # Pattern: object dengan status=1
-    obj_pattern = (
-        r'\{[^{}]*?"home_en"\s*:\s*"[^"]*"'
-        r'[^{}]*?"status"\s*:\s*1[^{}]*?\}'
-    )
-    for m in re.finditer(obj_pattern, full_text):
-        try:
-            obj = json.loads(m.group(0))
-        except:
+    for item in data:
+        start = item.get("start_time_millis", 0)
+        end = item.get("end_time", 0)
+
+        # LIVE: start <= now <= end
+        if not (start <= now_ms <= end):
             continue
-        home = obj.get("home_en", "")
-        away = obj.get("away_en", "")
-        if not home or not away:
-            continue
-        league = obj.get("league_en", "")
-        match_time = obj.get("match_time", "")
-        stream_url = obj.get("stream_url", "")
-        start_time = obj.get("startTime", 0)
-        home_logo = obj.get("home_logo", "")
-        league_logo = obj.get("league_logo", "")
-        if home_logo == "$undefined":
+
+        teams = item.get("teams", [])
+        if len(teams) < 2:
+            name = item.get("league", "Unknown")
+        else:
+            name = f"{teams[0]['name']} vs {teams[1]['name']}"
+
+        league = item.get("league", "")
+        stream_url = item.get("stream_url", "")
+        home_logo = teams[0].get("logo", "") if teams else ""
+
+        if home_logo in (None, "", "https://cdn.livetv927.me/img/teams/fullsize/.gif"):
             home_logo = ""
-        if league_logo == "$undefined":
-            league_logo = ""
-        matches.append({
-            "name": f"{home} vs {away}",
-            "category": league,
-            "match_time": match_time,
-            "stream_url": stream_url,
-            "startTime": start_time,
-            "home_logo": home_logo,
-            "league_logo": league_logo,
-        })
 
-    # Fallback: regex longgar kalau masih 0
-    if not matches:
-        for m in re.finditer(
-            r'"home_en"\s*:\s*"([^"]+)"[^}]*?'
-            r'"away_en"\s*:\s*"([^"]+)"[^}]*?'
-            r'"league_en"\s*:\s*"([^"]*)"[^}]*?'
-            r'"match_time"\s*:\s*"([^"]*)"[^}]*?'
-            r'"stream_url"\s*:\s*"([^"]*)"[^}]*?'
-            r'"startTime"\s*:\s*(\d+)',
-            full_text
-        ):
-            home, away, league, mtime, surl, st = m.groups()
-            if not home or not away:
-                continue
-            matches.append({
-                "name": f"{home} vs {away}",
-                "category": league,
-                "match_time": mtime,
-                "stream_url": surl,
-                "startTime": int(st),
-                "home_logo": "",
-                "league_logo": "",
-            })
+        matches.append({
+            "name": name,
+            "category": league,
+            "stream_url": stream_url,
+            "startTime": start,
+            "home_logo": home_logo,
+        })
 
     seen = set()
     unique = []
     for m in matches:
-        key = (m["name"], m["match_time"])
+        key = (m["name"], m["startTime"])
         if key not in seen:
             seen.add(key)
             unique.append(m)
@@ -210,13 +171,7 @@ def get_wib_dt(match):
         dt_utc = datetime.fromtimestamp(st / 1000, tz=UTC)
         dt_wib = dt_utc.astimezone(WIB)
         return dt_wib.strftime("%d/%m/%Y %H:%M"), dt_wib
-    try:
-        h, m = map(int, match["match_time"].split(":"))
-        now = datetime.now(tz=UTC).replace(hour=h, minute=m, second=0, microsecond=0)
-        dt_wib = now.astimezone(WIB)
-        return dt_wib.strftime("%d/%m/%Y %H:%M"), dt_wib
-    except:
-        return match["match_time"], datetime.now(tz=WIB)
+    return "", datetime.now(tz=WIB)
 
 
 # ─── Parse player page ───
@@ -275,7 +230,7 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept: langsung keluar saat dapat stream ───
+# ─── Intercept ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
@@ -309,13 +264,11 @@ def resolve_stream(url):
 
 
 # ─── Logo ───
-def get_logo(category, home_logo, league_logo):
-    if home_logo and home_logo != "$undefined":
+def get_logo(category, home_logo, source=""):
+    if home_logo:
         return home_logo
-    if league_logo and league_logo != "$undefined":
-        return league_logo
     for key, logo in CATEGORY_LOGOS.items():
-        if key.lower() in category.lower():
+        if key.lower() in category.lower() or key.lower() in source.lower():
             return logo
     return ""
 
@@ -337,10 +290,8 @@ def fetch_player_page(match):
     return {
         "name": match["name"],
         "category": match["category"],
-        "match_time": match["match_time"],
         "startTime": match["startTime"],
         "home_logo": match["home_logo"],
-        "league_logo": match["league_logo"],
         "raw_streams": raw_streams,
     }
 
@@ -368,19 +319,17 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch halaman utama (Playwright)...")
-    html = fetch_main_page()
-    print(f"   HTML length: {len(html)} chars")
-    print(f"   Contains __next_f: {'__next_f' in html}")
-    print(f"   Contains home_en: {'home_en' in html}")
+    print("1. Fetch API...")
+    try:
+        data = fetch_api()
+    except Exception as ex:
+        print(f"   ⚠ API gagal: {ex}")
+        return
 
-    matches = extract_matches(html)
+    matches = extract_live_matches(data)
     print(f"2. Match LIVE: {len(matches)}")
     if not matches:
-        if 'home_en' in html:
-            idx = html.find('home_en')
-            print(f"   DEBUG: ...{html[idx-20:idx+100]}...")
-        close_browser()
+        print("   ⚠ Tidak ada match live!")
         return
 
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -405,7 +354,7 @@ def main():
 
     print(f"   Got {len(entries)} matches.")
 
-    # Phase 2: Intercept streams (sequential)
+    # Phase 2: Intercept streams
     total = sum(len(e["raw_streams"]) for e in entries)
     print(f"\n   Phase 2: Intercept {total} streams...")
     count = 0
@@ -433,7 +382,7 @@ def main():
     final_entries = []
     for e in entries:
         date_wib, wib_dt = get_wib_dt(e)
-        logo = get_logo(e["category"], e["home_logo"], e["league_logo"])
+        logo = get_logo(e["category"], e["home_logo"])
         for stream in e["resolved_streams"]:
             final_entries.append({
                 "name": e["name"],
