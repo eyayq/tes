@@ -46,7 +46,6 @@ CATEGORY_LOGOS = {
     "football": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200",
     "ice-hockey": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LNH_2025.png?width=200",
     "basketball": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
-    "Cricket": "https://commons.wikimedia.org/wiki/Special:FilePath/Cricket_ball.svg?width=200",
 }
 
 # ─── Playwright singleton ───
@@ -87,18 +86,33 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch API ───
+# ─── Fetch API via Playwright intercept ───
 def fetch_api():
-    r = cffi_requests.get(
-        API_URL,
-        headers=HEADERS,
-        timeout=15,
-        impersonate="chrome120",
+    browser = get_browser()
+    context = browser.new_context(
+        user_agent=HEADERS["User-Agent"],
+        ignore_https_errors=True,
     )
-    r.raise_for_status()
-    return r.json()
+    page = context.new_page()
+    result = []
+
+    def on_response(response):
+        nonlocal result
+        if "/api/matches/" in response.url:
+            try:
+                result = response.json()
+            except:
+                pass
+
+    page.on("response", on_response)
+    page.goto(BASE_URL + "/live-matches/",
+              wait_until="domcontentloaded", timeout=20000)
+    page.wait_for_timeout(3000)
+    context.close()
+    return result
 
 
+# ─── Fetch player page ───
 def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
@@ -120,7 +134,7 @@ def _decode_stream(encoded):
             return None
 
 
-# ─── Extract LIVE matches dari API ───
+# ─── Extract LIVE matches ───
 def extract_live_matches(data):
     now_ms = int(time.time() * 1000)
     matches = []
@@ -128,8 +142,6 @@ def extract_live_matches(data):
     for item in data:
         start = item.get("start_time_millis", 0)
         end = item.get("end_time", 0)
-
-        # LIVE: start <= now <= end
         if not (start <= now_ms <= end):
             continue
 
@@ -142,7 +154,6 @@ def extract_live_matches(data):
         league = item.get("league", "")
         stream_url = item.get("stream_url", "")
         home_logo = teams[0].get("logo", "") if teams else ""
-
         if home_logo in (None, "", "https://cdn.livetv927.me/img/teams/fullsize/.gif"):
             home_logo = ""
 
@@ -230,7 +241,7 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept ───
+# ─── Intercept stream ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
@@ -319,24 +330,25 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch API...")
-    try:
-        data = fetch_api()
-    except Exception as ex:
-        print(f"   ⚠ API gagal: {ex}")
+    print("1. Fetch API (Playwright intercept)...")
+    data = fetch_api()
+    if not data:
+        print("   ⚠ API kosong!")
+        close_browser()
         return
 
     matches = extract_live_matches(data)
     print(f"2. Match LIVE: {len(matches)}")
     if not matches:
         print("   ⚠ Tidak ada match live!")
+        close_browser()
         return
 
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
           "AppleWebKit/537.36 (KHTML, like Gecko) "
           "Chrome/120.0.0.0 Safari/537.36")
 
-    # Phase 1: Parallel fetch
+    # Phase 1: Parallel fetch player pages
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
     with ThreadPoolExecutor(max_workers=7) as pool:
