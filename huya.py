@@ -11,7 +11,6 @@ from curl_cffi import requests as cffi_requests
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://fawanewss.co.uk"
-API_URL = "https://fawanewss.co.uk/api/matches/"
 SITE_DOMAIN = "https://fawanewss.co.uk"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) "
@@ -22,6 +21,13 @@ HEADERS = {
 }
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
+
+PROXY = {
+    "server": "http://64.137.96.74:6641",
+    "username": "svr00000",
+    "password": "bhns0000",
+}
+PROXY_URL = "http://svr00000:bhns0000@64.137.96.74:6641"
 
 CATEGORY_LOGOS = {
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
@@ -86,12 +92,13 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch API via Playwright intercept ───
+# ─── Fetch API via Playwright + proxy ───
 def fetch_api():
     browser = get_browser()
     context = browser.new_context(
         user_agent=HEADERS["User-Agent"],
         ignore_https_errors=True,
+        proxy=PROXY,
     )
     page = context.new_page()
     result = []
@@ -112,12 +119,15 @@ def fetch_api():
     return result
 
 
-# ─── Fetch player page ───
+# ─── Fetch player page via proxy ───
 def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
         h["Referer"] = referer
-    r = cffi_requests.get(url, headers=h, timeout=15, impersonate="chrome120")
+    r = cffi_requests.get(
+        url, headers=h, timeout=15, impersonate="chrome120",
+        proxies={"http": PROXY_URL, "https": PROXY_URL},
+    )
     r.raise_for_status()
     return r.text
 
@@ -138,25 +148,21 @@ def _decode_stream(encoded):
 def extract_live_matches(data):
     now_ms = int(time.time() * 1000)
     matches = []
-
     for item in data:
         start = item.get("start_time_millis", 0)
         end = item.get("end_time", 0)
         if not (start <= now_ms <= end):
             continue
-
         teams = item.get("teams", [])
         if len(teams) < 2:
             name = item.get("league", "Unknown")
         else:
             name = f"{teams[0]['name']} vs {teams[1]['name']}"
-
         league = item.get("league", "")
         stream_url = item.get("stream_url", "")
         home_logo = teams[0].get("logo", "") if teams else ""
         if home_logo in (None, "", "https://cdn.livetv927.me/img/teams/fullsize/.gif"):
             home_logo = ""
-
         matches.append({
             "name": name,
             "category": league,
@@ -164,7 +170,6 @@ def extract_live_matches(data):
             "startTime": start,
             "home_logo": home_logo,
         })
-
     seen = set()
     unique = []
     for m in matches:
@@ -188,25 +193,21 @@ def get_wib_dt(match):
 # ─── Parse player page ───
 def parse_player_page(html):
     streams = []
-
     for encoded in re.findall(r"loadStream\('([^']+)',\s*this\)", html):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
-
     for encoded in re.findall(
         r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html
     ):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
-
     for ace_url in re.findall(
         r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html
     ):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
-
     if not streams:
         var_pattern = r'var\s+(\w+)\s*=\s*["\']([^"\']+)["\']'
         variables = {}
@@ -227,7 +228,6 @@ def parse_player_page(html):
                 if re.search(r'\.(m3u8|flv|mpd)', resolved):
                     if resolved not in streams:
                         streams.append(resolved)
-
     if not streams:
         for pat in [
             r'https?://[^\s"\'<>\\]+?\.(?:m3u8|flv|mpd)[^\s"\'<>\\]*',
@@ -237,17 +237,17 @@ def parse_player_page(html):
                 url = re.sub(r'\s+', '', url).rstrip('",)')
                 if url and len(url) > 10 and url not in streams:
                     streams.append(url)
-
     return streams
 
 
-# ─── Intercept stream ───
+# ─── Intercept stream via proxy ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
         context = browser.new_context(
             user_agent=HEADERS["User-Agent"],
             ignore_https_errors=True,
+            proxy=PROXY,
         )
         page = context.new_page()
         captured = []
@@ -262,7 +262,6 @@ def resolve_stream(url):
                 done.set()
 
         page.on("request", on_request)
-
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=8000)
             done.wait(timeout=5)
@@ -270,7 +269,6 @@ def resolve_stream(url):
             pass
         finally:
             context.close()
-
         return captured[0] if captured else None
 
 
@@ -293,11 +291,9 @@ def fetch_player_page(match):
     except Exception as ex:
         print(f"      ⚠ {match['name']}: {ex}")
         return None
-
     raw_streams = parse_player_page(detail_html)
     if not raw_streams:
         return None
-
     return {
         "name": match["name"],
         "category": match["category"],
@@ -330,7 +326,7 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch API (Playwright intercept)...")
+    print("1. Fetch API (Playwright + proxy)...")
     data = fetch_api()
     if not data:
         print("   ⚠ API kosong!")
@@ -348,7 +344,6 @@ def main():
           "AppleWebKit/537.36 (KHTML, like Gecko) "
           "Chrome/120.0.0.0 Safari/537.36")
 
-    # Phase 1: Parallel fetch player pages
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
     with ThreadPoolExecutor(max_workers=7) as pool:
@@ -366,7 +361,6 @@ def main():
 
     print(f"   Got {len(entries)} matches.")
 
-    # Phase 2: Intercept streams
     total = sum(len(e["raw_streams"]) for e in entries)
     print(f"\n   Phase 2: Intercept {total} streams...")
     count = 0
@@ -390,7 +384,6 @@ def main():
                     print(f"   [{count}/{total}] ✗ {s[:40]} (no stream)")
         e["resolved_streams"] = resolved
 
-    # Build M3U
     final_entries = []
     for e in entries:
         date_wib, wib_dt = get_wib_dt(e)
