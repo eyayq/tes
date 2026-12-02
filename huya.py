@@ -3,6 +3,7 @@ import json
 import base64
 import threading
 import time
+import queue
 from urllib.parse import unquote, urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -81,10 +82,94 @@ def close_browser():
     global _pw_instance, _browser
     with _pw_lock:
         if _browser:
-            _browser.close()
-            _pw_instance.stop()
+            try:
+                _browser.close()
+            except Exception:
+                pass
+            try:
+                _pw_instance.stop()
+            except Exception:
+                pass
             _browser = None
             _pw_instance = None
+
+
+# ─── Playwright Worker (single-thread, thread-safe) ───
+_pw_queue = queue.Queue()
+_pw_worker_thread = None
+_pw_worker_started = False
+_pw_worker_lock = threading.Lock()
+
+
+def _pw_worker():
+    """Dedicated thread that owns the Playwright browser."""
+    browser = get_browser()
+    while True:
+        item = _pw_queue.get()
+        if item is None:
+            break
+        url, result_queue = item
+        try:
+            context = browser.new_context(
+                user_agent=HEADERS["User-Agent"],
+                ignore_https_errors=True,
+            )
+            page = context.new_page()
+            captured = []
+            done = threading.Event()
+
+            def on_request(request):
+                if done.is_set():
+                    return
+                if re.search(r'\.(m3u8|flv|mpd)', request.url):
+                    captured.append(request.url)
+                    done.set()
+
+            page.on("request", on_request)
+            try:
+                page.goto(url, wait_until="commit", timeout=6000)
+                done.wait(timeout=4)
+            except Exception:
+                pass
+            finally:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                try:
+                    context.close()
+                except Exception:
+                    pass
+            result_queue.put(captured[0] if captured else None)
+        except Exception:
+            result_queue.put(None)
+
+
+def _start_pw_worker():
+    global _pw_worker_thread, _pw_worker_started
+    with _pw_worker_lock:
+        if not _pw_worker_started:
+            _pw_worker_thread = threading.Thread(
+                target=_pw_worker, daemon=True
+            )
+            _pw_worker_thread.start()
+            _pw_worker_started = True
+
+
+def _stop_pw_worker():
+    global _pw_worker_started
+    _pw_queue.put(None)
+    if _pw_worker_thread:
+        _pw_worker_thread.join(timeout=5)
+    _pw_worker_started = False
+
+
+def resolve_stream(url):
+    """Thread-safe: submit to worker, wait for result."""
+    _start_pw_worker()
+    result_queue = queue.Queue()
+    _pw_queue.put((url, result_queue))
+    return result_queue.get(timeout=15)
 
 
 # ─── Parse __next_f.push ───
@@ -144,7 +229,8 @@ def fetch_api():
             print(f"   ✓ curl_cffi + proxy OK ({len(r.text)} chars)")
             return _parse_next_f(r.text)
         else:
-            print(f"   ⚠ curl_cffi: status={r.status_code}, has_next_f={'__next_f' in r.text}")
+            print(f"   ⚠ curl_cffi: status={r.status_code}, "
+                  f"has_next_f={'__next_f' in r.text}")
     except Exception as ex:
         print(f"   ⚠ curl_cffi: {ex}")
 
@@ -191,10 +277,10 @@ def _decode_stream(encoded):
     try:
         raw = base64.b64decode(encoded).decode('utf-8')
         return unquote(raw)
-    except:
+    except Exception:
         try:
             return base64.b64decode(encoded).decode('utf-8')
-        except:
+        except Exception:
             return None
 
 
@@ -265,49 +351,6 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept stream (REUSE context, lock only for page ops) ───
-def resolve_stream(url):
-    browser = get_browser()
-    context = browser.new_context(
-        user_agent=HEADERS["User-Agent"],
-        ignore_https_errors=True,
-    )
-    try:
-        page = context.new_page()
-        captured = []
-        done = threading.Event()
-
-        def on_request(request):
-            if done.is_set():
-                return
-            if re.search(r'\.(m3u8|flv|mpd)', request.url):
-                captured.append(request.url)
-                done.set()
-
-        page.on("request", on_request)
-        try:
-            page.goto(url, wait_until="commit", timeout=6000)
-            done.wait(timeout=4)
-        except:
-            pass
-        finally:
-            page.close()
-        return captured[0] if captured else None
-    finally:
-        context.close()
-
-
-# ─── Resolve one stream (wrapper for threading) ───
-def _resolve_one(args):
-    idx, stream = args
-    if stream.startswith("acestream://") or "youtube.com" in stream or "youtu.be" in stream:
-        return idx, stream
-    if re.search(r'\.(m3u8|flv|mpd)', stream):
-        return idx, stream
-    real = resolve_stream(stream)
-    return idx, real
-
-
 # ─── Logo ───
 def get_logo(category, home_logo, source=""):
     if home_logo:
@@ -337,6 +380,20 @@ def fetch_player_page(match):
         "home_logo": match["home_logo"],
         "raw_streams": raw_streams,
     }
+
+
+# ─── Resolve one stream (wrapper for threading) ───
+def _resolve_one(args):
+    idx, stream = args
+    # Langsung pass-through, tidak perlu Playwright
+    if (stream.startswith("acestream://")
+            or "youtube.com" in stream
+            or "youtu.be" in stream
+            or re.search(r'\.(m3u8|flv|mpd)', stream)):
+        return idx, stream
+    # Hanya URL php/embed yang perlu intercept
+    real = resolve_stream(stream)
+    return idx, real
 
 
 # ─── Generate M3U ───
@@ -380,7 +437,8 @@ def main():
     live_matches = [m for m in matches if m["startTime"] <= now_ms]
     skipped = len(matches) - len(live_matches)
     if skipped:
-        print(f"   ⏭  Skip {skipped} upcoming, tinggal {len(live_matches)} live")
+        print(f"   ⏭  Skip {skipped} upcoming, "
+              f"tinggal {len(live_matches)} live")
     matches = live_matches
     if not matches:
         print("   ⚠ Tidak ada match live saat ini.")
@@ -392,7 +450,8 @@ def main():
           "Chrome/120.0.0.0 Safari/537.36")
 
     # ── Phase 1: parallel fetch player pages ──
-    print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
+    print(f"\n   Phase 1: Fetch {len(matches)} player pages "
+          f"(7 threads)...")
     entries = []
     with ThreadPoolExecutor(max_workers=7) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
@@ -412,38 +471,39 @@ def main():
     # ── Phase 2: PARALLEL intercept streams ──
     all_streams = []
     for e in entries:
-        for i, s in enumerate(e["raw_streams"]):
-            all_streams.append((e, i, s))
+        for s in e["raw_streams"]:
+            all_streams.append((e, s))
 
     total = len(all_streams)
-    print(f"\n   Phase 2: Intercept {total} streams (4 threads)...")
+    print(f"\n   Phase 2: Resolve {total} streams (4 threads)...")
 
     results = [None] * total
+    done_count = 0
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {
             pool.submit(_resolve_one, (idx, s)): idx
-            for idx, (e, i, s) in enumerate(all_streams)
+            for idx, (e, s) in enumerate(all_streams)
         }
         for future in as_completed(futures):
             idx = futures[future]
             try:
                 _, resolved = future.result()
                 results[idx] = resolved
-            except Exception as ex:
+            except Exception:
                 results[idx] = None
-            done_count = sum(1 for r in results if r is not None)
-            e, i, s = all_streams[idx]
-            if resolved:
-                print(f"   [{done_count}/{total}] ✓ {s[:45]}")
+            done_count += 1
+            e, s = all_streams[idx]
+            if results[idx]:
+                print(f"   [{done_count}/{total}] ✓ {s[:50]}")
             else:
-                print(f"   [{done_count}/{total}] ✗ {s[:45]} (no stream)")
+                print(f"   [{done_count}/{total}] ✗ {s[:50]} "
+                      f"(no stream)")
 
     # Collect resolved per entry
     for e in entries:
         resolved = []
         for s in e["raw_streams"]:
-            # find in results
-            for idx, (ee, ii, ss) in enumerate(all_streams):
+            for idx, (ee, ss) in enumerate(all_streams):
                 if ee is e and ss == s:
                     if results[idx]:
                         resolved.append(results[idx])
@@ -467,7 +527,10 @@ def main():
                 "sort_key": wib_dt,
             })
 
+    # ── Cleanup ──
+    _stop_pw_worker()
     close_browser()
+
     final_entries.sort(key=lambda x: x["sort_key"])
     generate_m3u(final_entries)
 
