@@ -157,7 +157,7 @@ def fetch_api():
         page = context.new_page()
         page.goto(BASE_URL + "/live-matches/",
                   wait_until="commit", timeout=30000)
-        page.wait_for_timeout(10000)
+        page.wait_for_timeout(8000)
         html = page.content()
         context.close()
         if "__next_f" in html:
@@ -265,14 +265,14 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept stream ───
+# ─── Intercept stream (REUSE context, lock only for page ops) ───
 def resolve_stream(url):
-    with _pw_lock:
-        browser = get_browser()
-        context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
-            ignore_https_errors=True,
-        )
+    browser = get_browser()
+    context = browser.new_context(
+        user_agent=HEADERS["User-Agent"],
+        ignore_https_errors=True,
+    )
+    try:
         page = context.new_page()
         captured = []
         done = threading.Event()
@@ -280,20 +280,32 @@ def resolve_stream(url):
         def on_request(request):
             if done.is_set():
                 return
-            req_url = request.url
-            if re.search(r'\.(m3u8|flv|mpd)', req_url):
-                captured.append(req_url)
+            if re.search(r'\.(m3u8|flv|mpd)', request.url):
+                captured.append(request.url)
                 done.set()
 
         page.on("request", on_request)
         try:
-            page.goto(url, wait_until="commit", timeout=10000)
-            done.wait(timeout=6)
+            page.goto(url, wait_until="commit", timeout=6000)
+            done.wait(timeout=4)
         except:
             pass
         finally:
-            context.close()
+            page.close()
         return captured[0] if captured else None
+    finally:
+        context.close()
+
+
+# ─── Resolve one stream (wrapper for threading) ───
+def _resolve_one(args):
+    idx, stream = args
+    if stream.startswith("acestream://") or "youtube.com" in stream or "youtu.be" in stream:
+        return idx, stream
+    if re.search(r'\.(m3u8|flv|mpd)', stream):
+        return idx, stream
+    real = resolve_stream(stream)
+    return idx, real
 
 
 # ─── Logo ───
@@ -379,6 +391,7 @@ def main():
           "AppleWebKit/537.36 (KHTML, like Gecko) "
           "Chrome/120.0.0.0 Safari/537.36")
 
+    # ── Phase 1: parallel fetch player pages ──
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
     with ThreadPoolExecutor(max_workers=7) as pool:
@@ -396,29 +409,48 @@ def main():
 
     print(f"   Got {len(entries)} matches.")
 
-    total = sum(len(e["raw_streams"]) for e in entries)
-    print(f"\n   Phase 2: Intercept {total} streams...")
-    count = 0
+    # ── Phase 2: PARALLEL intercept streams ──
+    all_streams = []
+    for e in entries:
+        for i, s in enumerate(e["raw_streams"]):
+            all_streams.append((e, i, s))
 
+    total = len(all_streams)
+    print(f"\n   Phase 2: Intercept {total} streams (4 threads)...")
+
+    results = [None] * total
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {
+            pool.submit(_resolve_one, (idx, s)): idx
+            for idx, (e, i, s) in enumerate(all_streams)
+        }
+        for future in as_completed(futures):
+            idx = futures[future]
+            try:
+                _, resolved = future.result()
+                results[idx] = resolved
+            except Exception as ex:
+                results[idx] = None
+            done_count = sum(1 for r in results if r is not None)
+            e, i, s = all_streams[idx]
+            if resolved:
+                print(f"   [{done_count}/{total}] ✓ {s[:45]}")
+            else:
+                print(f"   [{done_count}/{total}] ✗ {s[:45]} (no stream)")
+
+    # Collect resolved per entry
     for e in entries:
         resolved = []
         for s in e["raw_streams"]:
-            count += 1
-            if s.startswith("acestream://") or "youtube.com" in s or "youtu.be" in s:
-                resolved.append(s)
-                print(f"   [{count}/{total}] ✓ {s[:50]}")
-            elif re.search(r'\.(m3u8|flv|mpd)', s):
-                resolved.append(s)
-                print(f"   [{count}/{total}] ✓ {s[:55]}")
-            else:
-                real = resolve_stream(s)
-                if real:
-                    resolved.append(real)
-                    print(f"   [{count}/{total}] ✓ {s[:35]} → {real[:50]}")
-                else:
-                    print(f"   [{count}/{total}] ✗ {s[:40]} (no stream)")
+            # find in results
+            for idx, (ee, ii, ss) in enumerate(all_streams):
+                if ee is e and ss == s:
+                    if results[idx]:
+                        resolved.append(results[idx])
+                    break
         e["resolved_streams"] = resolved
 
+    # ── Build final entries ──
     final_entries = []
     for e in entries:
         date_wib, wib_dt = get_wib_dt(e)
