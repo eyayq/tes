@@ -87,38 +87,93 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch API (Playwright, expect_response + fallback) ───
+# ─── Parse __next_f.push ───
+def _parse_next_f(html):
+    pattern = r'self\.__next_f\.push\(\[1,"(.*?)"\]\)'
+    chunks = re.findall(pattern, html, re.DOTALL)
+    full_text = ""
+    for chunk in chunks:
+        full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
+
+    matches = []
+    for m in re.finditer(
+        r'"home_en"\s*:\s*"([^"]+)"[^}]*?'
+        r'"away_en"\s*:\s*"([^"]+)"[^}]*?'
+        r'"league_en"\s*:\s*"([^"]*)"[^}]*?'
+        r'"match_time"\s*:\s*"([^"]*)"[^}]*?'
+        r'"stream_url"\s*:\s*"([^"]*)"[^}]*?'
+        r'"startTime"\s*:\s*(\d+)',
+        full_text
+    ):
+        home, away, league, mtime, surl, st = m.groups()
+        if not home or not away or not surl:
+            continue
+        matches.append({
+            "name": f"{home} vs {away}",
+            "category": league,
+            "stream_url": surl,
+            "startTime": int(st),
+            "home_logo": "",
+        })
+
+    seen = set()
+    unique = []
+    for m in matches:
+        key = (m["name"], m["startTime"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(m)
+    return unique
+
+
+# ─── Fetch data (proxy → playwright fallback) ───
 def fetch_api():
-    browser = get_browser()
-    context = browser.new_context(
-        user_agent=HEADERS["User-Agent"],
-        ignore_https_errors=True,
-    )
-    page = context.new_page()
-    result = []
-
+    # 1. curl_cffi + proxy
     try:
-        with page.expect_response(
-            lambda r: "/api/matches/" in r.url,
-            timeout=30000
-        ) as resp_info:
-            page.goto(BASE_URL + "/live-matches/",
-                      wait_until="commit", timeout=30000)
-        result = resp_info.value.json()
-    except:
-        try:
-            result = page.evaluate("""
-                async () => {
-                    const r = await fetch('/api/matches/');
-                    return await r.json();
-                }
-            """)
-        except:
-            pass
-    finally:
-        context.close()
+        r = cffi_requests.get(
+            BASE_URL + "/live-matches/",
+            headers={
+                "User-Agent": HEADERS["User-Agent"],
+                "Accept": "text/html,application/xhtml+xml",
+                "Referer": BASE_URL + "/",
+            },
+            timeout=20,
+            impersonate="chrome124",
+            proxies={"http": PROXY_URL, "https": PROXY_URL},
+        )
+        if r.status_code == 200 and "__next_f" in r.text:
+            print(f"   ✓ curl_cffi + proxy OK ({len(r.text)} chars)")
+            return _parse_next_f(r.text)
+        else:
+            print(f"   ⚠ curl_cffi: status={r.status_code}, has_next_f={'__next_f' in r.text}")
+    except Exception as ex:
+        print(f"   ⚠ curl_cffi: {ex}")
 
-    return result
+    # 2. Playwright fallback
+    try:
+        browser = get_browser()
+        context = browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            ignore_https_errors=True,
+        )
+        page = context.new_page()
+        page.goto(BASE_URL + "/live-matches/",
+                  wait_until="commit", timeout=30000)
+        page.wait_for_timeout(10000)
+        html = page.content()
+        context.close()
+        if "__next_f" in html:
+            print(f"   ✓ Playwright OK ({len(html)} chars)")
+            return _parse_next_f(html)
+        else:
+            print(f"   ⚠ Playwright: no __next_f ({len(html)} chars)")
+            # Debug: simpan HTML
+            with open("debug_page.html", "w") as f:
+                f.write(html[:5000])
+    except Exception as ex:
+        print(f"   ⚠ Playwright: {ex}")
+
+    return []
 
 
 # ─── Fetch player page (curl_cffi + proxy) ───
@@ -127,7 +182,7 @@ def fetch(url, referer=None):
     if referer:
         h["Referer"] = referer
     r = cffi_requests.get(
-        url, headers=h, timeout=15, impersonate="chrome120",
+        url, headers=h, timeout=15, impersonate="chrome124",
         proxies={"http": PROXY_URL, "https": PROXY_URL},
     )
     r.raise_for_status()
@@ -146,40 +201,12 @@ def _decode_stream(encoded):
             return None
 
 
-# ─── Extract LIVE matches ───
-def extract_live_matches(data):
-    now_ms = int(time.time() * 1000)
-    matches = []
-    for item in data:
-        start = item.get("start_time_millis", 0)
-        end = item.get("end_time", 0)
-        if not (start <= now_ms <= end):
-            continue
-        teams = item.get("teams", [])
-        if len(teams) < 2:
-            name = item.get("league", "Unknown")
-        else:
-            name = f"{teams[0]['name']} vs {teams[1]['name']}"
-        league = item.get("league", "")
-        stream_url = item.get("stream_url", "")
-        home_logo = teams[0].get("logo", "") if teams else ""
-        if home_logo in (None, "", "https://cdn.livetv927.me/img/teams/fullsize/.gif"):
-            home_logo = ""
-        matches.append({
-            "name": name,
-            "category": league,
-            "stream_url": stream_url,
-            "startTime": start,
-            "home_logo": home_logo,
-        })
-    seen = set()
-    unique = []
-    for m in matches:
-        key = (m["name"], m["startTime"])
-        if key not in seen:
-            seen.add(key)
-            unique.append(m)
-    return unique
+# ─── Extract matches ───
+def extract_matches(data):
+    if not data:
+        return []
+    # Data sudah formatted dari _parse_next_f
+    return data
 
 
 # ─── Waktu ───
@@ -242,7 +269,7 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept stream (Playwright, tanpa proxy) ───
+# ─── Intercept stream ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
@@ -283,7 +310,7 @@ def get_logo(category, home_logo, source=""):
     return ""
 
 
-# ─── Phase 1: Fetch player page ───
+# ─── Phase 1 ───
 def fetch_player_page(match):
     if not match["stream_url"]:
         return None
@@ -327,17 +354,16 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch API (Playwright)...")
+    print("1. Fetch data...")
     data = fetch_api()
     if not data:
-        print("   ⚠ API kosong!")
+        print("   ⚠ Data kosong! Cek debug_page.html")
         close_browser()
         return
 
-    matches = extract_live_matches(data)
-    print(f"2. Match LIVE: {len(matches)}")
+    matches = extract_matches(data)
+    print(f"2. Total match: {len(matches)}")
     if not matches:
-        print("   ⚠ Tidak ada match live!")
         close_browser()
         return
 
