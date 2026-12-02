@@ -65,7 +65,17 @@ def get_browser():
             _pw_instance = sync_playwright().start()
             _browser = _pw_instance.chromium.launch(
                 headless=True,
-                args=["--no-sandbox", "--disable-dev-shm-usage"]
+                args=[
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-gpu",
+                    "--disable-extensions",
+                    "--disable-background-networking",
+                    "--disable-sync",
+                    "--disable-translate",
+                    "--metrics-recording-only",
+                    "--mute-audio",
+                ]
             )
         return _browser
 
@@ -97,8 +107,8 @@ def fetch_main_page():
         ignore_https_errors=True,
     )
     page = context.new_page()
-    page.goto(BASE_URL + "/", wait_until="networkidle", timeout=30000)
-    page.wait_for_timeout(5000)
+    page.goto(BASE_URL + "/", wait_until="domcontentloaded", timeout=20000)
+    page.wait_for_timeout(3000)
     html = page.content()
     context.close()
     return html
@@ -200,6 +210,7 @@ def parse_player_page(html):
         if decoded and decoded not in streams:
             streams.append(decoded)
 
+    # ACE stream - TETAP MASUK
     for ace_url in re.findall(r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
@@ -261,25 +272,14 @@ def resolve_stream(url):
         page.on("request", on_request)
 
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=10000)
-            done.wait(timeout=8)
+            page.goto(url, wait_until="domcontentloaded", timeout=8000)
+            done.wait(timeout=5)
         except:
             pass
         finally:
             context.close()
 
         return captured[0] if captured else None
-
-
-# ─── Filter ───
-def is_playable(url):
-    if not url:
-        return False
-    if url.startswith("acestream://"):
-        return False
-    if "youtube.com" in url or "youtu.be" in url:
-        return False
-    return True
 
 
 # ─── Logo ───
@@ -308,10 +308,7 @@ def fetch_player_page(match):
     if not raw_streams:
         return None
 
-    playable = [s for s in raw_streams if is_playable(s)]
-    if not playable:
-        return None
-
+    # TIDAK filter - semua masuk termasuk acestream & youtube
     return {
         "name": match["name"],
         "category": match["category"],
@@ -319,7 +316,7 @@ def fetch_player_page(match):
         "startTime": match["startTime"],
         "home_logo": match["home_logo"],
         "league_logo": match["league_logo"],
-        "raw_streams": playable,
+        "raw_streams": raw_streams,
     }
 
 
@@ -362,7 +359,7 @@ def main():
     # Phase 1: Parallel fetch
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
-    with ThreadPoolExecutor(max_workers=100) as pool:
+    with ThreadPoolExecutor(max_workers=7) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
         for future in as_completed(futures):
             try:
@@ -386,7 +383,11 @@ def main():
         resolved = []
         for s in e["raw_streams"]:
             count += 1
-            if re.search(r'\.(m3u8|flv|mpd)', s):
+            # ACE & YouTube → langsung masukkan, skip intercept
+            if s.startswith("acestream://") or "youtube.com" in s or "youtu.be" in s:
+                resolved.append(s)
+                print(f"   [{count}/{total}] ✓ {s[:50]}")
+            elif re.search(r'\.(m3u8|flv|mpd)', s):
                 resolved.append(s)
                 print(f"   [{count}/{total}] ✓ {s[:55]}")
             else:
