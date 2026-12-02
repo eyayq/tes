@@ -1,28 +1,18 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="" group-title="Australia. Women. WBBL" tvg-name="Melbourne Renegades (W) vs Brisbane (W)",Melbourne Renegades (W) vs Brisbane (W) - 01/12/2026 15:10
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200" group-title="AFC Champions League Elite" tvg-name="Vissel Kobe vs Newcastle Jets",Vissel Kobe vs Newcastle Jets - 01/12/2026 17:00
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
-acestream://eab7aeef0218ce8b0752e596e4792b69eda4df5e
-
-#EXTINF:-1 tvg-logo="" group-title="Australia. Women. WBBL" tvg-name="Melbourne Renegades (W) vs Brisbane (W)",Melbourne Renegades (W) vs Brisbane (W) - 01/12/2026 15:10
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
-acestream://6d95e4b0893e155cc674b84e0763150c445d3ddd
-
-#EXTINF:-1 tvg-logo="" group-title="Women. Friendly Match. National Teams" tvg-name="Latvia (W) vs Faroe Islands (W)",Latvia (W) vs Faroe Islands (W) - 01/12/2026 17:00
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
-https://www.youtube.com/embed/CMy8Ts_A6x0?autoplay=1
+acestream://e61b6538df35e5016635dfa2b3073f5b82ee4c2b
 
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200" group-title="AFC Champions League Elite" tvg-name="Kashiwa Reysol vs Cong An",Kashiwa Reysol vs Cong An - 01/12/2026 17:00
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
 acestream://4b129146077c1e357e4ab341448b9fb629f939dc
 
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200" group-title="AFC Champions League Elite" tvg-name="Vissel Kobe vs Newcastle Jets",Vissel Kobe vs Newcastle Jets - 01/12/2026 17:00
+#EXTINF:-1 tvg-logo="" group-title="Women. Friendly Match. National Teams" tvg-name="Latvia (W) vs Faroe Islands (W)",Latvia (W) vs Faroe Islands (W) - 01/12/2026 17:00
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
-acestream://e61b6538df35e5016635dfa2b3073f5b82ee4c2b
+https://www.youtube.com/embed/CMy8Ts_A6x0?autoplay=1
 
 #EXTINF:-1 tvg-logo="" group-title="Women. Friendly Match. National Teams" tvg-name="Myanmar (W) vs Hong Kong (W)",Myanmar (W) vs Hong Kong (W) - 01/12/2026 17:30
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -204,6 +194,11 @@ acestream://54a4a28882d3cae1ca19de5d4b022ebea40351f9
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
 acestream://edb507e38394d614c9ff55805c9d354ae13210bc
 
+#EXTINF:-1 tvg-logo="" group-title="Spain. Copa del Rey" tvg-name="Extremadura vs Real Betis",Extremadura vs Real Betis - 02/12/2026 03:00
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+acestream://ffbf8c687c788d9a1a7c651e24802ee773ff3f04
+
 #EXTINF:-1 tvg-logo="" group-title="England. Premier League" tvg-name="Coventry City vs Ipswich Town",Coventry City vs Ipswich Town - 02/12/2026 03:00
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
@@ -228,11 +223,6 @@ acestream://d08013df6e437a1fdf1e0c34f573fdf6a40c7fce
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
 acestream://d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
-
-#EXTINF:-1 tvg-logo="" group-title="Spain. Copa del Rey" tvg-name="Extremadura vs Real Betis",Extremadura vs Real Betis - 02/12/2026 03:00
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
-acestream://ffbf8c687c788d9a1a7c651e24802ee773ff3f04
 
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200" group-title="Italy. Cup" tvg-name="Inter vs Genoa",Inter vs Genoa - 02/12/2026 03:00
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
@@ -333,3 +323,28 @@ acestream://d63d8a57cf471394bfa9f619bbd68b01ae27a801
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://fawanewss.co.uk
 acestream://4b129146077c1e357e4ab341448b9fb629f939dc
+
+#EXTINF:-1 tvg-logo="" group-title="Women. Friendly Match. National Teams" tvg-name="Montenegro (W) vs Moldova (W)",Montenegro (W) vs Moldova (W) - 02/12/2026 19:00
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+https://www.youtube.com/embed/aOJseDIjEYA?autoplay=1
+
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball.svg?width=200" group-title="AFC Champions League Elite" tvg-name="Port vs Kashima Antlers",Port vs Kashima Antlers - 02/12/2026 19:15
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+acestream://4b129146077c1e357e4ab341448b9fb629f939dc
+
+#EXTINF:-1 tvg-logo="" group-title="Greece. Women. A1" tvg-name="Panionios (W) vs PAOK (W)",Panionios (W) vs PAOK (W) - 02/12/2026 20:30
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+https://www.youtube.com/embed/9P6Uqvgfp3M?autoplay=1
+
+#EXTINF:-1 tvg-logo="" group-title="UAE. T20 League" tvg-name="Dubai Capitals vs MI Emirates",Dubai Capitals vs MI Emirates - 02/12/2026 21:30
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+acestream://d63d8a57cf471394bfa9f619bbd68b01ae27a801
+
+#EXTINF:-1 tvg-logo="" group-title="USA. ECHL" tvg-name="South Carolina Stingrays vs Atlanta Gladiators",South Carolina Stingrays vs Atlanta Gladiators - 02/12/2026 22:30
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=https://fawanewss.co.uk
+https://www.youtube.com/embed/_k2to5dfIxY?autoplay=1
