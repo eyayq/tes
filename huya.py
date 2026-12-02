@@ -1,10 +1,10 @@
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, parse_qs
 from datetime import datetime, timedelta, timezone
 import re
 import time
-import os
+import base64
 
 BASE = "https://bolasiar.yachts"
 WIB = timezone(timedelta(hours=7))
@@ -30,8 +30,47 @@ def get_soup(url):
     r.raise_for_status()
     return BeautifulSoup(r.text, "html.parser")
 
+def b64_decode(s):
+    try:
+        return base64.b64decode(s).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+
+def decode_mirror_option(val):
+    """
+    value option → base64 → iframe HTML
+    → extract src="..." → parse_qs → param 'src' → base64 lagi → URL stream
+    Return (stream_url, player_domain) atau (None, None)
+    """
+    html = b64_decode(val)
+    if not html:
+        return None, None
+
+    # Ambil src dari iframe yang ter-decode
+    m = re.search(r'src="([^"]+)"', html)
+    if not m:
+        return None, None
+
+    iframe_src = m.group(1)
+    player_domain = urlparse(iframe_src).netloc
+
+    # Parse query params untuk dapat param 'src'
+    parsed = urlparse(iframe_src)
+    qs = parse_qs(parsed.query)
+    src_param = qs.get("src", [None])[0]
+
+    if src_param:
+        stream_url = b64_decode(src_param)
+        if stream_url.startswith("http"):
+            return stream_url, player_domain
+
+    # Fallback: iframe_src sendiri mungkin stream langsung
+    if iframe_src.startswith("http"):
+        return iframe_src, player_domain
+
+    return None, None
+
 def parse_date_wib(date_str):
-    """'03 Dec 2026' -> datetime WIB"""
     try:
         dt = datetime.strptime(date_str.strip(), "%d %b %Y")
         return dt.replace(tzinfo=WIB)
@@ -39,7 +78,6 @@ def parse_date_wib(date_str):
         return datetime.now(WIB)
 
 def parse_time_wib(time_str, date_dt):
-    """'07:30' + date -> datetime WIB"""
     try:
         h, m = time_str.strip().split(":")
         return date_dt.replace(hour=int(h), minute=int(m), second=0)
@@ -52,19 +90,36 @@ def extract_streams(page_url):
     streams = []
     player_domain = None
 
-    # Cari dari iframe
+    # 1) Decode option.mirroroption (base64 double)
+    for opt in soup.select("option.mirroroption"):
+        val = opt.get("value", "")
+        if not val:
+            continue
+        stream_url, pd = decode_mirror_option(val)
+        if stream_url:
+            # Filter ekstensi
+            path = urlparse(stream_url).path.lower()
+            qs_str = stream_url.lower()
+            if any(path.endswith(e) for e in
+                   (".m3u8", ".flv", ".mpd", ".ts", ".php")) \
+               or any(k in qs_str for k in ("m3u8", "flv", "mpd")):
+                if stream_url not in streams:
+                    streams.append(stream_url)
+                if pd and pd != urlparse(BASE).netloc:
+                    player_domain = pd
+
+    # 2) Cari dari iframe langsung
     for iframe in soup.find_all("iframe"):
         src = iframe.get("src", "")
-        if src:
+        if src and src not in streams:
             streams.append(src)
             d = urlparse(src).netloc
             if d and d != urlparse(BASE).netloc:
                 player_domain = d
 
-    # Cari dari script (var, function call, JSON)
+    # 3) Cari dari script (var, function call, JSON)
     for script in soup.find_all("script"):
         txt = script.string or script.get_text() or ""
-        # pola umum: "url":"...", source:"...", file:"..."
         for pat in [
             r'["\']?(?:url|src|file|source|stream|video|hls|dash|flv)["\']?\s*[:=]\s*["\']([^"\']+\.(?:m3u8|flv|mpd|ts|php)[^"\']*)["\']',
             r'["\']((?:https?://)[^"\']+\.(?:m3u8|flv|mpd|ts|php)[^"\']*)["\']',
@@ -80,7 +135,6 @@ def extract_streams(page_url):
     return streams, player_domain
 
 def scrape_kategori(cat_slug):
-    """Scrape satu kategori, kembalikan list match."""
     url = f"{BASE}/{cat_slug}"
     soup = get_soup(url)
     matches = []
@@ -147,15 +201,13 @@ def scrape_kategori(cat_slug):
     return matches
 
 def build_m3u(all_matches, out="playlist.m3u"):
-    """Generate file m3u, urutkan per tanggal+jam."""
     all_matches.sort(key=lambda m: m["dt_wib"])
-
     lines = ["#EXTM3U"]
+
     for m in all_matches:
-        # Dapatkan stream
         try:
             streams, player_domain = extract_streams(m["url"])
-            time.sleep(1)  # jeda antar request
+            time.sleep(1)
         except Exception as e:
             print(f"  [WARN] {m['home']} vs {m['away']}: {e}")
             streams, player_domain = [], None
@@ -163,24 +215,19 @@ def build_m3u(all_matches, out="playlist.m3u"):
         if not streams:
             continue
 
-        # Format waktu di akhir title
         t_str = m["dt_wib"].strftime("%d-%m %H:%M")
         title = f"{m['home']} vs {m['away']} [{m['league']}] ({t_str} WIB)"
-
-        # tvg-logo: pakai logo home team
         logo = m["home_logo"] or m["away_logo"]
         group = f"{m['category']} - {m['league']}"
         name = f"{m['home']} vs {m['away']}"
-
-        # EXVLCOPT: user-agent + referrer dari domain player
         referrer = f"https://{player_domain}/" if player_domain else m["url"]
+
         lines.append(
             f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
             f'tvg-logo="{logo}" group-title="{group}",{title}'
         )
         lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
         lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
-
         for s in streams:
             lines.append(s)
 
