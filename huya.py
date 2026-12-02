@@ -37,37 +37,23 @@ def b64_decode(s):
         return ""
 
 def decode_mirror_option(val):
-    """
-    value option → base64 → iframe HTML
-    → extract src="..." → parse_qs → param 'src' → base64 lagi → URL stream
-    Return (stream_url, player_domain) atau (None, None)
-    """
     html = b64_decode(val)
     if not html:
         return None, None
-
-    # Ambil src dari iframe yang ter-decode
     m = re.search(r'src="([^"]+)"', html)
     if not m:
         return None, None
-
     iframe_src = m.group(1)
     player_domain = urlparse(iframe_src).netloc
-
-    # Parse query params untuk dapat param 'src'
     parsed = urlparse(iframe_src)
     qs = parse_qs(parsed.query)
     src_param = qs.get("src", [None])[0]
-
     if src_param:
         stream_url = b64_decode(src_param)
         if stream_url.startswith("http"):
             return stream_url, player_domain
-
-    # Fallback: iframe_src sendiri mungkin stream langsung
     if iframe_src.startswith("http"):
         return iframe_src, player_domain
-
     return None, None
 
 def parse_date_wib(date_str):
@@ -84,40 +70,41 @@ def parse_time_wib(time_str, date_dt):
     except:
         return date_dt
 
-def extract_streams(page_url):
-    """Kunjungi halaman match, cari semua URL streaming + domain player."""
-    soup = get_soup(page_url)
-    streams = []
-    player_domain = None
+def is_valid_stream(url):
+    """Cek apakah URL benar-benar stream (bukan iframe player)."""
+    path = urlparse(url).path.lower()
+    if any(path.endswith(e) for e in
+           (".m3u8", ".flv", ".mpd", ".ts", ".php")):
+        return True
+    qs = url.lower()
+    return any(k in qs for k in ("m3u8", "flv", "mpd", "hls", "dash"))
 
-    # 1) Decode option.mirroroption (base64 double)
+def extract_streams(page_url):
+    """Return list of (stream_url, player_domain) tuples."""
+    soup = get_soup(page_url)
+    streams = []  # list of (url, player_domain)
+    seen = set()
+
+    # 1) Decode option.mirroroption
     for opt in soup.select("option.mirroroption"):
         val = opt.get("value", "")
         if not val:
             continue
         stream_url, pd = decode_mirror_option(val)
-        if stream_url:
-            # Filter ekstensi
-            path = urlparse(stream_url).path.lower()
-            qs_str = stream_url.lower()
-            if any(path.endswith(e) for e in
-                   (".m3u8", ".flv", ".mpd", ".ts", ".php")) \
-               or any(k in qs_str for k in ("m3u8", "flv", "mpd")):
-                if stream_url not in streams:
-                    streams.append(stream_url)
-                if pd and pd != urlparse(BASE).netloc:
-                    player_domain = pd
+        if stream_url and stream_url not in seen:
+            if is_valid_stream(stream_url):
+                seen.add(stream_url)
+                streams.append((stream_url, pd))
 
-    # 2) Cari dari iframe langsung
+    # 2) Iframe langsung (bukan player, tapi kadang stream langsung)
     for iframe in soup.find_all("iframe"):
         src = iframe.get("src", "")
-        if src and src not in streams:
-            streams.append(src)
+        if src and src not in seen and is_valid_stream(src):
+            seen.add(src)
             d = urlparse(src).netloc
-            if d and d != urlparse(BASE).netloc:
-                player_domain = d
+            streams.append((src, d))
 
-    # 3) Cari dari script (var, function call, JSON)
+    # 3) Script
     for script in soup.find_all("script"):
         txt = script.string or script.get_text() or ""
         for pat in [
@@ -126,13 +113,12 @@ def extract_streams(page_url):
         ]:
             for m in re.findall(pat, txt, re.I):
                 full = urljoin(page_url, m.strip())
-                if full not in streams:
-                    streams.append(full)
-                d = urlparse(full).netloc
-                if d and d != urlparse(BASE).netloc:
-                    player_domain = d
+                if full not in seen and is_valid_stream(full):
+                    seen.add(full)
+                    d = urlparse(full).netloc
+                    streams.append((full, d))
 
-    return streams, player_domain
+    return streams
 
 def scrape_kategori(cat_slug):
     url = f"{BASE}/{cat_slug}"
@@ -203,39 +189,45 @@ def scrape_kategori(cat_slug):
 def build_m3u(all_matches, out="playlist.m3u"):
     all_matches.sort(key=lambda m: m["dt_wib"])
     lines = ["#EXTM3U"]
+    total_streams = 0
 
     for m in all_matches:
         try:
-            streams, player_domain = extract_streams(m["url"])
+            streams = extract_streams(m["url"])
             time.sleep(1)
         except Exception as e:
             print(f"  [WARN] {m['home']} vs {m['away']}: {e}")
-            streams, player_domain = [], None
+            streams = []
 
         if not streams:
             continue
 
         t_str = m["dt_wib"].strftime("%d-%m %H:%M")
-        title = f"{m['home']} vs {m['away']} [{m['league']}] ({t_str} WIB)"
+        base_title = f"{m['home']} vs {m['away']} [{m['league']}] ({t_str} WIB)"
         logo = m["home_logo"] or m["away_logo"]
         group = f"{m['category']} - {m['league']}"
         name = f"{m['home']} vs {m['away']}"
-        referrer = f"https://{player_domain}/" if player_domain else m["url"]
 
-        lines.append(
-            f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
-            f'tvg-logo="{logo}" group-title="{group}",{title}'
-        )
-        lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
-        lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
-        for s in streams:
-            lines.append(s)
+        # Setiap stream = 1 entry #EXTINF + #EXTVLCOPT + URL
+        for i, (stream_url, player_domain) in enumerate(streams):
+            label = f" [CH{i+1}]" if len(streams) > 1 else ""
+            title = f"{base_title}{label}"
+            referrer = f"https://{player_domain}/" if player_domain else m["url"]
 
-        print(f"  [OK] {title} -> {len(streams)} stream")
+            lines.append(
+                f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
+                f'tvg-logo="{logo}" group-title="{group}",{title}'
+            )
+            lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
+            lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
+            lines.append(stream_url)
+            total_streams += 1
+
+        print(f"  [OK] {m['home']} vs {m['away']} -> {len(streams)} stream")
 
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"\nSelesai: {len(all_matches)} match -> {out}")
+    print(f"\nSelesai: {total_streams} stream -> {out}")
 
 def main():
     all_matches = []
