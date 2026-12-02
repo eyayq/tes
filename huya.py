@@ -22,7 +22,7 @@ HEADERS = {
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
 
-PROXY_URL = "http://svr00000:bhns0000@64.137.96.74:6641"
+PROXY_URL = "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@65.111.8.235:3129"
 
 CATEGORY_LOGOS = {
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
