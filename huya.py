@@ -87,7 +87,7 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch API (Playwright, TANPA proxy) ───
+# ─── Fetch API (Playwright, expect_response + fallback) ───
 def fetch_api():
     browser = get_browser()
     context = browser.new_context(
@@ -97,19 +97,27 @@ def fetch_api():
     page = context.new_page()
     result = []
 
-    def on_response(response):
-        nonlocal result
-        if "/api/matches/" in response.url:
-            try:
-                result = response.json()
-            except:
-                pass
+    try:
+        with page.expect_response(
+            lambda r: "/api/matches/" in r.url,
+            timeout=30000
+        ) as resp_info:
+            page.goto(BASE_URL + "/live-matches/",
+                      wait_until="commit", timeout=30000)
+        result = resp_info.value.json()
+    except:
+        try:
+            result = page.evaluate("""
+                async () => {
+                    const r = await fetch('/api/matches/');
+                    return await r.json();
+                }
+            """)
+        except:
+            pass
+    finally:
+        context.close()
 
-    page.on("response", on_response)
-    page.goto(BASE_URL + "/live-matches/",
-              wait_until="commit", timeout=30000)
-    page.wait_for_timeout(5000)
-    context.close()
     return result
 
 
@@ -234,7 +242,7 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept stream (Playwright, TANPA proxy) ───
+# ─── Intercept stream (Playwright, tanpa proxy) ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
