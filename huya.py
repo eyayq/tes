@@ -5,7 +5,6 @@ from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 import time
-import json
 
 BASE = "https://bolasiar.yachts"
 API_BASE = "https://streamdata.apk150.pro/streamdata"
@@ -56,21 +55,12 @@ def parse_time_wib(time_str, date_dt):
     except:
         return date_dt
 
-def extract_param_from_page(page_url):
-    """Ambil param dari iframe src di halaman match."""
-    soup = get_soup(page_url)
-    for iframe in soup.find_all("iframe"):
-        src = iframe.get("src", "")
-        if "param=" in src:
-            qs = parse_qs(urlparse(src).query)
-            param = qs.get("param", [None])[0]
-            if param:
-                player_domain = urlparse(src).netloc
-                return param, player_domain
-    return None, None
+def extract_param_from_url(match_url):
+    path = urlparse(match_url).path
+    m = re.search(r'[-/]([A-Za-z0-9]{5,10})$', path)
+    return m.group(1) if m else None
 
-def fetch_stream_data(param, player_domain):
-    """Fetch JSON API, return list stream + metadata."""
+def fetch_stream_data(param, player_domain=None):
     api_url = f"{API_BASE}/{param}.json"
     data = get_json(api_url)
 
@@ -79,6 +69,9 @@ def fetch_stream_data(param, player_domain):
         url = s.get("source", "")
         if url.startswith("http"):
             streams.append(url)
+
+    if not player_domain and streams:
+        player_domain = urlparse(streams[0]).netloc
 
     home = data.get("homedata", {})
     away = data.get("awaydata", {})
@@ -159,11 +152,22 @@ def scrape_kategori(cat_slug):
     return matches
 
 def process_match(m):
-    """Thread-safe: ambil param → fetch JSON → return data."""
     try:
-        param, player_domain = extract_param_from_page(m["url"])
+        param = extract_param_from_url(m["url"])
+        player_domain = None
+
         if not param:
-            print(f"  [DEBUG] {m['home']} vs {m['away']} -> no param found")
+            soup = get_soup(m["url"])
+            for iframe in soup.find_all("iframe"):
+                src = iframe.get("src", "")
+                if "param=" in src:
+                    qs = parse_qs(urlparse(src).query)
+                    param = qs.get("param", [None])[0]
+                    player_domain = urlparse(src).netloc
+                    break
+
+        if not param:
+            print(f"  [DEBUG] {m['home']} vs {m['away']} -> no param")
             return m, None
 
         data = fetch_stream_data(param, player_domain)
@@ -190,21 +194,18 @@ def build_m3u(all_matches, out="playlist.m3u"):
         if not data or not data["streams"]:
             continue
 
-        # Override dari JSON (lebih akurat)
         home = data["home"] or m["home"]
         away = data["away"] or m["away"]
         logo = data["home_logo"] or data["away_logo"]
         liga = data["liga"] or m["league"]
 
-        # Kickoff dari JSON (unix timestamp)
         if data["kickoff"]:
             dt_wib = datetime.fromtimestamp(data["kickoff"], tz=WIB)
         else:
             dt_wib = m["dt_wib"]
         t_str = dt_wib.strftime("%d-%m %H:%M")
 
-        # LIVE di awal
-        prefix = "LIVE - " if m["is_live"] else ""
+        prefix = "🔴 LIVE - " if m["is_live"] else ""
         base_title = f"{prefix}{home} vs {away} [{liga}] ({t_str} WIB)"
         name = f"{home} vs {away}"
         group = f"{m['category']} - {liga}"
