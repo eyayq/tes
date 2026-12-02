@@ -2,6 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse, parse_qs
 from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 import time
 import base64
@@ -10,6 +11,7 @@ BASE = "https://bolasiar.yachts"
 WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 HEADERS = {"User-Agent": UA, "Accept-Language": "id-ID,id;q=0.9"}
+MAX_WORKERS = 5
 
 KATEGORI = {
     "football": "Sepak Bola",
@@ -71,7 +73,6 @@ def parse_time_wib(time_str, date_dt):
         return date_dt
 
 def is_valid_stream(url):
-    """Cek apakah URL benar-benar stream (bukan iframe player)."""
     path = urlparse(url).path.lower()
     if any(path.endswith(e) for e in
            (".m3u8", ".flv", ".mpd", ".ts", ".php")):
@@ -80,12 +81,10 @@ def is_valid_stream(url):
     return any(k in qs for k in ("m3u8", "flv", "mpd", "hls", "dash"))
 
 def extract_streams(page_url):
-    """Return list of (stream_url, player_domain) tuples."""
     soup = get_soup(page_url)
-    streams = []  # list of (url, player_domain)
+    streams = []
     seen = set()
 
-    # 1) Decode option.mirroroption
     for opt in soup.select("option.mirroroption"):
         val = opt.get("value", "")
         if not val:
@@ -96,7 +95,6 @@ def extract_streams(page_url):
                 seen.add(stream_url)
                 streams.append((stream_url, pd))
 
-    # 2) Iframe langsung (bukan player, tapi kadang stream langsung)
     for iframe in soup.find_all("iframe"):
         src = iframe.get("src", "")
         if src and src not in seen and is_valid_stream(src):
@@ -104,7 +102,6 @@ def extract_streams(page_url):
             d = urlparse(src).netloc
             streams.append((src, d))
 
-    # 3) Script
     for script in soup.find_all("script"):
         txt = script.string or script.get_text() or ""
         for pat in [
@@ -159,12 +156,15 @@ def scrape_kategori(cat_slug):
 
             league = ""
             match_time = ""
+            is_live = False
             for p in type_ps:
                 t = p.get_text(strip=True)
                 if not t:
                     continue
                 if re.match(r'^\d{1,2}:\d{2}$', t):
                     match_time = t
+                elif t.upper() == "LIVE" or "LIVE NOW" in t.upper():
+                    is_live = True
                 elif "live" not in t.lower() and not t.startswith("http"):
                     league = t
 
@@ -182,33 +182,50 @@ def scrape_kategori(cat_slug):
                 "dt_wib": dt_wib,
                 "url": match_url,
                 "category": KATEGORI.get(cat_slug, cat_slug),
+                "is_live": is_live or current_date_str == "LIVE",
             })
 
     return matches
+
+def process_match(m):
+    """Thread-safe: scrape 1 match, return (match, streams)."""
+    try:
+        streams = extract_streams(m["url"])
+        return m, streams
+    except Exception as e:
+        print(f"  [WARN] {m['home']} vs {m['away']}: {e}")
+        return m, []
 
 def build_m3u(all_matches, out="playlist.m3u"):
     all_matches.sort(key=lambda m: m["dt_wib"])
     lines = ["#EXTM3U"]
     total_streams = 0
 
-    for m in all_matches:
-        try:
-            streams = extract_streams(m["url"])
-            time.sleep(1)
-        except Exception as e:
-            print(f"  [WARN] {m['home']} vs {m['away']}: {e}")
-            streams = []
+    # ThreadPool: proses semua match paralel
+    results = []
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(process_match, m): m for m in all_matches}
+        for fut in as_completed(futures):
+            m, streams = fut.result()
+            results.append((m, streams))
 
+    # Urutkan ulang hasil sesuai dt_wib
+    results.sort(key=lambda x: x[0]["dt_wib"])
+
+    for m, streams in results:
         if not streams:
             continue
 
+        now = datetime.now(WIB)
         t_str = m["dt_wib"].strftime("%d-%m %H:%M")
-        base_title = f"{m['home']} vs {m['away']} [{m['league']}] ({t_str} WIB)"
+
+        # "LIVE" di awal title jika sedang live
+        prefix = " LIVE - " if m["is_live"] else ""
+        base_title = f"{prefix}{m['home']} vs {m['away']} [{m['league']}] ({t_str} WIB)"
         logo = m["home_logo"] or m["away_logo"]
         group = f"{m['category']} - {m['league']}"
         name = f"{m['home']} vs {m['away']}"
 
-        # Setiap stream = 1 entry #EXTINF + #EXTVLCOPT + URL
         for i, (stream_url, player_domain) in enumerate(streams):
             label = f" [CH{i+1}]" if len(streams) > 1 else ""
             title = f"{base_title}{label}"
@@ -241,7 +258,7 @@ def main():
             print(f"  [ERROR] {e}")
         time.sleep(1)
 
-    print(f"\nTotal: {len(all_matches)} match. Generate M3U...")
+    print(f"\nTotal: {len(all_matches)} match. Generate M3U (paralel)...")
     build_m3u(all_matches)
 
 if __name__ == "__main__":
