@@ -22,11 +22,6 @@ HEADERS = {
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
 
-PROXY = {
-    "server": "http://64.137.96.74:6641",
-    "username": "svr00000",
-    "password": "bhns0000",
-}
 PROXY_URL = "http://svr00000:bhns0000@64.137.96.74:6641"
 
 CATEGORY_LOGOS = {
@@ -92,13 +87,12 @@ def close_browser():
             _pw_instance = None
 
 
-# ─── Fetch API via Playwright + proxy ───
+# ─── Fetch API (Playwright, TANPA proxy) ───
 def fetch_api():
     browser = get_browser()
     context = browser.new_context(
         user_agent=HEADERS["User-Agent"],
         ignore_https_errors=True,
-        proxy=PROXY,
     )
     page = context.new_page()
     result = []
@@ -113,13 +107,13 @@ def fetch_api():
 
     page.on("response", on_response)
     page.goto(BASE_URL + "/live-matches/",
-              wait_until="domcontentloaded", timeout=20000)
-    page.wait_for_timeout(3000)
+              wait_until="commit", timeout=30000)
+    page.wait_for_timeout(5000)
     context.close()
     return result
 
 
-# ─── Fetch player page via proxy ───
+# ─── Fetch player page (curl_cffi + proxy) ───
 def fetch(url, referer=None):
     h = {**HEADERS}
     if referer:
@@ -240,14 +234,13 @@ def parse_player_page(html):
     return streams
 
 
-# ─── Intercept stream via proxy ───
+# ─── Intercept stream (Playwright, TANPA proxy) ───
 def resolve_stream(url):
     with _pw_lock:
         browser = get_browser()
         context = browser.new_context(
             user_agent=HEADERS["User-Agent"],
             ignore_https_errors=True,
-            proxy=PROXY,
         )
         page = context.new_page()
         captured = []
@@ -263,8 +256,8 @@ def resolve_stream(url):
 
         page.on("request", on_request)
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=8000)
-            done.wait(timeout=5)
+            page.goto(url, wait_until="commit", timeout=10000)
+            done.wait(timeout=6)
         except:
             pass
         finally:
@@ -326,7 +319,7 @@ def generate_m3u(entries, filename="playlist.m3u"):
 
 # ─── Main ───
 def main():
-    print("1. Fetch API (Playwright + proxy)...")
+    print("1. Fetch API (Playwright)...")
     data = fetch_api()
     if not data:
         print("   ⚠ API kosong!")
