@@ -135,29 +135,28 @@ def extract_matches(html):
     for chunk in chunks:
         full_text += chunk.replace('\\"', '"').replace("\\\\", "\\")
 
-    obj_pattern = r'\{[^{}]*"home_en"[^{}]*\}'
+    # Pattern: object dengan status=1
+    obj_pattern = (
+        r'\{[^{}]*?"home_en"\s*:\s*"[^"]*"'
+        r'[^{}]*?"status"\s*:\s*1[^{}]*?\}'
+    )
     for m in re.finditer(obj_pattern, full_text):
         try:
             obj = json.loads(m.group(0))
         except:
             continue
-        if obj.get("status") != 1:
-            continue
         home = obj.get("home_en", "")
         away = obj.get("away_en", "")
+        if not home or not away:
+            continue
         league = obj.get("league_en", "")
         match_time = obj.get("match_time", "")
         stream_url = obj.get("stream_url", "")
         start_time = obj.get("startTime", 0)
         home_logo = obj.get("home_logo", "")
-        away_logo = obj.get("away_logo", "")
         league_logo = obj.get("league_logo", "")
-        if not home or not away:
-            continue
         if home_logo == "$undefined":
             home_logo = ""
-        if away_logo == "$undefined":
-            away_logo = ""
         if league_logo == "$undefined":
             league_logo = ""
         matches.append({
@@ -167,9 +166,33 @@ def extract_matches(html):
             "stream_url": stream_url,
             "startTime": start_time,
             "home_logo": home_logo,
-            "away_logo": away_logo,
             "league_logo": league_logo,
         })
+
+    # Fallback: regex longgar kalau masih 0
+    if not matches:
+        for m in re.finditer(
+            r'"home_en"\s*:\s*"([^"]+)"[^}]*?'
+            r'"away_en"\s*:\s*"([^"]+)"[^}]*?'
+            r'"league_en"\s*:\s*"([^"]*)"[^}]*?'
+            r'"match_time"\s*:\s*"([^"]*)"[^}]*?'
+            r'"stream_url"\s*:\s*"([^"]*)"[^}]*?'
+            r'"startTime"\s*:\s*(\d+)',
+            full_text
+        ):
+            home, away, league, mtime, surl, st = m.groups()
+            if not home or not away:
+                continue
+            matches.append({
+                "name": f"{home} vs {away}",
+                "category": league,
+                "match_time": mtime,
+                "stream_url": surl,
+                "startTime": int(st),
+                "home_logo": "",
+                "league_logo": "",
+            })
+
     seen = set()
     unique = []
     for m in matches:
@@ -205,13 +228,16 @@ def parse_player_page(html):
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    for encoded in re.findall(r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
+    for encoded in re.findall(
+        r"window\.__secure_nav\['[^']+'\]\s*=\s*\"([^\"]+)\"", html
+    ):
         decoded = _decode_stream(encoded)
         if decoded and decoded not in streams:
             streams.append(decoded)
 
-    # ACE stream - TETAP MASUK
-    for ace_url in re.findall(r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html):
+    for ace_url in re.findall(
+        r"window\.__ace_urls\['[^']+'\]\s*=\s*\"([^\"]+)\"", html
+    ):
         if ace_url and ace_url not in streams:
             streams.append(ace_url)
 
@@ -308,7 +334,6 @@ def fetch_player_page(match):
     if not raw_streams:
         return None
 
-    # TIDAK filter - semua masuk termasuk acestream & youtube
     return {
         "name": match["name"],
         "category": match["category"],
@@ -345,10 +370,16 @@ def generate_m3u(entries, filename="playlist.m3u"):
 def main():
     print("1. Fetch halaman utama (Playwright)...")
     html = fetch_main_page()
+    print(f"   HTML length: {len(html)} chars")
+    print(f"   Contains __next_f: {'__next_f' in html}")
+    print(f"   Contains home_en: {'home_en' in html}")
+
     matches = extract_matches(html)
     print(f"2. Match LIVE: {len(matches)}")
     if not matches:
-        print("   ⚠ Tidak ada match live!")
+        if 'home_en' in html:
+            idx = html.find('home_en')
+            print(f"   DEBUG: ...{html[idx-20:idx+100]}...")
         close_browser()
         return
 
@@ -383,7 +414,6 @@ def main():
         resolved = []
         for s in e["raw_streams"]:
             count += 1
-            # ACE & YouTube → langsung masukkan, skip intercept
             if s.startswith("acestream://") or "youtube.com" in s or "youtu.be" in s:
                 resolved.append(s)
                 print(f"   [{count}/{total}] ✓ {s[:50]}")
