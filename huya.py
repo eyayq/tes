@@ -22,7 +22,7 @@ HEADERS = {
 WIB = timezone(timedelta(hours=7))
 UTC = timezone.utc
 
-PROXY_URL = "http://svr00000:bhns0000@198.23.243.226:6361"
+PROXY_URL = "http://svr000000:bhns0000@198.23.243.226:6361"
 
 CATEGORY_LOGOS = {
     "NBA": "https://commons.wikimedia.org/wiki/Special:FilePath/Basketball_logo.png?width=200",
@@ -128,7 +128,6 @@ def _parse_next_f(html):
 
 # ─── Fetch data (proxy → playwright fallback) ───
 def fetch_api():
-    # 1. curl_cffi + proxy
     try:
         r = cffi_requests.get(
             BASE_URL + "/live-matches/",
@@ -149,7 +148,6 @@ def fetch_api():
     except Exception as ex:
         print(f"   ⚠ curl_cffi: {ex}")
 
-    # 2. Playwright fallback
     try:
         browser = get_browser()
         context = browser.new_context(
@@ -167,7 +165,6 @@ def fetch_api():
             return _parse_next_f(html)
         else:
             print(f"   ⚠ Playwright: no __next_f ({len(html)} chars)")
-            # Debug: simpan HTML
             with open("debug_page.html", "w") as f:
                 f.write(html[:5000])
     except Exception as ex:
@@ -205,7 +202,6 @@ def _decode_stream(encoded):
 def extract_matches(data):
     if not data:
         return []
-    # Data sudah formatted dari _parse_next_f
     return data
 
 
@@ -367,13 +363,25 @@ def main():
         close_browser()
         return
 
+    # ── Filter: hanya yang LIVE ──
+    now_ms = int(time.time() * 1000)
+    live_matches = [m for m in matches if m["startTime"] <= now_ms]
+    skipped = len(matches) - len(live_matches)
+    if skipped:
+        print(f"   ⏭  Skip {skipped} upcoming, tinggal {len(live_matches)} live")
+    matches = live_matches
+    if not matches:
+        print("   ⚠ Tidak ada match live saat ini.")
+        close_browser()
+        return
+
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
           "AppleWebKit/537.36 (KHTML, like Gecko) "
           "Chrome/120.0.0.0 Safari/537.36")
 
     print(f"\n   Phase 1: Fetch {len(matches)} player pages (7 threads)...")
     entries = []
-    with ThreadPoolExecutor(max_workers=50) as pool:
+    with ThreadPoolExecutor(max_workers=7) as pool:
         futures = {pool.submit(fetch_player_page, m): m for m in matches}
         for future in as_completed(futures):
             try:
