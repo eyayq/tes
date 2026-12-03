@@ -25,18 +25,33 @@ session.headers.update({
     "Referer": BASE + "/",
     "Origin": BASE,
 })
+session.proxies = {
+    "http":  "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
+    "https": "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
+}
+
+
+def fetch(url, method="GET", **kw):
+    for i in range(3):
+        try:
+            r = session.request(method, url, timeout=30, **kw)
+            r.raise_for_status()
+            return r
+        except Exception as e:
+            if i == 2:
+                raise
+            print(f"  retry {i+1}: {e}")
+            time.sleep(2 * (i + 1))
 
 
 def get_all_matches():
     matches, page = [], 1
     while True:
-        r = session.get(
+        r = fetch(
             f"{BASE}/api/matches",
             params={"view": "home", "page": page,
                     "page_size": 50, "hot_first": 0},
-            timeout=15,
         )
-        r.raise_for_status()
         items = r.json().get("items", [])
         if not items:
             break
@@ -49,12 +64,11 @@ def get_all_matches():
 
 
 def get_stream_url(source_id):
-    r = session.post(
+    r = fetch(
         f"{BASE}/api/play/session",
+        method="POST",
         json={"source_id": source_id},
-        timeout=15,
     )
-    r.raise_for_status()
     enc = r.json().get("real_url_encrypted", "")
     if enc.startswith("crawler_b64:"):
         enc = enc[len("crawler_b64:"):]
@@ -62,11 +76,7 @@ def get_stream_url(source_id):
 
 
 def get_signal_source(match_id):
-    r = session.get(
-        f"{BASE}/api/matches/{match_id}/signal-recommend",
-        timeout=15,
-    )
-    r.raise_for_status()
+    r = fetch(f"{BASE}/api/matches/{match_id}/signal-recommend")
     data = r.json()
     p = data.get("primary")
     if p and p.get("enabled"):
@@ -123,7 +133,7 @@ def build_playlist(matches):
 
 
 def main():
-    print("Fetching...")
+    print("Fetching via proxy...")
     matches = get_all_matches()
     print(f"Total: {len(matches)}")
     print("Building...")
