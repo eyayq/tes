@@ -16,6 +16,7 @@ WIB = timezone(timedelta(hours=7))
 UA_PC = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
          "AppleWebKit/537.36 (KHTML, like Gecko) "
          "Chrome/158.0.0.0 Safari/537.36")
+PAGE_SIZE = 50
 
 HEADERS = {
     "lan": "in",
@@ -72,22 +73,59 @@ def fetch_json(url: str, method: str = "GET", body: dict = None,
     return r.json()
 
 
+# ─── API Endpoints ─────────────────────────────────────────
+
 def get_game_tabs() -> list:
     data = fetch_json(f"{BASE}/v3/nobarlive/gameTabs?live=true")
     return data.get("result") or []
 
 
-def get_matches(page: int = 0, size: int = 50) -> list:
+def get_leagues(game_id: int) -> list:
+    data = fetch_json(
+        f"{BASE}/v3/match/getItemsByLeagueId"
+        f"?gameId={game_id}&flag=2"
+    )
+    result = data.get("result") or {}
+    return result.get("matchSortList", [])
+
+
+def get_match_summary(game_id: int) -> dict:
+    data = fetch_json(
+        f"{BASE}/v3/match/pcHomeMatchSum"
+        f"?gameId={game_id}&leagueId="
+    )
+    return data.get("result") or {}
+
+
+def get_matches_page(game_id: int, page: int, size: int) -> tuple:
+    """Return (records, total)."""
     data = fetch_json(
         f"{BASE}/v3/match/getPCGameMatchByCondition",
         method="POST",
         body={"pageIndex": page, "pageSize": size,
-              "gameId": [0], "flag": 0}
+              "gameId": [game_id], "flag": 0}
     )
-    result = data.get("result")
-    if not result:
-        return []
-    return result.get("records", [])
+    result = data.get("result") or {}
+    records = result.get("records", [])
+    total = result.get("total", 0)
+    return records, total
+
+
+def get_all_matches(game_id: int) -> list:
+    """Fetch all pages for a category."""
+    all_records = []
+    page = 0
+    while True:
+        records, total = get_matches_page(game_id, page, PAGE_SIZE)
+        if not records:
+            break
+        all_records.extend(records)
+        print(f"     Page {page + 1}: {len(records)} "
+              f"(total: {total})")
+        if len(all_records) >= total:
+            break
+        page += 1
+    return all_records
 
 
 def get_match_detail(match_id: int, game_id: int) -> dict:
@@ -98,6 +136,8 @@ def get_match_detail(match_id: int, game_id: int) -> dict:
     )
     return data.get("result") or {}
 
+
+# ─── Helpers ───────────────────────────────────────────────
 
 def stream_domain(url: str) -> str:
     p = urlparse(url)
@@ -128,6 +168,8 @@ def build_m3u(entries: list) -> str:
     return "\n".join(lines)
 
 
+# ─── Main ──────────────────────────────────────────────────
+
 def main():
     print("⏳ Init session...")
     init_session()
@@ -140,64 +182,90 @@ def main():
     print(f"   Ditemukan {len(tabs)} kategori: "
           f"{', '.join(t['tabName'] for t in tabs)}")
 
-    print("\n⏳ Mengambil semua match...")
-    all_records = get_matches()
-    if not all_records:
-        print("❌ Tidak ada match")
-        return
-    print(f"   Total match: {len(all_records)}")
-
-    game_map = {t["gameId"]: t["tabName"] for t in tabs}
     all_matches = []
 
-    for m in all_records:
-        if not m.get("liveUrls"):
+    for tab in tabs:
+        gid = tab["gameId"]
+        name = tab["tabName"]
+        print(f"\n⏳ [{name}] (gameId={gid})")
+
+        # League list
+        leagues = get_leagues(gid)
+        print(f"   Liga: {len(leagues)}")
+
+        # Match summary
+        summary = get_match_summary(gid)
+        live_total = summary.get("liveMatchTotal", 0)
+        all_total = summary.get("allMatchTotal", 0)
+        print(f"   Live: {live_total} | Total: {all_total}")
+
+        if live_total == 0:
+            print(f"   ⚠️ Skip (tidak ada match live)")
             continue
-        match_id = m["matchId"]
-        gid = m["gameId"]
-        game_name = game_map.get(gid, "Unknown")
-        home = m.get("homeName", "?")
-        away = m.get("awayName", "?")
-        print(f"   🔴 [{game_name}] {home} vs {away}")
 
-        try:
-            detail = get_match_detail(match_id, gid)
-        except Exception as ex:
-            print(f"      ⚠️ Gagal: {ex}")
+        # Fetch all pages
+        print(f"   Mengambil match (paginated)...")
+        records = get_all_matches(gid)
+        if not records:
+            print(f"   ⚠️ Tidak ada match")
             continue
 
-        live_urls = detail.get("liveUrls", [])
-        if not live_urls:
-            continue
+        # Process each match
+        for m in records:
+            if not m.get("liveUrls"):
+                continue
+            match_id = m["matchId"]
+            home = m.get("homeName", "?")
+            away = m.get("awayName", "?")
+            print(f"   🔴 {home} vs {away}")
 
-        start_ts = detail.get("startTime", 0)
-        time_wib = to_wib(start_ts) if start_ts else "N/A"
-        league = detail.get("leagueName", game_name)
-        logo = detail.get("leagueLogo", "") or \
-               detail.get("homeLogo", "")
-        match_title = f"{home} vs {away}"
-        group = f"{game_name} - {league}"
+            try:
+                detail = get_match_detail(match_id, gid)
+            except Exception as ex:
+                print(f"      ⚠️ Gagal: {ex}")
+                continue
 
-        for lu in live_urls:
-            url_m3u8 = lu.get("liveUrl", "")
-            if url_m3u8:
-                all_matches.append({
-                    "ts": start_ts, "time_wib": time_wib,
-                    "name": f"{match_title} ({league})",
-                    "title": match_title, "group": group,
-                    "logo": logo, "url": url_m3u8,
-                })
-            url_flv = lu.get("liveUrlFlv", "")
-            if url_flv:
-                all_matches.append({
-                    "ts": start_ts, "time_wib": time_wib,
-                    "name": f"{match_title} ({league}) [FLV]",
-                    "title": f"{match_title} [FLV]",
-                    "group": group, "logo": logo, "url": url_flv,
-                })
+            live_urls = detail.get("liveUrls", [])
+            if not live_urls:
+                continue
 
+            start_ts = detail.get("startTime", 0)
+            time_wib = to_wib(start_ts) if start_ts else "N/A"
+            league = detail.get("leagueName", name)
+            logo = (detail.get("leagueLogo", "")
+                    or detail.get("homeLogo", ""))
+            match_title = f"{home} vs {away}"
+            group = f"{name} - {league}"
+
+            for lu in live_urls:
+                url_m3u8 = lu.get("liveUrl", "")
+                if url_m3u8:
+                    all_matches.append({
+                        "ts": start_ts,
+                        "time_wib": time_wib,
+                        "name": f"{match_title} ({league})",
+                        "title": match_title,
+                        "group": group,
+                        "logo": logo,
+                        "url": url_m3u8,
+                    })
+
+                url_flv = lu.get("liveUrlFlv", "")
+                if url_flv:
+                    all_matches.append({
+                        "ts": start_ts,
+                        "time_wib": time_wib,
+                        "name": f"{match_title} ({league}) [FLV]",
+                        "title": f"{match_title} [FLV]",
+                        "group": group,
+                        "logo": logo,
+                        "url": url_flv,
+                    })
+
+    # ─── Sort by time ──────────────────────────────────────
     all_matches.sort(key=lambda x: x["ts"])
 
+    # ─── Write ─────────────────────────────────────────────
     content = build_m3u(all_matches)
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(content)
