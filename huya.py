@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M3U Playlist Generator v4 - smzb365.com
+M3U Playlist Generator v4.1 - smzb365.com
 Semua kategori, semua halaman, bahasa Indonesia
 """
 
@@ -19,7 +19,7 @@ WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 PAGE_SIZE = 100
 MAX_PAGES = 30
-SPORT_TYPES = [0, 1, 2, 3]  # semua type olahraga
+SPORT_TYPES = [0]  # API mengabaikan type, cukup 1
 
 HEADERS = {
     "sec-ch-ua-platform": '"Android"',
@@ -110,7 +110,6 @@ CAT_ID = {
     "table tennis": "Tenis Meja",
     "olives": "Olahraga",
     "橄榄": "Olahraga",
-    "african champions league tier 2 draw": "AFC CL",
     "publicity": "Promo",
     "宣传": "Promo",
     "beautiful woman photo": "Foto",
@@ -262,7 +261,7 @@ def fetch_tab_categories() -> dict:
 
 
 def fetch_all_tag_groups() -> dict:
-    """SEMUA kategori termasuk HD, dari getALLTagGroup."""
+    """SEMUA kategori termasuk HD."""
     print("[*] Mengambil semua tag group...")
     try:
         data = api_get(
@@ -283,10 +282,10 @@ def fetch_all_tag_groups() -> dict:
 
 
 def fetch_live_rooms() -> list:
-    """Semua live room (paginated)."""
+    """Semua live room (paginated, mulai page 0)."""
     print("[*] Mengambil live rooms...")
     rooms = []
-    for page in range(1, MAX_PAGES + 1):
+    for page in range(0, MAX_PAGES + 1):  # FIX: mulai dari 0
         try:
             data = api_get(
                 "/liveServer/api/c/liveNewInfo/liveStreamingListNoLogin",
@@ -328,11 +327,11 @@ def fetch_anchor_matches(anchor_ids: list) -> list:
 
 
 def fetch_sports_streams() -> list:
-    """Semua sports stream, semua type (0-3)."""
-    print("[*] Mengambil sports streams (semua type)...")
+    """Semua sports stream."""
+    print("[*] Mengambil sports streams...")
     matches = []
     for st in SPORT_TYPES:
-        for page in range(1, MAX_PAGES + 1):
+        for page in range(0, MAX_PAGES + 1):
             try:
                 data = api_get(
                     "/sports/api/c/live/getMatchStreamPages",
@@ -377,7 +376,7 @@ def parse_sports_streams(sports_list, cats, am_map) -> list:
         mid = m.get("matchId", "")
         mt = int(m.get("matchTime", 0))
 
-        # Logo: homeLogo > competitionLogo
+        # Logo
         logo = ""
         am = am_map.get(mid)
         if am:
@@ -512,7 +511,7 @@ def generate_m3u(all_streams: list) -> str:
 
 def main():
     print("=" * 45)
-    print("  M3U Generator v4 - smzb365.com")
+    print("  M3U Generator v4.1 - smzb365.com")
     print("  Semua kategori & halaman")
     print("=" * 45)
 
@@ -521,7 +520,7 @@ def main():
     cats.update(fetch_all_tag_groups())
     print(f"    Total kategori: {len(cats)}")
 
-    # 2. Live rooms
+    # 2. Live rooms (page 0 onwards)
     rooms = fetch_live_rooms()
 
     # 3. Anchor IDs
@@ -539,7 +538,7 @@ def main():
         am_map[am.get("id", "")] = am
         _am_by_anchor[am.get("anchorId", "")] = am
 
-    # 5. Sports streams (semua type)
+    # 5. Sports streams
     sports_list = fetch_sports_streams()
 
     # 6. Parse semua
