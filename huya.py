@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Scraper M3U Yalla Shoot — versi final
-Chain: matches-today → web player → iframe → player → m3u8/flv/mpd
-Hanya output stream asli. Tidak pernah fallback ke URL web player.
+Scraper M3U Yalla Shoot — FINAL
+- curl_cffi (thread-safe) untuk fetch paralel
+- Playwright di 1 thread dedicated (via Queue)
+- Hanya output m3u8/flv/mpd
 """
 
 import re
 import time
 import threading
+import queue
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from bs4 import BeautifulSoup
@@ -22,7 +24,7 @@ BASE_URL = "https://yalla-shoot.direct"
 MATCHES_URL = f"{BASE_URL}/matches-today/"
 OUTPUT = "playlist.m3u"
 DELAY = 1.0
-MAX_WORKERS = 7
+MAX_WORKERS = 4
 
 RIYADH_TZ = timezone(timedelta(hours=3))
 WIB_TZ = timezone(timedelta(hours=7))
@@ -37,7 +39,7 @@ PHP_RE = re.compile(
     re.IGNORECASE
 )
 
-# ─── Sesi curl_cffi ───────────────────────────────────────
+# ─── Sesi curl_cffi (thread-safe) ─────────────────────────
 session = requests.Session(impersonate="chrome")
 session.headers.update({
     "User-Agent": UA,
@@ -45,55 +47,74 @@ session.headers.update({
     "Accept-Language": "id-ID,id;q=0.8",
 })
 
-# ─── Playwright (thread-safe) ─────────────────────────────
-_pw_lock = threading.Lock()
-_pw = None
-_browser = None
+# ═══════════════════════════════════════════════════════════
+# PLAYWRIGHT — 1 THREAD DEDICATED VIA QUEUE
+# ═══════════════════════════════════════════════════════════
+_pw_queue = queue.Queue()
+_pw_ready = threading.Event()
 
 
-def get_browser():
-    global _pw, _browser
-    with _pw_lock:
-        if _browser is None:
-            from playwright.sync_api import sync_playwright
-            _pw = sync_playwright().start()
-            _browser = _pw.chromium.launch(
-                headless=True,
-                args=["--disable-blink-features=AutomationControlled"]
-            )
-        return _browser
+def _pw_worker():
+    """Thread dedicated untuk semua operasi Playwright."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"]
+        )
+        _pw_ready.set()  # sinyal siap
+        while True:
+            item = _pw_queue.get()
+            if item is None:
+                break
+            url, referer, result_q = item
+            try:
+                ctx = browser.new_context(
+                    user_agent=UA,
+                    extra_http_headers={"Referer": referer} if referer else {}
+                )
+                page = ctx.new_page()
+                page.goto(url, wait_until="networkidle", timeout=30000)
+                html = page.content()
+                page.close()
+                ctx.close()
+                result_q.put(("ok", html))
+            except Exception as e:
+                result_q.put(("error", str(e)))
+        browser.close()
+
+
+# Start Playwright worker thread
+_pw_thread = threading.Thread(target=_pw_worker, daemon=True)
+_pw_thread.start()
+_pw_ready.wait(timeout=30)  # tunggu siap
 
 
 def fetch_playwright(url: str, referer: str = None) -> str:
-    """Fetch dengan Playwright (bypass CF/JS)."""
-    browser = get_browser()
-    ctx = browser.new_context(
-        user_agent=UA,
-        extra_http_headers={"Referer": referer} if referer else {}
-    )
-    page = ctx.new_page()
-    try:
-        page.goto(url, wait_until="networkidle", timeout=30000)
-        html = page.content()
-    finally:
-        page.close()
-        ctx.close()
-    return html
+    """Submit ke queue, tunggu hasil (blocking)."""
+    result_q = queue.Queue()
+    _pw_queue.put((url, referer, result_q))
+    status, data = result_q.get(timeout=45)
+    if status == "error":
+        raise RuntimeError(f"Playwright gagal: {data}")
+    return data
 
 
 # ─── Fetch utama ──────────────────────────────────────────
 def fetch(url: str, referer: str = None) -> str:
-    """curl_cffi dulu, fallback Playwright."""
+    """curl_cffi dulu, fallback Playwright (1 thread)."""
     try:
         headers = {"Referer": referer} if referer else {}
         r = session.get(url, headers=headers, timeout=15)
         r.raise_for_status()
         text = r.text
         if "cf-challenge" in text or "Just a moment" in text:
+            print(f"      [CF] → Playwright")
             return fetch_playwright(url, referer)
         time.sleep(DELAY)
         return text
-    except Exception:
+    except Exception as e:
+        print(f"      [curl gagal] → Playwright: {e}")
         return fetch_playwright(url, referer)
 
 
@@ -143,17 +164,15 @@ def scrape_matches() -> list[dict]:
 
 
 # ─── Ekstrak stream dari HTML ─────────────────────────────
-def ekstrak_stream_dari_html(html: str, referrer: str,
-                             seen: set, streams: list):
-    """Cari m3u8/flv/mpd langsung + intercept .php."""
-    # Stream langsung
+def ekstrak_stream(html: str, referrer: str,
+                   seen: set, streams: list):
+    """Cari m3u8/flv/mpd + intercept .php."""
     for m in STREAM_RE.finditer(html):
         url = m.group(1).strip()
         if url not in seen:
             seen.add(url)
             streams.append({"url": url, "ref": referrer})
 
-    # Intercept .php → fetch → cari stream di dalamnya
     for m in PHP_RE.finditer(html):
         php_url = m.group(1).strip()
         if php_url in seen:
@@ -166,29 +185,28 @@ def ekstrak_stream_dari_html(html: str, referrer: str,
                 if real not in seen:
                     seen.add(real)
                     streams.append({"url": real, "ref": referrer})
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"      [php gagal] {php_url}: {e}")
 
 
-# ─── Ekstrak semua stream dari 1 match ────────────────────
+# ─── Ekstrak stream dari 1 match ──────────────────────────
 def extract_streams(player_url: str) -> list[dict]:
     """
-    Chain: web player → iframe → player page → stream
-    JANGAN pernah return player_url sebagai stream.
+    Chain: web player → iframe → player → m3u8/flv/mpd
     """
     streams = []
     seen = set()
 
-    # Step 1: Fetch halaman web player
+    # Step 1: Fetch web player
     try:
         html = fetch(player_url, referer=BASE_URL + "/")
     except Exception as e:
-        print(f"    [GAGAL] {player_url}: {e}")
+        print(f"    [GAGAL step1] {player_url}: {e}")
         return streams
 
     soup = BeautifulSoup(html, "html.parser")
 
-    # Step 2: Kumpulkan semua URL player (iframe + video-serv)
+    # Step 2: Kumpulkan player URLs
     player_urls = []
     for iframe in soup.select("iframe[src]"):
         src = iframe.get("src", "")
@@ -199,7 +217,7 @@ def extract_streams(player_url: str) -> list[dict]:
         if href.startswith("http") and href not in player_urls:
             player_urls.append(href)
 
-    # Fallback: jika tidak ada iframe, coba Playwright
+    # Fallback: Playwright jika tidak ada iframe
     if not player_urls:
         print(f"    [PW] Tidak ada iframe, coba Playwright")
         try:
@@ -213,31 +231,30 @@ def extract_streams(player_url: str) -> list[dict]:
                 href = a.get("href", "")
                 if href.startswith("http") and href not in player_urls:
                     player_urls.append(href)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"    [PW GAGAL] {e}")
 
     if not player_urls:
-        print(f"    [SKIP] Tidak ada player URL ditemukan")
+        print(f"    [SKIP] Tidak ada player URL")
         return streams
 
-    # Step 3: Fetch tiap player page, ekstrak stream
+    print(f"    Player URLs: {player_urls}")
+
+    # Step 3: Fetch tiap player, ekstrak stream
     for p_url in player_urls:
         try:
             p_html = fetch(p_url, referer=player_url)
-        except Exception:
-            # Coba Playwright
-            try:
-                p_html = fetch_playwright(p_url, referer=player_url)
-            except Exception:
-                continue
+        except Exception as e:
+            print(f"    [GAGAL player] {p_url}: {e}")
+            continue
 
         parsed = urlparse(p_url)
         referrer = f"{parsed.scheme}://{parsed.netloc}/"
 
-        # Ekstrak stream + intercept .php
-        ekstrak_stream_dari_html(p_html, referrer, seen, streams)
+        print(f"    Player: {p_url} → {len(p_html)} bytes")
+        ekstrak_stream(p_html, referrer, seen, streams)
 
-        # Step 4: Cek ?serv=1..8
+        # ?serv=1..8
         base = p_url.split("?")[0]
         for serv in range(1, 9):
             serv_url = f"{base}?serv={serv}"
@@ -245,7 +262,7 @@ def extract_streams(player_url: str) -> list[dict]:
                 continue
             try:
                 s_html = fetch(serv_url, referer=player_url)
-                ekstrak_stream_dari_html(s_html, referrer, seen, streams)
+                ekstrak_stream(s_html, referrer, seen, streams)
             except Exception:
                 continue
 
@@ -259,11 +276,11 @@ def proses_match(match: dict) -> list[dict]:
     label = dt.strftime("%H:%M %d/%m")
     judul = f"{nama} ({label} WIB)"
 
-    print(f"  [{nama}]")
+    print(f"\n  [{nama}]")
     streams = extract_streams(match["player_url"])
 
     if not streams:
-        print(f"    [KOSONG] Tidak ada stream ditemukan → SKIP")
+        print(f"    [KOSONG] SKIP")
         return []
 
     entries = []
@@ -277,7 +294,7 @@ def proses_match(match: dict) -> list[dict]:
             "url": s["url"],
             "ref": s["ref"],
         })
-    print(f"    → {len(entries)} stream")
+    print(f"    → {len(entries)} stream ✅")
     return entries
 
 
@@ -334,6 +351,10 @@ def main():
     jumlah = m3u.count("#EXTINF")
     print(f"\n✅ Selesai! → {OUTPUT}")
     print(f"   Total entry: {jumlah}")
+
+    # Hentikan Playwright worker
+    _pw_queue.put(None)
+    _pw_thread.join(timeout=5)
 
 
 if __name__ == "__main__":
