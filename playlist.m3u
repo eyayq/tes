@@ -1,178 +1,234 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 960x540
-https://pulltx.cqsycw.com/live/sd-6Mxjot467XL96kHnPg.m3u8?txSecret=a3db84374090cbdf72f9b6db2cee558c&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 960x540
-https://pulltxra.qqtidg.com/live/sd-6Mxjot467XL96kHnPg.flv?txSecret=4f70c010adf34ba217de3754bc25f215&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080
-https://pulltx.cqsycw.com/live/202_6110182_1.m3u8?txSecret=7e1bef34dd3419d44707c47132dfcd5e&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_6110182_1.m3u8?txSecret=a053195124317dc18a8589f334238fe6&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080
-https://pulltxra.qqtidg.com/live/202_6110182_1.flv?txSecret=7e60666fc885a419fc10f064d77bbca3&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_6110182_1.flv?txSecret=21aedf7d3cd95afa4bc112e79b6b2e9b&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MwarmCiyyK3hDYuDg.m3u8?txSecret=728398ace102601db56765a45ad23697&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/sd-6MwarmCiyyK3hDYuDg.m3u8?txSecret=d59ba168cf3d88f376ad7235d67a21bf&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MwarmCiyyK3hDYuDg.flv?txSecret=760fba1b4c2b3b76e756707610a3c4cc&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/sd-6MwarmCiyyK3hDYuDg.flv?txSecret=e5747fe904b79e4270370574e77c2f98&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078
-https://pulltx.cqsycw.com/live/202_5677465_1.m3u8?txSecret=f90737f9deac9e09e45157f0ff00f97e&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_5677465_1.m3u8?txSecret=71a3edea3322b434dbc5279e6aaa047d&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078
-https://pulltxra.qqtidg.com/live/202_5677465_1.flv?txSecret=ae3a84a30466aa9926bbf047bda79351&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_5677465_1.flv?txSecret=65abe8dbf43ed0e2e9dfb242c419a1d6&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MwarmCiz5uVJf2egN.m3u8?txSecret=b81c0ad9af8ffbca9cff636d7397a3ba&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/sd-6MwarmCiz5uVJf2egN.m3u8?txSecret=ab55ef89293fd80cae20413cccbde18d&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MwarmCiz5uVJf2egN.flv?txSecret=cec4553b250d9bca3cce145fd461d005&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/sd-6MwarmCiz5uVJf2egN.flv?txSecret=142b56a960ebb16a73bc48ea8af771d6&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078
-https://pulltx.cqsycw.com/live/202_5677464_1.m3u8?txSecret=b2ae9af85daa59623e30f8baf7e2af99&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_5677464_1.m3u8?txSecret=22af037e3b83c236d2ddaae8b3e049af&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078
-https://pulltxra.qqtidg.com/live/202_5677464_1.flv?txSecret=2c83b10ef0d54a72018f6965943958ae&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_5677464_1.flv?txSecret=57658f2586bc6925559c924b2583bb4c&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MxjZfbyyMDz8Ha8oQ.m3u8?txSecret=02970c99cc082ae2a8c6250210016158&txTime=6B1193E0
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltx.cqsycw.com/live/sd-6wXsn9AYVAU8HLzKVG.m3u8?txSecret=0649ea9a0e45015e2e50ae7ca65b6945&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MxjZfbyyMDz8Ha8oQ.flv?txSecret=9111efa5e0c0c7bab0db261717f4ba60&txTime=6B1192B4
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltxra.qqtidg.com/live/sd-6wXsn9AYVAU8HLzKVG.flv?txSecret=6c31ed5c532653312e1e07edc52fc04d&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/202_5873201_1.m3u8?txSecret=ae548862e426702e3072f709ad9343ad&txTime=6B1193E0
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltx.cqsycw.com/live/201_6043827_1.m3u8?txSecret=ee4e8dd62efff3449534695a3dd3ff29&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_5873201_1.flv?txSecret=e190adc7982300a43186cc29f98a46e9&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxk46RmqgFxbusGr2.m3u8?txSecret=3a64e5e2889e6321fc78293d6fc195e3&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxk46RmqgFxbusGr2.flv?txSecret=a6ca31e738be066cd4cf415fd7c570fa&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/202_6019779_1.m3u8?txSecret=a2dd32f7be6ed3381dea2035e3340b59&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_6019779_1.flv?txSecret=2d6ee46cc0f7a5220a854fa9998e9e5e&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Olahraga",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltx.cqsycw.com/live/sd-6wXsn9AYVAU8HLzKVG.m3u8?txSecret=a0f0a4e21429157ce3e6c011050d3a70&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Olahraga",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltxra.qqtidg.com/live/sd-6wXsn9AYVAU8HLzKVG.flv?txSecret=7f9dc1b0d4c3d2a008ceac614a83155f&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Olahraga",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltx.cqsycw.com/live/201_6043827_1.m3u8?txSecret=a9b446c4adfc3b0b00f46beb790d71e0&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Olahraga",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltxra.qqtidg.com/live/201_6043827_1.flv?txSecret=32606750a1488b796019798bb47af580&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Olahraga",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6SkkNU2tqzVVhBKhn6.m3u8?txSecret=a926d29b9dab086e6148dd8955e6ccc4&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Olahraga",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6SkkNU2tqzVVhBKhn6.flv?txSecret=48b4287bc89407ab9f861e5da6eb1179&txTime=6B1192B4
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltxra.qqtidg.com/live/201_6043827_1.flv?txSecret=63b25a091624e69d97055a42bed67978&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxjot45HMkPtyFzSA.m3u8?txSecret=99ecbb20fc30c7b0e2ab288a6b18ec19&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/sd-6Mxjot45HMkPtyFzSA.m3u8?txSecret=4dfc191c7ab18d10b2c81e82f0ad4164&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxjot45HMkPtyFzSA.flv?txSecret=5268a0df064cf3b465f3b055f601f20a&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/sd-6Mxjot45HMkPtyFzSA.flv?txSecret=a41009954336db04db745eb646211704&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080
-https://pulltx.cqsycw.com/live/202_6110181_1.m3u8?txSecret=31de070ba8dad27b4fc110adea6ae2dc&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_6110181_1.m3u8?txSecret=2d0706bd8b73983f1c3b76943965011b&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080
-https://pulltxra.qqtidg.com/live/202_6110181_1.flv?txSecret=11f7299d6d408421ac7f3cc726fe21b5&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_6110181_1.flv?txSecret=581424f3adf9553cd1f0cef97c5787c4&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Tenis",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU2tqzVVhBKhn6.m3u8?txSecret=0db4325735898c16094751b7d3fcfe90&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Tenis",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU2tqzVVhBKhn6.flv?txSecret=e0a3b32a022b99fb7a0721b2ee016c9d&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6Mxk46RmqgFxbusGr2.m3u8?txSecret=6dfb0a4053c46c56c41ecd8c19bf64eb&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6Mxk46RmqgFxbusGr2.flv?txSecret=e48cf785b3034d80a85fe5f641c2708a&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/202_6019779_1.m3u8?txSecret=2c179b1da551c0bdcf5b986eb998d55f&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/202_6019779_1.flv?txSecret=f074b586b31fa2eff868fbd9545a9650&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
+https://pulltx.cqsycw.com/live/sd-6MxjZfbyyMDz8Ha8oQ.m3u8?txSecret=6011bbaffbcc996617044cdb66d8b1f1&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
+https://pulltxra.qqtidg.com/live/sd-6MxjZfbyyMDz8Ha8oQ.flv?txSecret=b6f68df331c25a137d0af762ea078423&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/202_5873201_1.m3u8?txSecret=014fdf91bc48e4fff3573602a2fda0e4&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/202_5873201_1.flv?txSecret=ed24125962d05da470a79846eab2388b&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltx.cqsycw.com/live/sd-6MxjK1E3Nxd57HprKx.m3u8?txSecret=dd203898509c08464f8eca42e473d7d2&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/sd-6MxjK1E3Nxd57HprKx.m3u8?txSecret=2631c952711e38935bb05f29ee071af9&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6MxjK1E3Nxd57HprKx.flv?txSecret=ba939759fb56cd517d7b2e1ec7852ad1&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/sd-6MxjK1E3Nxd57HprKx.flv?txSecret=75cdc3b84602911c3da390ac12df3026&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltx.cqsycw.com/live/202_5897911_1.m3u8?txSecret=bae770e1c7984e94a494da9e6ca078e7&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_5897911_1.m3u8?txSecret=2406acfaa8b0e07940376fcc98937b5f&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltxra.qqtidg.com/live/202_5897911_1.flv?txSecret=c68b1a3854c92ad60fdbd61b4a10c577&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6Mxj4cwzDuaiG1GeWA.m3u8?txSecret=33972937481b766b3a8b2cc4b49cec67&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6Mxj4cwzDuaiG1GeWA.flv?txSecret=f5b2b2cc047aa5bccd0fbd3d78e69169&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/202_5728915_1.m3u8?txSecret=de3c7bf33d41ce2efedd52169d5a296e&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/202_5728915_1.flv?txSecret=8e079b3096b59125998b8bbdea58182d&txTime=6B1192B4
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Olahraga",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/sd-6wXsHS33QYywP8Lden.m3u8?txSecret=e9219c73e542bb60098aacc6792db016&txTime=6B1193E0
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Olahraga",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6wXsHS33QYywP8Lden.flv?txSecret=be4ef9ca86a5a9e8c7e71f10803e0ce2&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_5897911_1.flv?txSecret=0a1e58c92eb1b5602dcbddb4de501629&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6Mxjobp5AjYA5Vuk5t.m3u8?txSecret=7fd44fae8fdfd4aa5d91b5482b9fbe40&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/sd-6Mxjobp5AjYA5Vuk5t.m3u8?txSecret=bb5683217348921779c0c6847fef8e0f&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6Mxjobp5AjYA5Vuk5t.flv?txSecret=1c79b94f7aa36d86ce994cc8c0661dd8&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/sd-6Mxjobp5AjYA5Vuk5t.flv?txSecret=af43cdd559d13652d8c17a3c4f1f6932&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/202_6076010_1.m3u8?txSecret=5c4b5105f42beebed56ef1d1e7a289ab&txTime=6B1193E0
+https://pulltx.cqsycw.com/live/202_6076010_1.m3u8?txSecret=0ee5c6cc1bd44276c985618ffa43a394&txTime=6B119728
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/202_6076010_1.flv?txSecret=bb1bca695c38136bb09d8c2b355b244b&txTime=6B1192B4
+https://pulltxra.qqtidg.com/live/202_6076010_1.flv?txSecret=bc172d06f408d0f9ff91e632092af5de&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Basket",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
+https://pulltx.cqsycw.com/live/sd-6wXsHS33QYywP8Lden.m3u8?txSecret=b33e636927f462e617b3739e8b107788&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Basket",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6wXsHS33QYywP8Lden.flv?txSecret=550a5b391720b61b77ab3480ce213289&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
+https://pulltx.cqsycw.com/live/sd-6Mxj4cwzDuaiG1GeWA.m3u8?txSecret=70d09ded9e85f1f5fdfe127bd37e40d4&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
+https://pulltxra.qqtidg.com/live/sd-6Mxj4cwzDuaiG1GeWA.flv?txSecret=254ec4f2c5e595f85d11c83326c26f6d&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
+https://pulltx.cqsycw.com/live/202_5728915_1.m3u8?txSecret=504ead9e115a0f7783abe6e54905a5ae&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
+https://pulltxra.qqtidg.com/live/202_5728915_1.flv?txSecret=922398baf03fa16e5716b686f1e8cb50&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
+https://pulltx.cqsycw.com/live/sd-6Mxjot45HKYv2VS5HG.m3u8?txSecret=b130d3f9a378ba65004bc4d4307e4518&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
+https://pulltxra.qqtidg.com/live/sd-6Mxjot45HKYv2VS5HG.flv?txSecret=5d76b059d65cce78620aca808c11a12f&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
+https://pulltx.cqsycw.com/live/202_6110180_1.m3u8?txSecret=a5d6d24ca7b61f2cffc871d995d32ae0&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
+https://pulltxra.qqtidg.com/live/202_6110180_1.flv?txSecret=02e1342c188290a949cc7cf7c3277971&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6Mxjot18fjrshRiXAW.m3u8?txSecret=f79354eb5944e95d441e6acfacf47e52&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18fjrshRiXAW.flv?txSecret=5a661eb3b2d14095bd00644c5571f037&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
+https://pulltx.cqsycw.com/live/202_6106512_1.m3u8?txSecret=94fb96e8879ecdec5343b6c4cf917f3f&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
+https://pulltxra.qqtidg.com/live/202_6106512_1.flv?txSecret=02ff0fe60048af16de415aa08993c755&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6Mxjot18fn4MZuYSKQ.m3u8?txSecret=f99655b7264a621ac79570b75e986125&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18fn4MZuYSKQ.flv?txSecret=13c71fe1b5b6be733fcf1e5c93302b0b&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
+https://pulltx.cqsycw.com/live/202_6106509_1.m3u8?txSecret=4f3bcccf2f8094600ceb3b5983321ef8&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
+https://pulltxra.qqtidg.com/live/202_6106509_1.flv?txSecret=9286d2d49f3a9fa1fb07e25535555347&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0491b771979f645f30154b7ab2125f69.png" group-title="Sepak Bola",Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080
+https://pulltx.cqsycw.com/live/sd-6Mxjot18gA3AGhobrN.m3u8?txSecret=c5b3988b396711874731840b281405ae&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0491b771979f645f30154b7ab2125f69.png" group-title="Sepak Bola",Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18gA3AGhobrN.flv?txSecret=155b9fc0bffd9721b598844bec11eeb6&txTime=6B1195FC
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6Mxk49gkR6nStkNpYE.m3u8?txSecret=b5c3895a479aaeb6152e22208a2d6f2e&txTime=6B119728
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6Mxk49gkR6nStkNpYE.flv?txSecret=94861bcfbcd4c479bf1887d1257c624b&txTime=6B1195FC
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
