@@ -11,6 +11,7 @@ import json
 import base64
 import html as html_mod
 import threading
+import argparse
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 from pathlib import Path
@@ -31,7 +32,7 @@ OUTPUT_FILE = "playlist.m3u"
 MAX_PAGES = 20
 DELAY = 0.5
 MAX_WORKERS = 5
-IMPERSONATE = "chrome"  # auto-headers: UA, Sec-Ch-Ua, dll
+IMPERSONATE = "chrome"
 DEBUG = True
 
 # --- PROXY RESIDENTIAL ---
@@ -48,7 +49,6 @@ PROXY_PW = {
 }
 seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
-# Header tambahan (curl_cffi sudah set UA/Sec-Ch-Ua otomatis)
 EXTRA_HEADERS = {
     "accept-language": "id-ID,id;q=0.5",
 }
@@ -99,7 +99,6 @@ def sb_warmup(url=None):
 # ===================== CAMOUFOX WARMUP =====================
 
 def cm_warmup(url=None):
-    """Camoufox fallback — anti-detect Firefox-based."""
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _cm_lock:
@@ -134,7 +133,6 @@ def cm_warmup(url=None):
 # ===================== PLAYWRIGHT WARMUP =====================
 
 def pw_warmup(url=None):
-    """Playwright fallback — last resort."""
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _pw_lock:
@@ -195,8 +193,9 @@ def inject_cookies(headers):
     return headers
 
 
-def refresh_cookies(url):
+def refresh_cookies(url=None):
     """Fallback chain: SB -> Camoufox -> Playwright."""
+    url = url or f"{BASE}/today"
     sb_warmup(url)
     if "cf_clearance" not in _cf_cookies:
         cm_warmup(url)
@@ -570,7 +569,14 @@ def generate_m3u(entries):
 # ===================== MAIN =====================
 
 def main():
-    global total_matches
+    global total_matches, DEBUG
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--debug", action="store_true")
+    args = parser.parse_args()
+    if args.debug:
+        DEBUG = True
+
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
     print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
