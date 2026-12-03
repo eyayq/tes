@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 M3U Generator - thuckhuyatv1.com
-+ curl_cffi + SeleniumBase UC + Playwright + Residential Proxy + ThreadPool
++ curl_cffi + SeleniumBase UC + Camoufox + Playwright
++ Residential Proxy + ThreadPool
 """
 
 import re
@@ -20,6 +21,7 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
 from seleniumbase import Driver
 from playwright.sync_api import sync_playwright
+from camoufox.sync_api import Camoufox
 
 # ===================== KONFIG =====================
 BASE = "https://thuckhuyatv1.com"
@@ -29,52 +31,38 @@ OUTPUT_FILE = "playlist.m3u"
 MAX_PAGES = 20
 DELAY = 0.5
 MAX_WORKERS = 5
-IMPERSONATE = "chrome"
+IMPERSONATE = "chrome"  # auto-headers: UA, Sec-Ch-Ua, dll
 DEBUG = True
 
 # --- PROXY RESIDENTIAL ---
-PROXY_HOST = "65.111.11.77"
-PROXY_PORT = "3129"
-PROXY_USER = "fz9k6u2ct9z0"
-PROXY_PASS = "bq2e2bjsa7w657l"
+PROXY_HOST = "198.23.243.226"
+PROXY_PORT = "6361"
+PROXY_USER = "svr000000"
+PROXY_PASS = "bhns0000"
 PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
 PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
+PROXY_PW = {
+    "server": f"http://{PROXY_HOST}:{PROXY_PORT}",
+    "username": PROXY_USER,
+    "password": PROXY_PASS,
+}
 seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
-HEADERS = {
-    "user-agent": (
-        "Mozilla/5.0 (Linux; Android 10; K) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/158.0.0.0 Mobile Safari/537.36"
-    ),
-    "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+# Header tambahan (curl_cffi sudah set UA/Sec-Ch-Ua otomatis)
+EXTRA_HEADERS = {
     "accept-language": "id-ID,id;q=0.5",
-    "cache-control": "max-age=0",
-    "sec-ch-ua": '"Chromium";v="158","Not.A/Brand";v="24","Brave";v="158"',
-    "sec-ch-ua-mobile": "?1",
-    "sec-ch-ua-platform": '"Android"',
-    "sec-fetch-dest": "document",
-    "sec-fetch-mode": "navigate",
-    "sec-fetch-site": "same-origin",
-    "sec-fetch-user": "?1",
 }
 
-HEADERS_API = {
-    "user-agent": HEADERS["user-agent"],
+EXTRA_HEADERS_API = {
     "accept": "application/json, text/javascript, */*; q=0.01",
-    "sec-ch-ua": HEADERS["sec-ch-ua"],
-    "sec-ch-ua-mobile": "?1",
-    "sec-gpc": "1",
     "origin": BASE,
-    "sec-fetch-site": "cross-site",
-    "sec-fetch-mode": "cors",
-    "sec-fetch-dest": "empty",
     "accept-language": "id-ID,id;q=0.7",
 }
 
 # ===================== SESSIONS =====================
 _session = cffi_requests.Session()
 _sb_lock = threading.Lock()
+_cm_lock = threading.Lock()
 _pw_lock = threading.Lock()
 _cf_cookies = {}
 
@@ -108,10 +96,45 @@ def sb_warmup(url=None):
     return _cf_cookies
 
 
+# ===================== CAMOUFOX WARMUP =====================
+
+def cm_warmup(url=None):
+    """Camoufox fallback — anti-detect Firefox-based."""
+    global _cf_cookies
+    url = url or f"{BASE}/today"
+    with _cm_lock:
+        print("[*] Camoufox warmup (proxy)...")
+        try:
+            with Camoufox(
+                headless=True,
+                proxy=PROXY_PW,
+                geoip=True,
+            ) as browser:
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+
+                for _ in range(20):
+                    cookies = browser.context.cookies()
+                    if any(c["name"] == "cf_clearance" for c in cookies):
+                        break
+                    time.sleep(1)
+
+                cookies = browser.context.cookies()
+                for c in cookies:
+                    _cf_cookies[c["name"]] = c["value"]
+                if "cf_clearance" in _cf_cookies:
+                    print("[i] cf_clearance acquired (Camoufox)")
+                else:
+                    print("[!] cf_clearance NOT found (Camoufox)")
+        except Exception as e:
+            print(f"[!] Camoufox: {e}")
+    return _cf_cookies
+
+
 # ===================== PLAYWRIGHT WARMUP =====================
 
 def pw_warmup(url=None):
-    """Fallback Playwright jika SeleniumBase gagal."""
+    """Playwright fallback — last resort."""
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _pw_lock:
@@ -124,33 +147,20 @@ def pw_warmup(url=None):
                         "--disable-blink-features=AutomationControlled",
                         "--no-sandbox",
                     ],
-                    proxy={
-                        "server": f"http://{PROXY_HOST}:{PROXY_PORT}",
-                        "username": PROXY_USER,
-                        "password": PROXY_PASS,
-                    },
+                    proxy=PROXY_PW,
                 )
                 ctx = browser.new_context(
-                    user_agent=HEADERS["user-agent"],
                     locale="id-ID",
-                    viewport={"width": 390, "height": 844},
-                    extra_http_headers={
-                        "sec-ch-ua": HEADERS["sec-ch-ua"],
-                        "sec-ch-ua-mobile": "?1",
-                        "sec-ch-ua-platform": '"Android"',
-                    },
+                    viewport={"width": 1920, "height": 1080},
                 )
-                # Anti-detect
                 ctx.add_init_script("""
-                    Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
-                    Object.defineProperty(navigator, 'languages', {get: () => ['id-ID', 'id']});
-                    Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
+                    Object.defineProperty(navigator, 'webdriver',
+                        {get: () => undefined});
                     window.chrome = { runtime: {} };
                 """)
                 page = ctx.new_page()
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
 
-                # Tunggu cf_clearance
                 for _ in range(20):
                     cookies = ctx.cookies()
                     if any(c["name"] == "cf_clearance" for c in cookies):
@@ -183,6 +193,15 @@ def inject_cookies(headers):
         h["cookie"] = cookie_str
         return h
     return headers
+
+
+def refresh_cookies(url):
+    """Fallback chain: SB -> Camoufox -> Playwright."""
+    sb_warmup(url)
+    if "cf_clearance" not in _cf_cookies:
+        cm_warmup(url)
+    if "cf_clearance" not in _cf_cookies:
+        pw_warmup(url)
 
 
 # ===================== UTILS =====================
@@ -235,8 +254,8 @@ def sort_key(s):
 
 # ===================== FETCH =====================
 
-def fetch_page(url, headers=None, retries=3):
-    h = inject_cookies(headers or HEADERS)
+def fetch_page(url, retries=3):
+    h = inject_cookies(EXTRA_HEADERS)
     for attempt in range(retries):
         try:
             r = _session.get(
@@ -251,12 +270,9 @@ def fetch_page(url, headers=None, retries=3):
                 time.sleep((attempt + 1) * 3)
                 continue
             elif r.status_code == 403:
-                print(f"    [!] 403, refresh via SB")
-                sb_warmup(url)
-                if "cf_clearance" not in _cf_cookies:
-                    print(f"    [!] SB gagal, coba Playwright")
-                    pw_warmup(url)
-                h = inject_cookies(headers or HEADERS)
+                print(f"    [!] 403, refresh cookie")
+                refresh_cookies(url)
+                h = inject_cookies(EXTRA_HEADERS)
                 continue
             else:
                 return ""
@@ -329,7 +345,7 @@ def fetch_stream_via_api(match_id, detail_html):
         print("        [i] Data param built manually")
 
     url = f"{VIDEO_API}?data={data_b64}"
-    h = inject_cookies(HEADERS_API)
+    h = inject_cookies(EXTRA_HEADERS_API)
     try:
         r = _session.get(
             url, headers=h,
@@ -344,12 +360,9 @@ def fetch_stream_via_api(match_id, detail_html):
                 print(f"        [i] API OK: {len(urls)} URL")
             return urls
         elif r.status_code == 403:
-            print(f"        [!] API 403, refresh via SB")
-            sb_warmup(url)
-            if "cf_clearance" not in _cf_cookies:
-                print(f"        [!] SB gagal, coba Playwright")
-                pw_warmup(url)
-            h = inject_cookies(HEADERS_API)
+            print(f"        [!] API 403, refresh cookie")
+            refresh_cookies(url)
+            h = inject_cookies(EXTRA_HEADERS_API)
             r = _session.get(
                 url, headers=h,
                 impersonate=IMPERSONATE,
@@ -543,7 +556,6 @@ def generate_m3u(entries):
             continue
         seen.add(u)
         ref = get_stream_domain_referrer(u)
-        ua = HEADERS["user-agent"]
         lines.append(
             f'#EXTINF:-1 tvg-id="" '
             f'tvg-name="{e["title"]}" '
@@ -552,7 +564,6 @@ def generate_m3u(entries):
         )
         lines.append(u)
         lines.append(f"#EXTVLCOPT:http-referrer={ref}")
-        lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
     return "\n".join(lines) + "\n"
 
 
@@ -563,12 +574,10 @@ def main():
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
     print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
-    print("  curl_cffi + SB UC + Playwright")
+    print("  curl_cffi(chrome) + SB + Camoufox + PW")
     print("=" * 45)
 
-    sb_warmup()
-    if "cf_clearance" not in _cf_cookies:
-        pw_warmup()
+    refresh_cookies()
 
     matches = fetch_all_matches()
     total_matches = len(matches)
