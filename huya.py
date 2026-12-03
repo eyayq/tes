@@ -1,6 +1,6 @@
-from curl_cffi import requests as cffi_requests
+from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import base64, time, sys
+import base64, time, sys, json
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 
@@ -10,54 +10,64 @@ UA   = ("Mozilla/5.0 (Linux; Android 10; K) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/158.0.0.0 Mobile Safari/537.36")
 MAX_WORKERS = 5
+PROXY = "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129"
 
-session = cffi_requests.Session(impersonate="chrome124")
-session.headers.update({
-    "User-Agent": UA,
-    "Accept": "*/*",
-    "Accept-Language": "id-ID,id;q=0.7",
-    "Sec-Fetch-Site": "same-origin",
-    "Sec-Fetch-Mode": "cors",
-    "Sec-Fetch-Dest": "empty",
-    "Sec-GPC": "1",
-    "sec-ch-ua": '"Chromium";v="158", "Not.A/Brand";v="24", "Brave";v="158"',
-    "sec-ch-ua-mobile": "?1",
-    "sec-ch-ua-platform": '"Android"',
-    "Referer": BASE + "/",
-    "Origin": BASE,
-})
-session.proxies = {
-    "http":  "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
-    "https": "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
-}
+# ─── Shared browser context ───
+_browser = None
+_ctx = None
 
 
-def fetch(url, method="GET", **kw):
-    for i in range(3):
-        try:
-            r = session.request(method, url, timeout=30, **kw)
-            r.raise_for_status()
-            return r
-        except Exception as e:
-            if i == 2:
-                return None
-            time.sleep(2 * (i + 1))
+def init_browser():
+    global _browser, _ctx
+    _browser = sync_playwright().start()
+    _ctx = _browser.new_context(
+        user_agent=UA,
+        proxy={"server": PROXY},
+        locale="id-ID",
+        viewport={"width": 390, "height": 844},
+    )
+    _ctx.set_extra_http_headers({
+        "Accept-Language": "id-ID,id;q=0.7",
+    })
+
+
+def close_browser():
+    global _browser
+    if _browser:
+        _browser.stop()
+
+
+def fetch_api(path, method="GET", data=None, params=None):
+    """Fetch via Playwright request context (JS-capable)."""
+    url = f"{BASE}{path}"
+    if params:
+        from urllib.parse import urlencode
+        url += "?" + urlencode(params)
+
+    try:
+        if method == "GET":
+            r = _ctx.request.get(url, timeout=30000)
+        else:
+            r = _ctx.request.post(
+                url, data=data, timeout=30000,
+                headers={"Content-Type": "application/json"})
+        if r.ok:
+            return r.json()
+    except Exception as e:
+        print(f"  [!] {path}: {e}")
+    return None
 
 
 def get_all_matches():
     matches, page = [], 1
     while True:
-        r = fetch(
-            f"{BASE}/api/matches",
-            params={"view": "home", "page": page,
-                    "page_size": 50, "hot_first": 0},
-        )
-        if not r:
+        data = fetch_api("/api/matches", params={
+            "view": "home", "page": page,
+            "page_size": 50, "hot_first": 0,
+        })
+        if not data:
             break
-        try:
-            items = r.json().get("items", [])
-        except Exception:
-            break
+        items = data.get("items", [])
         if not items:
             break
         matches.extend(items)
@@ -69,7 +79,6 @@ def get_all_matches():
 
 
 def decode_url(enc):
-    """Decode real_url_encrypted (support multiple prefix)."""
     if not enc:
         return None
     for prefix in ("crawler_b64:", "b64:", "enc:"):
@@ -79,33 +88,20 @@ def decode_url(enc):
     try:
         return base64.b64decode(enc).decode().strip()
     except Exception:
-        # Mungkin sudah plain URL
         return enc if enc.startswith("http") else None
 
 
 def get_stream_url(source_id):
-    r = fetch(
-        f"{BASE}/api/play/session",
-        method="POST",
-        json={"source_id": source_id},
-    )
-    if not r:
+    data = fetch_api("/api/play/session", method="POST",
+                     data=json.dumps({"source_id": source_id}))
+    if not data:
         return None
-    try:
-        data = r.json()
-    except Exception:
-        return None
-    enc = data.get("real_url_encrypted", "")
-    return decode_url(enc)
+    return decode_url(data.get("real_url_encrypted", ""))
 
 
 def get_signal_source(match_id):
-    r = fetch(f"{BASE}/api/matches/{match_id}/signal-recommend")
-    if not r:
-        return None
-    try:
-        data = r.json()
-    except Exception:
+    data = fetch_api(f"/api/matches/{match_id}/signal-recommend")
+    if not data:
         return None
     p = data.get("primary")
     if p and p.get("enabled"):
@@ -126,7 +122,6 @@ def to_wib(iso):
 
 
 def sport_label(m):
-    """Tebak sport dari competition name."""
     comp = (m.get("competition", {}).get("name", "") or "").lower()
     if "basket" in comp: return "Basketball"
     if "tennis" in comp: return "Tennis"
@@ -141,7 +136,6 @@ def sport_label(m):
 
 
 def process_match(m):
-    """Fetch stream untuk 1 match. Return dict atau None."""
     mid = m["id"]
     try:
         sid = get_signal_source(mid)
@@ -160,16 +154,14 @@ def build_playlist(matches):
     live = [m for m in matches if m.get("status") == "live"]
     live.sort(key=lambda m: m.get("start_time", ""))
 
-    print(f"  Live: {len(live)} match, fetch stream (paralel)...")
+    print(f"  Live: {len(live)} match, fetch stream...")
     results = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(process_match, m): m for m in live}
-        for fut in as_completed(futs):
-            res = fut.result()
-            if res:
-                results.append(res)
+    for m in live:
+        res = process_match(m)
+        if res:
+            results.append(res)
+        time.sleep(0.3)
 
-    # Sort ulang by time
     results.sort(key=lambda r: r["match"].get("start_time", ""))
 
     lines = ["#EXTM3U"]
@@ -204,20 +196,26 @@ def build_playlist(matches):
 
 
 def main():
-    print("=== Qiuba Live Scraper ===\n")
-    print("Step 1: Fetch matches...")
-    matches = get_all_matches()
-    print(f"Total: {len(matches)}\n")
+    print("=== Qiuba Live Scraper (Playwright) ===\n")
+    print("Init browser + proxy...")
+    init_browser()
 
-    if not matches:
-        print("⚠️  Tidak ada match.")
-        return
+    try:
+        print("Step 1: Fetch matches...")
+        matches = get_all_matches()
+        print(f"Total: {len(matches)}\n")
 
-    print("Step 2: Build M3U...")
-    content, count = build_playlist(matches)
-    with open("playlist.m3u", "w", encoding="utf-8") as f:
-        f.write(content)
-    print(f"\nSelesai: {count} entry → playlist.m3u")
+        if not matches:
+            print("⚠️  Tidak ada match.")
+            return
+
+        print("Step 2: Build M3U...")
+        content, count = build_playlist(matches)
+        with open("playlist.m3u", "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"\nSelesai: {count} entry → playlist.m3u")
+    finally:
+        close_browser()
 
 
 if __name__ == "__main__":
