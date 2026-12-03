@@ -2,7 +2,7 @@
 """
 M3U Generator - thuckhuyatv1.com
 + curl_cffi + SeleniumBase UC + Camoufox + Playwright
-+ Residential Proxy + ThreadPool + Stream Intercept
++ ThreadPool + Stream Intercept (no proxy)
 """
 
 import re
@@ -31,29 +31,15 @@ WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 MAX_PAGES = 20
 DELAY = 0.5
-MAX_WORKERS = 3
+MAX_WORKERS = 7
 IMPERSONATE = "chrome"
-DEBUG = False
+DEBUG = True 
 
 HEADERS_UA = (
     "Mozilla/5.0 (Linux; Android 10; K) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/158.0.0.0 Mobile Safari/537.36"
 )
-
-# --- PROXY RESIDENTIAL ---
-PROXY_HOST = "198.23.243.226"
-PROXY_PORT = "6361"
-PROXY_USER = "svr000000"
-PROXY_PASS = "bhns0000"
-PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
-PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
-PROXY_PW = {
-    "server": f"http://{PROXY_HOST}:{PROXY_PORT}",
-    "username": PROXY_USER,
-    "password": PROXY_PASS,
-}
-seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
 EXTRA_HEADERS = {
     "accept-language": "id-ID,id;q=0.5",
@@ -73,7 +59,7 @@ def sb_warmup(url=None):
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _sb_lock:
-        print("[*] SeleniumBase UC warmup (proxy)...")
+        print("[*] SeleniumBase UC warmup...")
         driver = Driver(uc=True)
         try:
             driver.uc_open_with_reconnect(url, 4)
@@ -102,11 +88,10 @@ def cm_warmup(url=None):
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _cm_lock:
-        print("[*] Camoufox warmup (proxy)...")
+        print("[*] Camoufox warmup...")
         try:
             with Camoufox(
                 headless=True,
-                proxy=PROXY_PW,
                 geoip=True,
                 canvas_noise=False,
                 i_know_what_im_doing=True,
@@ -139,13 +124,12 @@ def pw_warmup(url=None):
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _pw_lock:
-        print("[*] Playwright warmup (proxy)...")
+        print("[*] Playwright warmup...")
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(
                     headless=True,
                     args=["--no-sandbox"],
-                    proxy=PROXY_PW,
                 )
                 ctx = browser.new_context(
                     user_agent=HEADERS_UA,
@@ -218,6 +202,8 @@ def get_stream_domain_referrer(url):
 
 def b64_decode(s):
     s = s.strip()
+    # URL-safe → standard
+    s = s.replace("-", "+").replace("_", "/")
     pad = 4 - len(s) % 4
     if pad != 4:
         s += "=" * pad
@@ -260,7 +246,6 @@ def fetch_page(url, retries=3):
             r = _session.get(
                 url, headers=h,
                 impersonate=IMPERSONATE,
-                proxies=PROXIES,
                 timeout=30
             )
             if r.status_code == 200:
@@ -292,6 +277,8 @@ def decode_video_response(resp_json):
         return urls
     try:
         inner_str = b64_decode(url_field)
+        if DEBUG:
+            print(f"        [DEBUG] inner: {inner_str[:100]}")
         inner = json.loads(inner_str)
         for key in ("vul", "mvu"):
             val = inner.get(key, "")
@@ -305,13 +292,14 @@ def decode_video_response(resp_json):
                         urls.append(val)
     except Exception as e:
         print(f"        [!] Decode: {e}")
+        if DEBUG:
+            print(f"        [DEBUG] raw url field: {url_field[:100]}")
     return urls
 
 
 # ===================== STREAM INTERCEPT (THREADED) =====================
 
 def _intercept_one(idx, total, match):
-    """1 thread = 1 browser instance untuk 1 match."""
     du = match["detail_url"]
     if not du:
         return du, []
@@ -321,7 +309,6 @@ def _intercept_one(idx, total, match):
             browser = p.chromium.launch(
                 headless=True,
                 args=["--no-sandbox"],
-                proxy=PROXY_PW,
             )
             ctx = browser.new_context(
                 user_agent=HEADERS_UA,
@@ -339,9 +326,17 @@ def _intercept_one(idx, total, match):
             def on_response(resp):
                 if "getMatchVideoUrl" in resp.url:
                     try:
-                        captured.extend(decode_video_response(resp.json()))
-                    except Exception:
-                        pass
+                        body = resp.json()
+                        if DEBUG:
+                            print(f"        [DEBUG] API: {str(body)[:150]}")
+                        captured.extend(decode_video_response(body))
+                    except Exception as e:
+                        if DEBUG:
+                            try:
+                                print(f"        [DEBUG] resp: {resp.text[:200]}")
+                            except Exception:
+                                pass
+                        print(f"        [!] Intercept: {e}")
 
             page.on("response", on_response)
             try:
@@ -360,11 +355,9 @@ def _intercept_one(idx, total, match):
 
 
 def _intercept_all(matches):
-    """ThreadPool: parallel browser instances."""
     results = {}
     total = len(matches)
-    print(f"\n[*] Intercepting {total} matches "
-          f"({MAX_WORKERS} threads)...")
+    print(f"\n[*] Intercepting {total} matches ({MAX_WORKERS} threads)...")
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futs = {
@@ -526,8 +519,7 @@ def main():
 
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
-    print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
-    print(f"  Workers: {MAX_WORKERS}")
+    print(f"  Workers: {MAX_WORKERS} (no proxy)")
     print("  curl_cffi(chrome) + SB + Camoufox + PW")
     print("=" * 45)
 
