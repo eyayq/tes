@@ -16,14 +16,6 @@ VALID_EXT   = (".m3u8", ".flv", ".mpd", ".ts", ".php")
 PROXY_M3U8 = "https://exsample.d-n-s.name/proxy.m3u8"
 PROXY_FLV  = "https://exsample.d-n-s.name/proxy.php"
 
-SPORTS = [
-    "0", "1", "2",
-    "so-boxing", "so-volleyball", "so-baseball",
-    "so-tennis", "so-golf", "so-f1", "so-ufc",
-    "so-motogp", "so-cricket", "so-hockey",
-    "so-rugby", "so-other",
-]
-
 SPORT_LABEL = {
     "0": "Football",
     "1": "Football",
@@ -39,6 +31,8 @@ SPORT_LABEL = {
     "so-cricket": "Cricket",
     "so-hockey": "Hockey",
     "so-rugby": "Rugby",
+    "so-nfl": "NFL",
+    "so-snooker": "Snooker",
     "so-other": "Other",
 }
 
@@ -50,18 +44,49 @@ HEADERS = {
 }
 
 
-def api_live(st):
-    body = {"action": "live", "sportType": st,
-            "date": int(time.time() * 1000)}
+def api_post(body):
     try:
         r = cr.post(API, json=body, impersonate="chrome",
                     timeout=15, headers=HEADERS)
         if r.status_code != 200:
-            return []
-        return r.json().get("matches", [])
+            return None
+        return r.json()
     except Exception as e:
-        print(f"  [!] {st}: {e}")
+        print(f"  [!] {body.get('action','?')}: {e}")
+        return None
+
+
+def get_tabs():
+    """Fetch sport tabs yang ada live."""
+    data = api_post({"action": "sportsonline-tabs"})
+    if not data:
         return []
+    tabs = data.get("tabs", [])
+    return [t["id"] for t in tabs if t.get("count", 0) > 0]
+
+
+def api_live(st):
+    body = {"action": "live", "sportType": st,
+            "date": int(time.time() * 1000)}
+    data = api_post(body)
+    if not data:
+        return []
+    return data.get("matches", [])
+
+
+def fetch_rbtv_streams(match):
+    """Fallback: fetch stream via action rbtv saat sources kosong."""
+    body = {
+        "action": "rbtv",
+        "home": match.get("homeName", ""),
+        "away": match.get("awayName", ""),
+        "date": match.get("date", 0),
+        "matchId": match.get("id", ""),
+    }
+    data = api_post(body)
+    if not data:
+        return []
+    return data.get("streams", [])
 
 
 def wib_str(ts):
@@ -72,9 +97,18 @@ def wib_str(ts):
 
 
 def fetch_all():
+    # Step 1: Discover sport tabs
+    print("  Fetching sport tabs...")
+    tabs = get_tabs()
+    print(f"  Active tabs: {tabs}\n")
+
+    # Sport utama (selalu fetch)
+    base_sports = ["0", "1", "2"]
+    all_sports = list(set(base_sports + tabs))
+
     seen = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(api_live, st): st for st in SPORTS}
+        futs = {pool.submit(api_live, st): st for st in all_sports}
         for fut in as_completed(futs):
             st = futs[fut]
             ms = fut.result()
@@ -83,6 +117,22 @@ def fetch_all():
                 mid = m.get("id")
                 if mid and mid not in seen:
                     seen[mid] = m
+
+    # Step 2: Fetch rbtv untuk match yang sources kosong
+    print("\n  Fetching RBTV streams (sources kosong)...")
+    empty_matches = [m for m in seen.values()
+                     if m.get("status") == "live"
+                     and not m.get("sources")]
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futs = {pool.submit(fetch_rbtv_streams, m): m for m in empty_matches}
+        for fut in as_completed(futs):
+            m = futs[fut]
+            streams = fut.result()
+            if streams:
+                m["sources"] = streams
+                print(f"  [RBTV] {m.get('title','?')} -> {len(streams)} stream")
+
     return sorted(seen.values(), key=lambda x: x.get("date") or 0)
 
 
@@ -96,7 +146,7 @@ def build_m3u(matches, out="playlist.m3u"):
 
         title = m.get("title", "?")
         cat   = m.get("category", "Other")
-        logo  = m.get("homeBadge", "")
+        logo  = m.get("homeBadge", "") or m.get("awayBadge", "")
         t     = wib_str(m.get("date"))
         mid   = m.get("id", "")
 
@@ -134,9 +184,9 @@ def build_m3u(matches, out="playlist.m3u"):
 
 def main():
     print("=== Raket TV Live Scraper ===\n")
-    print("Step 1: Fetch semua sport type...")
+    print("Step 1: Discover + Fetch semua sport...")
     matches = fetch_all()
-    print(f"Total match unik: {len(matches)}\n")
+    print(f"\nTotal match unik: {len(matches)}\n")
 
     if not matches:
         print("⚠️  Tidak ada match.")
