@@ -31,7 +31,7 @@ WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 MAX_PAGES = 20
 DELAY = 0.5
-MAX_WORKERS = 5
+MAX_WORKERS = 3
 IMPERSONATE = "chrome"
 DEBUG = False
 
@@ -308,76 +308,76 @@ def decode_video_response(resp_json):
     return urls
 
 
-# ===================== STREAM INTERCEPT =====================
+# ===================== STREAM INTERCEPT (THREADED) =====================
 
-def _intercept_all(matches):
-    """Buka semua detail page di 1 browser, intercept API response."""
-    results = {}
-    print("\n[*] Intercepting streams via Playwright...")
-    with _pw_lock:
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(
-                    headless=True,
-                    args=["--no-sandbox"],
-                    proxy=PROXY_PW,
-                )
-                ctx = browser.new_context(
-                    user_agent=HEADERS_UA,
-                    locale="id-ID",
-                    viewport={"width": 390, "height": 844},
-                    extra_http_headers={
-                        "accept-language": "id-ID,id;q=0.5",
-                    },
-                )
-                ctx.add_init_script("""
-                    Object.defineProperty(navigator, 'webdriver',
-                        {get: () => undefined});
-                    window.chrome = { runtime: {} };
-                """)
-                page = ctx.new_page()
+def _intercept_one(idx, total, match):
+    """1 thread = 1 browser instance untuk 1 match."""
+    du = match["detail_url"]
+    if not du:
+        return du, []
 
-                for i, m in enumerate(matches):
-                    du = m["detail_url"]
-                    if not du:
-                        results[du] = []
-                        continue
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=["--no-sandbox"],
+                proxy=PROXY_PW,
+            )
+            ctx = browser.new_context(
+                user_agent=HEADERS_UA,
+                locale="id-ID",
+                viewport={"width": 390, "height": 844},
+            )
+            ctx.add_init_script("""
+                Object.defineProperty(navigator, 'webdriver',
+                    {get: () => undefined});
+                window.chrome = { runtime: {} };
+            """)
+            page = ctx.new_page()
+            captured = []
 
-                    captured = []
-
-                    def on_response(resp, _c=captured):
-                        if "getMatchVideoUrl" in resp.url:
-                            try:
-                                _c.extend(decode_video_response(resp.json()))
-                            except Exception:
-                                pass
-
-                    page.on("response", on_response)
+            def on_response(resp):
+                if "getMatchVideoUrl" in resp.url:
                     try:
-                        page.goto(du, wait_until="networkidle", timeout=30000)
-                        page.wait_for_timeout(2000)
+                        captured.extend(decode_video_response(resp.json()))
                     except Exception:
                         pass
-                    page.remove_listener("response", on_response)
 
-                    results[du] = captured
-                    status = f"{len(captured)} stream" if captured else "NO stream"
-                    print(f"  [{i+1}/{len(matches)}] "
-                          f"{m['home']} vs {m['away']}: {status}")
+            page.on("response", on_response)
+            try:
+                page.goto(du, wait_until="networkidle", timeout=30000)
+                page.wait_for_timeout(2000)
+            except Exception:
+                pass
+            browser.close()
 
-                browser.close()
-        except Exception as e:
-            print(f"  [!] Intercept all: {e}")
+        status = f"{len(captured)} stream" if captured else "NO stream"
+        print(f"  [{idx}/{total}] {match['home']} vs {match['away']}: {status}")
+        return du, captured
+    except Exception as e:
+        print(f"  [{idx}/{total}] {match['home']}: [!] {e}")
+        return du, []
+
+
+def _intercept_all(matches):
+    """ThreadPool: parallel browser instances."""
+    results = {}
+    total = len(matches)
+    print(f"\n[*] Intercepting {total} matches "
+          f"({MAX_WORKERS} threads)...")
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futs = {
+            pool.submit(_intercept_one, i + 1, total, m): m
+            for i, m in enumerate(matches)
+        }
+        for f in as_completed(futs):
+            try:
+                du, urls = f.result()
+                results[du] = urls
+            except Exception as e:
+                print(f"  [!] {e}")
     return results
-
-
-# ===================== SCRAPE DETAIL =====================
-
-def extract_match_id(detail_html):
-    m = re.search(r'"id"\s*:\s*(\d+)', detail_html)
-    if m:
-        return int(m.group(1))
-    return 0
 
 
 # ===================== LISTING =====================
@@ -527,6 +527,7 @@ def main():
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
     print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
+    print(f"  Workers: {MAX_WORKERS}")
     print("  curl_cffi(chrome) + SB + Camoufox + PW")
     print("=" * 45)
 
@@ -536,7 +537,7 @@ def main():
     # 2. Ambil listing
     matches = fetch_all_matches()
 
-    # 3. Intercept semua stream via 1 browser session
+    # 3. Intercept semua stream (parallel)
     stream_map = _intercept_all(matches)
 
     # 4. Generate M3U
@@ -551,7 +552,7 @@ def main():
     print(f"     {out.stat().st_size / 1024:.1f} KB")
 
     if DEBUG:
-        print(f"\n[DEBUG] Stream map saved.")
+        print(f"\n[DEBUG] Done.")
 
 
 if __name__ == "__main__":
