@@ -33,13 +33,13 @@ MAX_PAGES = 20
 DELAY = 0.5
 MAX_WORKERS = 5
 IMPERSONATE = "chrome"
-DEBUG = True
+DEBUG = False
 
 # --- PROXY RESIDENTIAL ---
-PROXY_HOST = "198.23.243.226"
-PROXY_PORT = "6361"
-PROXY_USER = "svr000000"
-PROXY_PASS = "bhns0000"
+PROXY_HOST = "104.207.56.172"
+PROXY_PORT = "3129"
+PROXY_USER = "fz9k6u2ct9z0"
+PROXY_PASS = "bq2e2bjsa7w657l"
 PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
 PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
 PROXY_PW = {
@@ -108,17 +108,20 @@ def cm_warmup(url=None):
                 headless=True,
                 proxy=PROXY_PW,
                 geoip=True,
+                canvas_noise=False,
+                i_know_what_im_doing=True,
             ) as browser:
-                page = browser.new_page()
+                context = browser.new_context()
+                page = context.new_page()
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
 
                 for _ in range(20):
-                    cookies = browser.context.cookies()
+                    cookies = context.cookies()
                     if any(c["name"] == "cf_clearance" for c in cookies):
                         break
                     time.sleep(1)
 
-                cookies = browser.context.cookies()
+                cookies = context.cookies()
                 for c in cookies:
                     _cf_cookies[c["name"]] = c["value"]
                 if "cf_clearance" in _cf_cookies:
@@ -194,7 +197,6 @@ def inject_cookies(headers):
 
 
 def refresh_cookies(url=None):
-    """Fallback chain: SB -> Camoufox -> Playwright."""
     url = url or f"{BASE}/today"
     sb_warmup(url)
     if "cf_clearance" not in _cf_cookies:
