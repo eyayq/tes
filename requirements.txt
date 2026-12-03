@@ -8,5 +8,6 @@ websockets
 pycryptodome
 yt-dlp
 selenium
+seleniumbase
 undetected-chromedriver
 httpx
