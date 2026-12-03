@@ -13,7 +13,6 @@ UA   = ("Mozilla/5.0 (Linux; Android 10; K) "
 MAX_WORKERS = 5
 VALID_EXT   = (".m3u8", ".flv", ".mpd", ".ts", ".php")
 
-# ← Ganti dengan domain server kamu
 PROXY_M3U8 = "https://exsample.d-n-s.name/proxy.m3u8"
 PROXY_FLV  = "https://exsample.d-n-s.name/proxy.php"
 
@@ -74,6 +73,9 @@ def build_m3u(matches, out="playlist.m3u"):
     count = 0
 
     for m in matches:
+        if m.get("status") != "live":
+            continue
+
         title = m.get("title", "?")
         cat   = m.get("category", "Other")
         logo  = m.get("homeBadge", "")
@@ -91,6 +93,8 @@ def build_m3u(matches, out="playlist.m3u"):
             else:
                 purl = f"{PROXY_FLV}?id={mid}&ch={i}"
 
+            ref = f"{urlparse(url).scheme}://{urlparse(url).netloc}/"
+
             lines.append(
                 f'#EXTINF:-1,'
                 f'group-title="{cat}",'
@@ -98,6 +102,7 @@ def build_m3u(matches, out="playlist.m3u"):
                 f'tvg-name="{title}",'
                 f'{full}')
             lines.append(f"#EXTVLCOPT:http-user-agent={UA}")
+            lines.append(f"#EXTVLCOPT:http-referrer={ref}")
             lines.append(purl)
             count += 1
 
@@ -116,7 +121,7 @@ def main():
         print("⚠️  Tidak ada match.")
         return
 
-    print("Step 2: Build M3U...")
+    print("Step 2: Build M3U (hanya LIVE)...")
     build_m3u(matches)
 
 
