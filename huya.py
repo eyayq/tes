@@ -26,8 +26,8 @@ session.headers.update({
     "Origin": BASE,
 })
 session.proxies = {
-    "http":  "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
-    "https": "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129",
+    "http":  "http://svr000000:bhns0000@198.23.243.226:6361",
+    "https": "http://svr000000:bhns0000@198.23.243.226:6361",
 }
 
 
