@@ -8,9 +8,10 @@ import time
 import json
 
 BASE = "https://rakettv.win"
+API = f"{BASE}/api/sports-stream"
 WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"
-IMPERSONATE = "chrome"  # TLS fingerprint Chrome
+IMPERSONATE = "chrome"
 MAX_WORKERS = 5
 
 def get_soup(url):
@@ -18,18 +19,26 @@ def get_soup(url):
     r.raise_for_status()
     return BeautifulSoup(r.text, "html.parser")
 
-def get_json(url):
-    r = cr.get(url, impersonate=IMPERSONATE, timeout=15)
+def api_post(action, **kwargs):
+    """POST ke /api/sports-stream"""
+    body = {"action": action, **kwargs}
+    r = cr.post(
+        API,
+        json=body,
+        impersonate=IMPERSONATE,
+        timeout=15,
+        headers={
+            "Origin": BASE,
+            "Referer": BASE,
+            "Content-Type": "application/json",
+        },
+    )
     if r.status_code != 200:
         return None
     try:
         return r.json()
     except:
         return None
-
-def get_raw(url):
-    r = cr.get(url, impersonate=IMPERSONATE, timeout=15)
-    return r
 
 # ─── Scrape list match (HANYA LIVE) ───
 
@@ -55,7 +64,10 @@ def scrape_matches():
         parsed = urlparse(href)
         qs = parse_qs(parsed.query)
         sport_code = qs.get("sport", ["0"])[0]
-        date_ms = qs.get("date", [None])[0]
+        date_ms = qs.get("date", [0])[0]
+
+        # matchId = slug terakhir di path
+        match_id = parsed.path.split("/")[-1]
 
         title = a.get_text(strip=True)
         league = ""
@@ -76,130 +88,86 @@ def scrape_matches():
             "is_live": True,
             "dt_wib": dt_wib,
             "url": full_url,
+            "match_id": match_id,
             "sport_code": sport_code,
+            "date_ms": int(date_ms) if date_ms else 0,
         })
     return matches
 
-# ─── Parse halaman match ───
+# ─── Fetch stream via API ───
 
-def parse_match_page(url):
-    soup = get_soup(url)
+def fetch_match_streams(m):
+    """POST detail → socolive/stream → return (meta, streams)."""
+    match_id = m["match_id"]
+    sport = m["sport_code"]
+    date_ms = m["date_ms"]
+
+    # 1) action=detail → metadata
+    detail = api_post("detail", matchId=match_id, sportType=sport, date=date_ms)
     meta = {
-        "name": "", "sport": "", "league": "",
-        "start": None, "end": None,
-        "streams": [], "player_domain": None,
+        "name": m["title"],
+        "home": "", "away": "",
+        "home_logo": "", "away_logo": "",
+        "league": m["league"],
+        "status": "",
+        "streams": [],
+        "player_domain": None,
     }
 
-    for script in soup.find_all("script", type="application/ld+json"):
-        try:
-            data = json.loads(script.string or "")
-        except:
-            continue
-        if data.get("@type") == "SportsEvent":
-            meta["name"] = data.get("name", "")
-            meta["sport"] = data.get("sport", "")
-            meta["start"] = data.get("startDate", "")
-            meta["end"] = data.get("endDate", "")
-            se = data.get("superEvent", {})
-            meta["league"] = se.get("name", "") if isinstance(se, dict) else ""
+    if detail and "match" in detail:
+        mt = detail["match"]
+        meta["home"] = mt.get("homeName", "")
+        meta["away"] = mt.get("awayName", "")
+        meta["home_logo"] = mt.get("homeBadge", "")
+        meta["away_logo"] = mt.get("awayBadge", "")
+        meta["status"] = mt.get("status", "")
+        title = mt.get("title", "")
+        if title:
+            meta["name"] = title.replace("Tường thuật: ", "").replace(" - ", " vs ")
 
-    if not meta["name"]:
-        h1 = soup.find("h1")
-        if h1:
-            meta["name"] = h1.get_text(strip=True).replace(" live stream", "")
+    # 2) action=socolive (football) atau action=stream (generic)
+    streams = []
 
-    match_id = urlparse(url).path.split("/")[-1]
-    meta["streams"], meta["player_domain"] = try_get_streams(match_id, url)
+    if sport in ("0", "1"):
+        # Football: coba socolive dulu
+        if meta["home"] and meta["away"]:
+            soco = api_post(
+                "socolive",
+                home=meta["home"],
+                away=meta["away"],
+                date=date_ms,
+            )
+            if soco and "streams" in soco:
+                for s in soco["streams"]:
+                    u = s.get("url", "")
+                    if u.startswith("http"):
+                        streams.append(u)
+
+    # Fallback / non-football: action=stream
+    if not streams:
+        st = api_post(
+            "stream",
+            streamUrl="",
+            matchId=match_id,
+            sportType=sport,
+            streamId=match_id,
+        )
+        if st:
+            u = st.get("proxiedUrl", "") or st.get("originalUrl", "")
+            if u.startswith("http"):
+                streams.append(u)
+
+    if streams:
+        meta["player_domain"] = urlparse(streams[0]).netloc
+
+    meta["streams"] = streams
     return meta
 
-def try_get_streams(match_id, page_url):
-    # Banyak pola API yang dicoba
-    api_patterns = [
-        f"{BASE}/api/match/{match_id}",
-        f"{BASE}/api/matches/{match_id}",
-        f"{BASE}/api/sports/{match_id}",
-        f"{BASE}/api/stream/{match_id}",
-        f"{BASE}/api/v1/match/{match_id}",
-        f"{BASE}/api/v1/matches/{match_id}",
-        f"{BASE}/api/live/{match_id}",
-        f"{BASE}/api/channels/{match_id}",
-        f"{BASE}/api/streams/{match_id}",
-        f"{BASE}/api/player/{match_id}",
-        f"{BASE}/api/source/{match_id}",
-        f"{BASE}/api/sources/{match_id}",
-        f"{BASE}/api/match/{match_id}/streams",
-        f"{BASE}/api/match/{match_id}/channels",
-        f"{BASE}/api/match/{match_id}/sources",
-    ]
-
-    for api_url in api_patterns:
-        data = get_json(api_url)
-        if not data:
-            continue
-        streams = extract_streams_from_json(data)
-        if streams:
-            pd = urlparse(streams[0]).netloc
-            print(f"    [API OK] {api_url}")
-            return streams, pd
-
-    # Fallback: scrape HTML (iframe/script)
-    soup = get_soup(page_url)
-    streams = []
-    pd = None
-    for iframe in soup.find_all("iframe"):
-        src = iframe.get("src", "")
-        if src.startswith("http"):
-            streams.append(src)
-            d = urlparse(src).netloc
-            if d != urlparse(BASE).netloc:
-                pd = d
-    for script in soup.find_all("script"):
-        txt = script.string or script.get_text() or ""
-        for m in re.findall(
-            r'["\']((?:https?://)[^"\']+\.(?:m3u8|flv|mpd)[^"\']*)["\']', txt
-        ):
-            if m not in streams:
-                streams.append(m)
-                d = urlparse(m).netloc
-                if d != urlparse(BASE).netloc:
-                    pd = d
-    return streams, pd
-
-def extract_streams_from_json(data):
-    """Cari URL stream dari berbagai format JSON."""
-    streams = []
-    if not isinstance(data, dict):
-        return streams
-
-    # Langsung di root
-    for key in ("sources", "streams", "channels", "data", "result"):
-        arr = data.get(key)
-        if isinstance(arr, list):
-            for s in arr:
-                u = ""
-                if isinstance(s, dict):
-                    u = (s.get("source") or s.get("url") or
-                         s.get("stream") or s.get("file") or "")
-                elif isinstance(s, str):
-                    u = s
-                if u.startswith("http"):
-                    streams.append(u)
-        elif isinstance(arr, str) and arr.startswith("http"):
-            streams.append(arr)
-
-    # Nested: data.sources, data.data.sources, dll
-    for v in data.values():
-        if isinstance(v, dict):
-            sub = extract_streams_from_json(v)
-            streams.extend(sub)
-
-    return streams
-
-# ─── Process per match ───
+# ─── Process per match (thread-safe) ───
 
 def process_match(m):
     try:
-        meta = parse_match_page(m["url"])
+        meta = fetch_match_streams(m)
         return m, meta
     except Exception as e:
         print(f"  [WARN] {m['title']}: {e}")
@@ -231,24 +199,13 @@ def build_m3u(all_matches, out="playlist.m3u"):
         if not meta:
             continue
 
-        name = meta["name"] or m["title"]
-        league = meta["league"] or m["league"]
-        sport = meta["sport"] or m["sport_code"]
-
-        if meta["start"]:
-            try:
-                dt_wib = datetime.fromisoformat(
-                    meta["start"].replace("Z", "+00:00")
-                ).astimezone(WIB)
-            except:
-                dt_wib = m["dt_wib"]
-        else:
-            dt_wib = m["dt_wib"]
-        t_str = dt_wib.strftime("%d-%m %H:%M")
+        name = meta["name"]
+        league = meta["league"]
+        logo = meta["home_logo"] or meta["away_logo"] or f"{BASE}/logo.png"
+        t_str = m["dt_wib"].strftime("%d-%m %H:%M")
 
         base_title = f"🔴 LIVE - {name} [{league}] ({t_str} WIB)"
-        group = f"{sport} - {league}" if league else sport
-        logo = f"{BASE}/logo.png"
+        group = f"{m['sport_code']} - {league}" if league else str(m["sport_code"])
         referrer = (
             f"https://{meta['player_domain']}/"
             if meta["player_domain"] else m["url"]
