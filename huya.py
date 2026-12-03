@@ -9,7 +9,6 @@ import json
 
 BASE = "https://rakettv.win"
 WIB = timezone(timedelta(hours=7))
-UTC = timezone.utc
 UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"
 HEADERS = {
     "User-Agent": UA,
@@ -17,20 +16,6 @@ HEADERS = {
     "Accept-Language": "id-ID,id;q=0.5",
 }
 MAX_WORKERS = 5
-
-SPORT_MAP = {
-    "0": "Sepak Bola",
-    "1": "Sepak Bola",
-    "2": "Basket",
-    "so-volleyball": "Bola Voli",
-    "so-baseball": "Baseball",
-    "so-golf": "Golf",
-    "so-tennis": "Tennis",
-    "so-f1": "Formula 1",
-    "so-motogp": "MotoGP",
-    "so-ufc": "UFC",
-    "so-other": "Lainnya",
-}
 
 def get_soup(url):
     r = requests.get(url, headers=HEADERS, timeout=30)
@@ -42,19 +27,11 @@ def get_json(url):
     r.raise_for_status()
     return r.json()
 
-def ts_to_wib(ms_ts):
-    """Unix ms → datetime WIB"""
-    try:
-        return datetime.fromtimestamp(ms_ts / 1000, tz=WIB)
-    except:
-        return datetime.now(WIB)
+# ─── Scrape list match dari /sports ───
 
 def scrape_matches():
-    """Scrape halaman /sports → semua match dari prerender."""
     soup = get_soup(f"{BASE}/sports")
     matches = []
-
-    # Ambil semua <li><a> di section "Live and upcoming matches"
     section = soup.select_one("section")
     if not section:
         return matches
@@ -64,176 +41,203 @@ def scrape_matches():
         if not href or "/sports/" not in href:
             continue
 
-        # Parse query params
         parsed = urlparse(href)
         qs = parse_qs(parsed.query)
         sport_code = qs.get("sport", ["0"])[0]
         date_ms = qs.get("date", [None])[0]
 
-        # Title dari teks link
         text = li.get_text(strip=True)
-        # Format: "Liverpool vs Sunderland" — "Tường thuật · Live now"
         parts = text.split(" — ")
         title = parts[0].strip()
         status = parts[1].strip() if len(parts) > 1 else ""
-
         is_live = "live now" in status.lower()
 
-        # Date
-        if date_ms:
-            dt_wib = ts_to_wib(int(date_ms))
-        else:
-            dt_wib = datetime.now(WIB)
-
-        # League dari teks (bagian setelah " — " jika ada)
         league = ""
         if "·" in status:
             league = status.split("·")[-1].strip()
 
-        full_url = urljoin(BASE, href)
-        category = SPORT_MAP.get(sport_code, sport_code)
+        if date_ms:
+            dt_wib = datetime.fromtimestamp(int(date_ms) / 1000, tz=WIB)
+        else:
+            dt_wib = datetime.now(WIB)
 
+        full_url = urljoin(BASE, href)
         matches.append({
             "title": title,
             "league": league,
             "is_live": is_live,
             "dt_wib": dt_wib,
             "url": full_url,
-            "category": category,
             "sport_code": sport_code,
         })
-
     return matches
 
-def extract_match_id(url):
-    """Ambil ID match dari URL untuk API call."""
-    path = urlparse(url).path
-    # Pattern: /sports/soco-133277, /sports/rbtvm-2293469-13,
-    # /sports/cola-...-6975lsn92m5igk2
-    # Ambil slug terakhir
-    slug = path.split("/")[-1]
-    return slug
+# ─── Parse JSON-LD dari halaman match ───
 
-def try_fetch_stream_api(match_id, sport_code):
-    """Coba beberapa pola API untuk stream data."""
+def parse_match_page(url):
+    """Ambil metadata dari JSON-LD + coba ambil stream."""
+    soup = get_soup(url)
+    meta = {
+        "name": "", "sport": "", "league": "",
+        "start": None, "end": None, "streams": [],
+        "player_domain": None,
+    }
+
+    # 1) JSON-LD → SportsEvent
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except:
+            continue
+        if data.get("@type") == "SportsEvent":
+            meta["name"] = data.get("name", "")
+            meta["sport"] = data.get("sport", "")
+            meta["start"] = data.get("startDate", "")
+            meta["end"] = data.get("endDate", "")
+            se = data.get("superEvent", {})
+            meta["league"] = se.get("name", "") if isinstance(se, dict) else ""
+
+    # 2) H1 fallback
+    if not meta["name"]:
+        h1 = soup.find("h1")
+        if h1:
+            meta["name"] = h1.get_text(strip=True).replace(" live stream", "")
+
+    # 3) Coba ambil stream dari API
+    match_id = urlparse(url).path.split("/")[-1]
+    meta["streams"], meta["player_domain"] = try_get_streams(match_id, url)
+
+    return meta
+
+def try_get_streams(match_id, page_url):
+    """Coba beberapa endpoint API untuk stream data."""
     api_patterns = [
         f"{BASE}/api/match/{match_id}",
+        f"{BASE}/api/matches/{match_id}",
         f"{BASE}/api/sports/{match_id}",
         f"{BASE}/api/stream/{match_id}",
+        f"{BASE}/api/v1/match/{match_id}",
         f"{BASE}/api/v1/matches/{match_id}",
-        f"https://streamdata.apk150.pro/streamdata/{match_id}.json",
+        f"{BASE}/api/live/{match_id}",
+        f"{BASE}/api/channels/{match_id}",
     ]
     for api_url in api_patterns:
         try:
-            data = get_json(api_url)
-            if isinstance(data, dict) and ("sources" in data or "streams" in data):
-                return data
+            r = requests.get(api_url, headers=HEADERS, timeout=10)
+            if r.status_code == 200:
+                data = r.json()
+                streams = []
+                # Coba berbagai format response
+                for key in ("sources", "streams", "channels", "data"):
+                    arr = data.get(key, [])
+                    if isinstance(arr, list):
+                        for s in arr:
+                            if isinstance(s, dict):
+                                u = s.get("source") or s.get("url") or s.get("stream") or ""
+                            else:
+                                u = str(s)
+                            if u.startswith("http"):
+                                streams.append(u)
+                    elif isinstance(arr, str) and arr.startswith("http"):
+                        streams.append(arr)
+                if streams:
+                    pd = urlparse(streams[0]).netloc
+                    print(f"    [API OK] {api_url}")
+                    return streams, pd
         except:
             continue
-    return None
 
-def scrape_match_page(url):
-    """Scrape halaman match untuk iframe/script stream."""
-    soup = get_soup(url)
+    # Fallback: scrape iframe/script di halaman
+    soup = get_soup(page_url)
     streams = []
-    player_domain = None
-
-    # 1) Iframe
+    pd = None
     for iframe in soup.find_all("iframe"):
         src = iframe.get("src", "")
-        if src and src.startswith("http"):
+        if src.startswith("http"):
             streams.append(src)
             d = urlparse(src).netloc
-            if d and d != urlparse(BASE).netloc:
-                player_domain = d
-
-    # 2) Script - cari URL stream
+            if d != urlparse(BASE).netloc:
+                pd = d
     for script in soup.find_all("script"):
         txt = script.string or script.get_text() or ""
-        for pat in [
-            r'["\']?(?:url|src|file|source|stream|video|hls|dash|flv)["\']?\s*[:=]\s*["\']([^"\']+\.(?:m3u8|flv|mpd|ts|php)[^"\']*)["\']',
-            r'["\']((?:https?://)[^"\']+\.(?:m3u8|flv|mpd|ts|php)[^"\']*)["\']',
-        ]:
-            for m in re.findall(pat, txt, re.I):
-                full = urljoin(url, m.strip())
-                if full not in streams:
-                    streams.append(full)
-                d = urlparse(full).netloc
-                if d and d != urlparse(BASE).netloc:
-                    player_domain = d
+        for m in re.findall(
+            r'["\']((?:https?://)[^"\']+\.(?:m3u8|flv|mpd)[^"\']*)["\']', txt
+        ):
+            if m not in streams:
+                streams.append(m)
+                d = urlparse(m).netloc
+                if d != urlparse(BASE).netloc:
+                    pd = d
+    return streams, pd
 
-    # 3) JSON-LD atau data attribute
-    for el in soup.find_all(attrs={"data-src": True}):
-        src = el["data-src"]
-        if src.startswith("http") and src not in streams:
-            streams.append(src)
-
-    return streams, player_domain
+# ─── Process per match (thread-safe) ───
 
 def process_match(m):
-    """Thread-safe: fetch stream untuk 1 match."""
     try:
-        match_id = extract_match_id(m["url"])
-
-        # 1) Coba API
-        data = try_fetch_stream_api(match_id, m["sport_code"])
-        if data:
-            streams = []
-            for s in data.get("sources", data.get("streams", [])):
-                url = s.get("source", s.get("url", "")) if isinstance(s, dict) else s
-                if url.startswith("http"):
-                    streams.append(url)
-            if streams:
-                pd = urlparse(streams[0]).netloc
-                return m, streams, pd
-
-        # 2) Fallback: scrape halaman match
-        streams, pd = scrape_match_page(m["url"])
-        return m, streams, pd
+        meta = parse_match_page(m["url"])
+        return m, meta
     except Exception as e:
         print(f"  [WARN] {m['title']}: {e}")
-        return m, [], None
+        return m, None
+
+# ─── Build M3U ───
 
 def build_m3u(all_matches, out="playlist.m3u"):
     all_matches.sort(key=lambda m: m["dt_wib"])
     lines = ["#EXTM3U"]
-    total_streams = 0
+    total = 0
 
     results = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {pool.submit(process_match, m): m for m in all_matches}
         for fut in as_completed(futures):
-            m, streams, pd = fut.result()
-            results.append((m, streams, pd))
+            m, meta = fut.result()
+            results.append((m, meta))
 
     results.sort(key=lambda x: x[0]["dt_wib"])
 
-    for m, streams, player_domain in results:
-        dt_wib = m["dt_wib"]
+    for m, meta in results:
+        if not meta:
+            continue
+
+        name = meta["name"] or m["title"]
+        league = meta["league"] or m["league"]
+        sport = meta["sport"] or m["sport_code"]
+
+        # Date: dari JSON-LD startDate (ISO) atau dari list
+        if meta["start"]:
+            try:
+                dt_wib = datetime.fromisoformat(
+                    meta["start"].replace("Z", "+00:00")
+                ).astimezone(WIB)
+            except:
+                dt_wib = m["dt_wib"]
+        else:
+            dt_wib = m["dt_wib"]
         t_str = dt_wib.strftime("%d-%m %H:%M")
 
         prefix = "🔴 LIVE - " if m["is_live"] else ""
-        base_title = f"{prefix}{m['title']} [{m['league']}] ({t_str} WIB)"
-        name = m["title"]
-        group = f"{m['category']} - {m['league']}" if m["league"] else m["category"]
+        base_title = f"{prefix}{name} [{league}] ({t_str} WIB)"
+        group = f"{sport} - {league}" if league else sport
         logo = f"{BASE}/logo.png"
-        referrer = f"https://{player_domain}/" if player_domain else m["url"]
+        referrer = (
+            f"https://{meta['player_domain']}/"
+            if meta["player_domain"] else m["url"]
+        )
 
-        if streams:
-            for i, stream_url in enumerate(streams):
-                label = f" [CH{i+1}]" if len(streams) > 1 else ""
-                title = f"{base_title}{label}"
+        if meta["streams"]:
+            for i, su in enumerate(meta["streams"]):
+                label = f" [CH{i+1}]" if len(meta["streams"]) > 1 else ""
                 lines.append(
                     f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
-                    f'tvg-logo="{logo}" group-title="{group}",{title}'
+                    f'tvg-logo="{logo}" group-title="{group}",{base_title}{label}'
                 )
                 lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
                 lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
-                lines.append(stream_url)
-                total_streams += 1
-            print(f"  [OK] {m['title']} -> {len(streams)} stream")
+                lines.append(su)
+                total += 1
+            print(f"  [OK] {name} -> {len(meta['streams'])} stream")
         else:
-            # Belum live, pakai URL halaman sebagai placeholder
             lines.append(
                 f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
                 f'tvg-logo="{logo}" group-title="{group}",{base_title}'
@@ -241,12 +245,12 @@ def build_m3u(all_matches, out="playlist.m3u"):
             lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
             lines.append(f'#EXTVLCOPT:http-referrer={m["url"]}')
             lines.append(m["url"])
-            total_streams += 1
-            print(f"  [SCHEDULE] {m['title']}")
+            total += 1
+            print(f"  [SCHEDULE] {name}")
 
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"\nSelesai: {total_streams} entry -> {out}")
+    print(f"\nSelesai: {total} entry -> {out}")
 
 def main():
     print("Scrape rakettv.win/sports ...")
