@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 M3U Generator - thuckhuyatv1.com
-+ curl_cffi + SeleniumBase UC fallback + ThreadPool + Video API
-+ DEBUG mode: simpan HTML detail untuk analisis
++ curl_cffi + SeleniumBase UC fallback + Residential Proxy + ThreadPool
 """
 
 import re
@@ -16,6 +15,7 @@ from urllib.parse import urlparse
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+import seleniumbase
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
 from seleniumbase import Driver
@@ -30,6 +30,16 @@ DELAY = 0.5
 MAX_WORKERS = 5
 IMPERSONATE = "chrome120"
 DEBUG = True
+
+# --- PROXY RESIDENTIAL ---
+PROXY_HOST = "198.23.243.226"
+PROXY_PORT = "6361"
+PROXY_USER = "svr000000"
+PROXY_PASS = "bhns0000"
+PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
+PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
+# SeleniumBase proxy format
+seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
 HEADERS = {
     "user-agent": (
@@ -65,22 +75,20 @@ HEADERS_API = {
 # ===================== SESSIONS =====================
 _session = cffi_requests.Session()
 _sb_lock = threading.Lock()
-_cf_cookies = {}  # cache cookie cf_clearance
+_cf_cookies = {}
 
 
 # ===================== SELENIUMBASE WARMUP =====================
 
 def sb_warmup(url=None):
-    """Jalankan SeleniumBase UC mode sekali untuk ambil cf_clearance."""
     global _cf_cookies
     url = url or f"{BASE}/today"
     with _sb_lock:
-        print("[*] SeleniumBase UC warmup...")
+        print("[*] SeleniumBase UC warmup (proxy)...")
         driver = Driver(uc=True)
         try:
             driver.uc_open_with_reconnect(url, 4)
-            # Tunggu challenge selesai
-            for _ in range(10):
+            for _ in range(15):
                 cookies = driver.get_cookies()
                 if any(c["name"] == "cf_clearance" for c in cookies):
                     break
@@ -91,7 +99,7 @@ def sb_warmup(url=None):
             if "cf_clearance" in _cf_cookies:
                 print("[i] cf_clearance acquired")
             else:
-                print("[!] cf_clearance NOT found (mungkin tidak ada challenge)")
+                print("[!] cf_clearance NOT found")
         except Exception as e:
             print(f"[!] SeleniumBase: {e}")
         finally:
@@ -100,14 +108,12 @@ def sb_warmup(url=None):
 
 
 def get_cookies_header():
-    """Buat header Cookie dari cached cf_clearance."""
     if not _cf_cookies:
         return ""
     return "; ".join(f"{k}={v}" for k, v in _cf_cookies.items())
 
 
 def inject_cookies(headers):
-    """Inject cf cookie ke dict headers."""
     cookie_str = get_cookies_header()
     if cookie_str:
         h = dict(headers)
@@ -172,7 +178,9 @@ def fetch_page(url, headers=None, retries=3):
         try:
             r = _session.get(
                 url, headers=h,
-                impersonate=IMPERSONATE, timeout=30
+                impersonate=IMPERSONATE,
+                proxies=PROXIES,
+                timeout=30
             )
             if r.status_code == 200:
                 return r.text
@@ -186,7 +194,7 @@ def fetch_page(url, headers=None, retries=3):
                 continue
             else:
                 return ""
-        except Exception:
+        except Exception as e:
             if attempt < retries - 1:
                 time.sleep(2 * (attempt + 1))
             else:
@@ -259,7 +267,9 @@ def fetch_stream_via_api(match_id, detail_html):
     try:
         r = _session.get(
             url, headers=h,
-            impersonate=IMPERSONATE, timeout=30
+            impersonate=IMPERSONATE,
+            proxies=PROXIES,
+            timeout=30
         )
         if r.status_code == 200:
             resp = r.json()
@@ -273,7 +283,9 @@ def fetch_stream_via_api(match_id, detail_html):
             h = inject_cookies(HEADERS_API)
             r = _session.get(
                 url, headers=h,
-                impersonate=IMPERSONATE, timeout=30
+                impersonate=IMPERSONATE,
+                proxies=PROXIES,
+                timeout=30
             )
             if r.status_code == 200:
                 resp = r.json()
@@ -481,10 +493,10 @@ def main():
     global total_matches
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
-    print("  curl_cffi + SeleniumBase UC fallback")
+    print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
+    print("  curl_cffi + SeleniumBase UC")
     print("=" * 45)
 
-    # Warmup: ambil cf_clearance via SeleniumBase
     sb_warmup()
 
     matches = fetch_all_matches()
@@ -511,7 +523,6 @@ def main():
 
     if DEBUG:
         print(f"\n[DEBUG] File di /tmp/debug_*.html")
-        print("        Share isi file debug untuk lanjut.")
 
 
 if __name__ == "__main__":
