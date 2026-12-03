@@ -20,7 +20,6 @@ def get_soup(url):
     return BeautifulSoup(r.text, "html.parser")
 
 def api_post(action, **kwargs):
-    """POST ke /api/sports-stream"""
     body = {"action": action, **kwargs}
     r = cr.post(
         API,
@@ -40,16 +39,24 @@ def api_post(action, **kwargs):
     except:
         return None
 
-# ─── Scrape list match (HANYA LIVE) ───
-
 def scrape_matches():
-    soup = get_soup(f"{BASE}/sports")
-    matches = []
+    r = cr.get(f"{BASE}/sports", impersonate=IMPERSONATE, timeout=30)
+    print(f"  [DEBUG] Status: {r.status_code}, Length: {len(r.text)}")
+
+    soup = BeautifulSoup(r.text, "html.parser")
     section = soup.select_one("section")
     if not section:
-        return matches
+        print("  [DEBUG] Tidak ada <section>, coba semua <li>")
+        all_li = soup.select("li")
+    else:
+        all_li = section.select("li")
 
-    for li in section.select("li"):
+    print(f"  [DEBUG] Total <li>: {len(all_li)}")
+    for i, li in enumerate(all_li[:3]):
+        print(f"  [DEBUG] li[{i}]: {li.get_text(' ', strip=True)[:80]}")
+
+    matches = []
+    for li in all_li:
         a = li.select_one("a")
         if not a:
             continue
@@ -58,22 +65,20 @@ def scrape_matches():
             continue
 
         li_text = li.get_text(" ", strip=True)
-        if "live now" not in li_text.lower():
+        if "live" not in li_text.lower():
             continue
 
         parsed = urlparse(href)
         qs = parse_qs(parsed.query)
         sport_code = qs.get("sport", ["0"])[0]
         date_ms = qs.get("date", [0])[0]
-
-        # matchId = slug terakhir di path
         match_id = parsed.path.split("/")[-1]
 
         title = a.get_text(strip=True)
         league = ""
         if "·" in li_text:
             league = li_text.split("·")[-1].strip()
-            if "live now" in league.lower():
+            if "live" in league.lower():
                 league = ""
 
         if date_ms:
@@ -94,64 +99,46 @@ def scrape_matches():
         })
     return matches
 
-# ─── Fetch stream via API ───
-
 def fetch_match_streams(m):
-    """POST detail → socolive/stream → return (meta, streams)."""
     match_id = m["match_id"]
     sport = m["sport_code"]
     date_ms = m["date_ms"]
 
-    # 1) action=detail → metadata
-    detail = api_post("detail", matchId=match_id, sportType=sport, date=date_ms)
     meta = {
         "name": m["title"],
         "home": "", "away": "",
         "home_logo": "", "away_logo": "",
         "league": m["league"],
-        "status": "",
         "streams": [],
         "player_domain": None,
     }
 
+    # 1) detail
+    detail = api_post("detail", matchId=match_id, sportType=sport, date=date_ms)
     if detail and "match" in detail:
         mt = detail["match"]
         meta["home"] = mt.get("homeName", "")
         meta["away"] = mt.get("awayName", "")
         meta["home_logo"] = mt.get("homeBadge", "")
         meta["away_logo"] = mt.get("awayBadge", "")
-        meta["status"] = mt.get("status", "")
         title = mt.get("title", "")
         if title:
             meta["name"] = title.replace("Tường thuật: ", "").replace(" - ", " vs ")
 
-    # 2) action=socolive (football) atau action=stream (generic)
+    # 2) socolive (football)
     streams = []
+    if sport in ("0", "1") and meta["home"] and meta["away"]:
+        soco = api_post("socolive", home=meta["home"], away=meta["away"], date=date_ms)
+        if soco and "streams" in soco:
+            for s in soco["streams"]:
+                u = s.get("url", "")
+                if u.startswith("http"):
+                    streams.append(u)
 
-    if sport in ("0", "1"):
-        # Football: coba socolive dulu
-        if meta["home"] and meta["away"]:
-            soco = api_post(
-                "socolive",
-                home=meta["home"],
-                away=meta["away"],
-                date=date_ms,
-            )
-            if soco and "streams" in soco:
-                for s in soco["streams"]:
-                    u = s.get("url", "")
-                    if u.startswith("http"):
-                        streams.append(u)
-
-    # Fallback / non-football: action=stream
+    # 3) fallback: action=stream
     if not streams:
-        st = api_post(
-            "stream",
-            streamUrl="",
-            matchId=match_id,
-            sportType=sport,
-            streamId=match_id,
-        )
+        st = api_post("stream", streamUrl="", matchId=match_id,
+                      sportType=sport, streamId=match_id)
         if st:
             u = st.get("proxiedUrl", "") or st.get("originalUrl", "")
             if u.startswith("http"):
@@ -159,11 +146,8 @@ def fetch_match_streams(m):
 
     if streams:
         meta["player_domain"] = urlparse(streams[0]).netloc
-
     meta["streams"] = streams
     return meta
-
-# ─── Process per match (thread-safe) ───
 
 def process_match(m):
     try:
@@ -172,8 +156,6 @@ def process_match(m):
     except Exception as e:
         print(f"  [WARN] {m['title']}: {e}")
         return m, None
-
-# ─── Build M3U ───
 
 def build_m3u(all_matches, out="playlist.m3u"):
     all_matches.sort(key=lambda m: m["dt_wib"])
