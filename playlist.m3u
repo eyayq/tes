@@ -1,523 +1,137 @@
 #EXTM3U
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/73862204b9da129f3eb0c3ce44507267.png",tvg-name="Detroit Pistons vs Memphis Grizzlies",Detroit Pistons vs Memphis Grizzlies [07:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4560367079316246336&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/71039e1dd99a79db5a3afadf0b013f27.png",tvg-name="Philadelphia 76ers vs Denver Nuggets",Philadelphia 76ers vs Denver Nuggets [07:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2362610461159444288&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/12401ee1926071ade3664a0669eccc77.png",tvg-name="Bahia vs Atlético Mineiro",Bahia vs Atlético Mineiro [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8793489710997030472&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/12401ee1926071ade3664a0669eccc77.png",tvg-name="Bahia vs Atlético Mineiro",Bahia vs Atlético Mineiro [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8793489710997030472&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/ad67b9b2759925c63343461f0af43685.png",tvg-name="Grêmio vs Mirassol",Grêmio vs Mirassol [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7208222642162615880&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/ad67b9b2759925c63343461f0af43685.png",tvg-name="Grêmio vs Mirassol",Grêmio vs Mirassol [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7208222642162615880&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/7ede1b491c50a8267d3bb22c325d5caf.png",tvg-name="Vasco da Gama Saf vs Vitória",Vasco da Gama Saf vs Vitória [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7109143450360464968&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/7ede1b491c50a8267d3bb22c325d5caf.png",tvg-name="Vasco da Gama Saf vs Vitória",Vasco da Gama Saf vs Vitória [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7109143450360464968&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/b02ee3965c8bbc370f3b7a358de4db57.png",tvg-name="Athletico Paranaense vs São Paulo",Athletico Paranaense vs São Paulo [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6336776114266424904&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/b02ee3965c8bbc370f3b7a358de4db57.png",tvg-name="Athletico Paranaense vs São Paulo",Athletico Paranaense vs São Paulo [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6336776114266424904&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/65e4f5c159c761806c99eb4422e92c5d.png",tvg-name="Remo vs Corinthians",Remo vs Corinthians [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6316509915943257672&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/65e4f5c159c761806c99eb4422e92c5d.png",tvg-name="Remo vs Corinthians",Remo vs Corinthians [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6316509915943257672&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/e8c273da1bb86e574a559aded5ae252b.png",tvg-name="Cruzeiro vs Internacional",Cruzeiro vs Internacional [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=623959986946859496&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/e8c273da1bb86e574a559aded5ae252b.png",tvg-name="Cruzeiro vs Internacional",Cruzeiro vs Internacional [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=623959986946859496&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/8993c42aeeb469677a1dc3477dccf2e7.png",tvg-name="Santos vs Botafogo",Santos vs Botafogo [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4515070064995059272&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/8993c42aeeb469677a1dc3477dccf2e7.png",tvg-name="Santos vs Botafogo",Santos vs Botafogo [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4515070064995059272&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/8993c42aeeb469677a1dc3477dccf2e7.png",tvg-name="Santos vs Botafogo",Santos vs Botafogo [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4515070064995059272&ch=2
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2025/06/01/8489ef859c7f8ea757bf1ee97267633b.jpg",tvg-name="Palmeiras vs Coritiba SAF",Palmeiras vs Coritiba SAF [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4001659707474731496&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2025/06/01/8489ef859c7f8ea757bf1ee97267633b.jpg",tvg-name="Palmeiras vs Coritiba SAF",Palmeiras vs Coritiba SAF [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4001659707474731496&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2025/06/01/8489ef859c7f8ea757bf1ee97267633b.jpg",tvg-name="Palmeiras vs Coritiba SAF",Palmeiras vs Coritiba SAF [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=4001659707474731496&ch=2
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/8caba52c5c4de247cf8e71f42d29d5f3.png",tvg-name="Bragantino vs Fluminense",Bragantino vs Fluminense [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=3290090966350284360&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2026/11/20/8caba52c5c4de247cf8e71f42d29d5f3.png",tvg-name="Bragantino vs Fluminense",Bragantino vs Fluminense [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=3290090966350284360&ch=1
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2025/06/02/7710875d988cfeea21dc821b2b793c74.jpg",tvg-name="Flamengo vs Chapecoense SC",Flamengo vs Chapecoense SC [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2956824593924776424&ch=0
-#EXTINF:-1,group-title="Brazilian Championship A Series",tvg-logo="https://pbcdn.aoneroom.com/image/2025/06/02/7710875d988cfeea21dc821b2b793c74.jpg",tvg-name="Flamengo vs Chapecoense SC",Flamengo vs Chapecoense SC [07:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2956824593924776424&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/84c4324b48c1d50dea3ab723091953ab.png",tvg-name="New Orleans Pelicans vs LA Lakers",New Orleans Pelicans vs LA Lakers [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8703678736497102656&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/84c4324b48c1d50dea3ab723091953ab.png",tvg-name="New Orleans Pelicans vs LA Lakers",New Orleans Pelicans vs LA Lakers [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8703678736497102656&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/f0ae3f3e5d9ef92f86241d743568dfc4.png",tvg-name="Atlanta Hawks vs Indiana Pacers",Atlanta Hawks vs Indiana Pacers [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7838987608041967424&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/f0ae3f3e5d9ef92f86241d743568dfc4.png",tvg-name="Atlanta Hawks vs Indiana Pacers",Atlanta Hawks vs Indiana Pacers [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7838987608041967424&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/d0225ddcfc56f6f0495c75999f926791.png",tvg-name="Dallas Mavericks vs Orlando Magic",Dallas Mavericks vs Orlando Magic [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=5244914222676561728&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/d0225ddcfc56f6f0495c75999f926791.png",tvg-name="Dallas Mavericks vs Orlando Magic",Dallas Mavericks vs Orlando Magic [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=5244914222676561728&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/0f47dc29d66f0a972c471136796d4de6.png",tvg-name="Oklahoma City Thunder vs Brooklyn Nets",Oklahoma City Thunder vs Brooklyn Nets [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2650840837311156032&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/0f47dc29d66f0a972c471136796d4de6.png",tvg-name="Oklahoma City Thunder vs Brooklyn Nets",Oklahoma City Thunder vs Brooklyn Nets [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2650840837311156032&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/21f846d5a25092040aad3d584f32e717.png",tvg-name="Milwaukee Bucks vs New York Knicks",Milwaukee Bucks vs New York Knicks [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=1786149708856020800&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/21f846d5a25092040aad3d584f32e717.png",tvg-name="Milwaukee Bucks vs New York Knicks",Milwaukee Bucks vs New York Knicks [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=1786149708856020800&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/89d52b42a811a372d02825417157f0c4.png",tvg-name="San Antonio Spurs vs Toronto Raptors",San Antonio Spurs vs Toronto Raptors [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=1353804144628453184&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/89d52b42a811a372d02825417157f0c4.png",tvg-name="San Antonio Spurs vs Toronto Raptors",San Antonio Spurs vs Toronto Raptors [08:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=1353804144628453184&ch=1
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/14411b4c431bf2e2d3ae130d20d8fb86.png",tvg-name="Phoenix Suns vs Sacramento Kings",Phoenix Suns vs Sacramento Kings [09:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6109605351131696960&ch=0
-#EXTINF:-1,group-title="NBA",tvg-logo="https://pbcdn.aoneroom.com/image/2026/04/29/14411b4c431bf2e2d3ae130d20d8fb86.png",tvg-name="Phoenix Suns vs Sacramento Kings",Phoenix Suns vs Sacramento Kings [09:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6109605351131696960&ch=1
 #EXTINF:-1,group-title="NBL",tvg-logo="https://sta.vnres.co/file/common/20261201/932688195bd44129db80c22f3776c72e.png",tvg-name="NBL: Brisbane Bullets vs Perth",NBL: Brisbane Bullets vs Perth [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=soco-356042&ch=2
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912115&ch=2
 #EXTINF:-1,group-title="NBL",tvg-logo="https://sta.vnres.co/file/common/20261201/932688195bd44129db80c22f3776c72e.png",tvg-name="NBL: Brisbane Bullets vs Perth",NBL: Brisbane Bullets vs Perth [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=soco-356042&ch=3
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912115&ch=3
 #EXTINF:-1,group-title="NBL",tvg-logo="https://sta.vnres.co/file/common/20261201/932688195bd44129db80c22f3776c72e.png",tvg-name="NBL: Brisbane Bullets vs Perth",NBL: Brisbane Bullets vs Perth [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=soco-356042&ch=4
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-9912115&ch=4
 #EXTINF:-1,group-title="NBL",tvg-logo="https://sta.vnres.co/file/common/20261201/932688195bd44129db80c22f3776c72e.png",tvg-name="NBL: Brisbane Bullets vs Perth",NBL: Brisbane Bullets vs Perth [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=soco-356042&ch=5
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912115&ch=5
 #EXTINF:-1,group-title="MYA D1",tvg-logo="https://sta.vnres.co/file/common/20261129/3165e303b34dcad3d8669580ba14fbe5.png",tvg-name="MYA D1: ISPE FC vs Shan United",MYA D1: ISPE FC vs Shan United [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=soco-485739&ch=2
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912144&ch=2
 #EXTINF:-1,group-title="MYA D1",tvg-logo="https://sta.vnres.co/file/common/20261129/3165e303b34dcad3d8669580ba14fbe5.png",tvg-name="MYA D1: ISPE FC vs Shan United",MYA D1: ISPE FC vs Shan United [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=soco-485739&ch=3
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912144&ch=3
 #EXTINF:-1,group-title="MYA D1",tvg-logo="https://sta.vnres.co/file/common/20261129/3165e303b34dcad3d8669580ba14fbe5.png",tvg-name="MYA D1: ISPE FC vs Shan United",MYA D1: ISPE FC vs Shan United [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=soco-485739&ch=4
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-9912144&ch=4
+#EXTINF:-1,group-title="MYA D1",tvg-logo="https://sta.vnres.co/file/common/20261129/3165e303b34dcad3d8669580ba14fbe5.png",tvg-name="MYA D1: ISPE FC vs Shan United",MYA D1: ISPE FC vs Shan United [16:00 03/12/26]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912144&ch=5
 #EXTINF:-1,group-title="IDN PL",tvg-logo="https://sta.vnres.co/file/common/20261129/e4f40a403fd5866952f8e9713f9e0b7a.png",tvg-name="IDN PL: PSBS Biak Numfor vs Kendal Tornado FC",IDN PL: PSBS Biak Numfor vs Kendal Tornado FC [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=soco-511367&ch=2
 #EXTINF:-1,group-title="IDN PL",tvg-logo="https://sta.vnres.co/file/common/20261129/e4f40a403fd5866952f8e9713f9e0b7a.png",tvg-name="IDN PL: PSBS Biak Numfor vs Kendal Tornado FC",IDN PL: PSBS Biak Numfor vs Kendal Tornado FC [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=soco-511367&ch=3
 #EXTINF:-1,group-title="IDN PL",tvg-logo="https://sta.vnres.co/file/common/20261129/e4f40a403fd5866952f8e9713f9e0b7a.png",tvg-name="IDN PL: PSBS Biak Numfor vs Kendal Tornado FC",IDN PL: PSBS Biak Numfor vs Kendal Tornado FC [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.php?id=soco-511367&ch=4
 #EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/78dd333913352de8fc4e8b0834636245.png!w80",tvg-name="CLB Pakhtakor vs CLB Sogdiana Jizak",CLB Pakhtakor vs CLB Sogdiana Jizak [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-pakhtakor-vs-clb-sogdiana-jizak-luc-1600-ngay-03-12-2026-63kv9igxwmjbx7e&ch=0
 #EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/78dd333913352de8fc4e8b0834636245.png!w80",tvg-name="CLB Pakhtakor vs CLB Sogdiana Jizak",CLB Pakhtakor vs CLB Sogdiana Jizak [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-pakhtakor-vs-clb-sogdiana-jizak-luc-1600-ngay-03-12-2026-63kv9igxwmjbx7e&ch=1
 #EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/78dd333913352de8fc4e8b0834636245.png!w80",tvg-name="CLB Pakhtakor vs CLB Sogdiana Jizak",CLB Pakhtakor vs CLB Sogdiana Jizak [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.php?id=cola-clb-pakhtakor-vs-clb-sogdiana-jizak-luc-1600-ngay-03-12-2026-63kv9igxwmjbx7e&ch=2
-#EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/4a5ba2f4b39c4cb6db259ed9fb916da1.png!w80",tvg-name="Goyang Carrot Jumpers vs Seoul Knights",Goyang Carrot Jumpers vs Seoul Knights [17:00 03/12/26]
+#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/78dd333913352de8fc4e8b0834636245.png!w80",tvg-name="CLB Pakhtakor vs CLB Sogdiana Jizak",CLB Pakhtakor vs CLB Sogdiana Jizak [16:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-goyang-carrot-jumpers-vs-seoul-knights-luc-1700-ngay-03-12-2026-8lk2ys6zrdwhz73&ch=0
-#EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/4a5ba2f4b39c4cb6db259ed9fb916da1.png!w80",tvg-name="Goyang Carrot Jumpers vs Seoul Knights",Goyang Carrot Jumpers vs Seoul Knights [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-pakhtakor-vs-clb-sogdiana-jizak-luc-1600-ngay-03-12-2026-63kv9igxwmjbx7e&ch=3
+#EXTINF:-1,group-title="KBL",tvg-logo="https://sta.vnres.co/file/common/20261201/a9e87d169d8c1f1f2944cdc05dd2d600.png",tvg-name="KBL: Goyang Sono vs Seoul Knights",KBL: Goyang Sono vs Seoul Knights [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-goyang-carrot-jumpers-vs-seoul-knights-luc-1700-ngay-03-12-2026-8lk2ys6zrdwhz73&ch=1
-#EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/4a5ba2f4b39c4cb6db259ed9fb916da1.png!w80",tvg-name="Goyang Carrot Jumpers vs Seoul Knights",Goyang Carrot Jumpers vs Seoul Knights [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912106&ch=1
+#EXTINF:-1,group-title="KBL",tvg-logo="https://sta.vnres.co/file/common/20261201/a9e87d169d8c1f1f2944cdc05dd2d600.png",tvg-name="KBL: Goyang Sono vs Seoul Knights",KBL: Goyang Sono vs Seoul Knights [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-goyang-carrot-jumpers-vs-seoul-knights-luc-1700-ngay-03-12-2026-8lk2ys6zrdwhz73&ch=2
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912106&ch=2
+#EXTINF:-1,group-title="KBL",tvg-logo="https://sta.vnres.co/file/common/20261201/a9e87d169d8c1f1f2944cdc05dd2d600.png",tvg-name="KBL: Goyang Sono vs Seoul Knights",KBL: Goyang Sono vs Seoul Knights [17:00 03/12/26]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-9912106&ch=3
 #EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/b3a61f88692a8a3836f3b93ba65b98da.png!w80",tvg-name="LG Sakers vs Anyang KGC",LG Sakers vs Anyang KGC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=cola-lg-sakers-vs-anyang-kgc-luc-1700-ngay-03-12-2026-o07dzsmr55nimkn&ch=0
 #EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/b3a61f88692a8a3836f3b93ba65b98da.png!w80",tvg-name="LG Sakers vs Anyang KGC",LG Sakers vs Anyang KGC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.m3u8?id=cola-lg-sakers-vs-anyang-kgc-luc-1700-ngay-03-12-2026-o07dzsmr55nimkn&ch=1
 #EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/b3a61f88692a8a3836f3b93ba65b98da.png!w80",tvg-name="LG Sakers vs Anyang KGC",LG Sakers vs Anyang KGC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
 https://exsample.d-n-s.name/proxy.php?id=cola-lg-sakers-vs-anyang-kgc-luc-1700-ngay-03-12-2026-o07dzsmr55nimkn&ch=2
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/a17724405028a3e21a2a2372736aa757.png!w80",tvg-name="Lion City vs Wofoo Tai Po",Lion City vs Wofoo Tai Po [17:00 03/12/26]
+#EXTINF:-1,group-title="Giải bóng rổ nam Hàn Quốc",tvg-logo="https://img.cltvap.cc/basketball/team/b3a61f88692a8a3836f3b93ba65b98da.png!w80",tvg-name="LG Sakers vs Anyang KGC",LG Sakers vs Anyang KGC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-lion-city-vs-wofoo-tai-po-luc-1700-ngay-03-12-2026-ndqmliwr50xfrkv&ch=0
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/a17724405028a3e21a2a2372736aa757.png!w80",tvg-name="Lion City vs Wofoo Tai Po",Lion City vs Wofoo Tai Po [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=cola-lg-sakers-vs-anyang-kgc-luc-1700-ngay-03-12-2026-o07dzsmr55nimkn&ch=3
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/94d25925f55660dfe172f72486c3f798.png",tvg-name="ACL2: Adelaide United vs BG Pathum United",ACL2: Adelaide United vs BG Pathum United [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-lion-city-vs-wofoo-tai-po-luc-1700-ngay-03-12-2026-ndqmliwr50xfrkv&ch=1
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/a17724405028a3e21a2a2372736aa757.png!w80",tvg-name="Lion City vs Wofoo Tai Po",Lion City vs Wofoo Tai Po [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-622240&ch=6
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/94d25925f55660dfe172f72486c3f798.png",tvg-name="ACL2: Adelaide United vs BG Pathum United",ACL2: Adelaide United vs BG Pathum United [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-lion-city-vs-wofoo-tai-po-luc-1700-ngay-03-12-2026-ndqmliwr50xfrkv&ch=2
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/539c489a7bd94dd9d785308fd0f0a6b9.png!w80",tvg-name="Machida vs CLB Tampines",Machida vs CLB Tampines [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-622240&ch=7
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/94d25925f55660dfe172f72486c3f798.png",tvg-name="ACL2: Adelaide United vs BG Pathum United",ACL2: Adelaide United vs BG Pathum United [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-machida-vs-clb-tampines-luc-1700-ngay-03-12-2026-m2q15izjm5mie76&ch=0
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/539c489a7bd94dd9d785308fd0f0a6b9.png!w80",tvg-name="Machida vs CLB Tampines",Machida vs CLB Tampines [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-622240&ch=8
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/1e68223238d1295a590e48375f812c7a.png",tvg-name="ACL2: Machida Zelvia vs Tampines Rovers FC",ACL2: Machida Zelvia vs Tampines Rovers FC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-machida-vs-clb-tampines-luc-1700-ngay-03-12-2026-m2q15izjm5mie76&ch=1
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/539c489a7bd94dd9d785308fd0f0a6b9.png!w80",tvg-name="Machida vs CLB Tampines",Machida vs CLB Tampines [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912129&ch=4
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/1e68223238d1295a590e48375f812c7a.png",tvg-name="ACL2: Machida Zelvia vs Tampines Rovers FC",ACL2: Machida Zelvia vs Tampines Rovers FC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-machida-vs-clb-tampines-luc-1700-ngay-03-12-2026-m2q15izjm5mie76&ch=2
-#EXTINF:-1,group-title="AFC Giải vô địch Champions 2",tvg-logo="https://img.cltvap.cc/football/team/e5f515e5720cd281a1a53ce2950992b1.png!w80",tvg-name="CLB Adelaide United vs Pathum United",CLB Adelaide United vs Pathum United [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-9912129&ch=5
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/1e68223238d1295a590e48375f812c7a.png",tvg-name="ACL2: Machida Zelvia vs Tampines Rovers FC",ACL2: Machida Zelvia vs Tampines Rovers FC [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-adelaide-united-vs-pathum-united-luc-1700-ngay-03-12-2026-edq09ilv801aeqx&ch=0
-#EXTINF:-1,group-title="AFC Giải vô địch Champions 2",tvg-logo="https://img.cltvap.cc/football/team/e5f515e5720cd281a1a53ce2950992b1.png!w80",tvg-name="CLB Adelaide United vs Pathum United",CLB Adelaide United vs Pathum United [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-9912129&ch=6
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/392995aada422216c7c6da1f2369387b.png",tvg-name="ACL2: Lion City Sailors vs Tai Po",ACL2: Lion City Sailors vs Tai Po [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-adelaide-united-vs-pathum-united-luc-1700-ngay-03-12-2026-edq09ilv801aeqx&ch=1
-#EXTINF:-1,group-title="AFC Giải vô địch Champions 2",tvg-logo="https://img.cltvap.cc/football/team/e5f515e5720cd281a1a53ce2950992b1.png!w80",tvg-name="CLB Adelaide United vs Pathum United",CLB Adelaide United vs Pathum United [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-627318&ch=1
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/392995aada422216c7c6da1f2369387b.png",tvg-name="ACL2: Lion City Sailors vs Tai Po",ACL2: Lion City Sailors vs Tai Po [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-clb-adelaide-united-vs-pathum-united-luc-1700-ngay-03-12-2026-edq09ilv801aeqx&ch=2
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik Nữ",Shanghai Shenhua vs Vikingur Reykjavik Nữ [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=soco-627318&ch=2
+#EXTINF:-1,group-title="ACL2",tvg-logo="https://sta.vnres.co/file/common/20261129/392995aada422216c7c6da1f2369387b.png",tvg-name="ACL2: Lion City Sailors vs Tai Po",ACL2: Lion City Sailors vs Tai Po [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-nu-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=0
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik Nữ",Shanghai Shenhua vs Vikingur Reykjavik Nữ [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=soco-627318&ch=3
+#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik",Shanghai Shenhua vs Vikingur Reykjavik [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-nu-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=1
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik Nữ",Shanghai Shenhua vs Vikingur Reykjavik Nữ [17:00 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=0
+#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik",Shanghai Shenhua vs Vikingur Reykjavik [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-nu-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=2
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/38282bbb6c7407024187ae929dab2274.png!w80",tvg-name="CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon",CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon [18:15 03/12/26]
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.m3u8?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=1
+#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/e8327d4681b4a73c83be9fe087b30721.png!w80",tvg-name="Shanghai Shenhua vs Vikingur Reykjavik",Shanghai Shenhua vs Vikingur Reykjavik [17:00 03/12/26]
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-navbahor-namangan-vs-clb-kuruvchi-kokand-qoqon-luc-1815-ngay-03-12-2026-69759igld3wcgk2&ch=0
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/38282bbb6c7407024187ae929dab2274.png!w80",tvg-name="CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon",CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-navbahor-namangan-vs-clb-kuruvchi-kokand-qoqon-luc-1815-ngay-03-12-2026-69759igld3wcgk2&ch=1
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/38282bbb6c7407024187ae929dab2274.png!w80",tvg-name="CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon",CLB Navbahor Namangan vs CLB Kuruvchi Kokand Qoqon [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-clb-navbahor-namangan-vs-clb-kuruvchi-kokand-qoqon-luc-1815-ngay-03-12-2026-69759igld3wcgk2&ch=2
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/b7ceab59e1e266d0fd3245eb9d3f1f25.png!w80",tvg-name="CLB OTMK Olmaliq vs CLB FK Andijon",CLB OTMK Olmaliq vs CLB FK Andijon [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-otmk-olmaliq-vs-clb-fk-andijon-luc-1815-ngay-03-12-2026-8lk2dirxwggfz73&ch=0
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/b7ceab59e1e266d0fd3245eb9d3f1f25.png!w80",tvg-name="CLB OTMK Olmaliq vs CLB FK Andijon",CLB OTMK Olmaliq vs CLB FK Andijon [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-otmk-olmaliq-vs-clb-fk-andijon-luc-1815-ngay-03-12-2026-8lk2dirxwggfz73&ch=1
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/b7ceab59e1e266d0fd3245eb9d3f1f25.png!w80",tvg-name="CLB OTMK Olmaliq vs CLB FK Andijon",CLB OTMK Olmaliq vs CLB FK Andijon [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-clb-otmk-olmaliq-vs-clb-fk-andijon-luc-1815-ngay-03-12-2026-8lk2dirxwggfz73&ch=2
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/cb045077b1cf7fa3c7a1aec74546bb15.png!w80",tvg-name="Xorazm Urganch vs CLB Nasaf Qarshi",Xorazm Urganch vs CLB Nasaf Qarshi [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-xorazm-urganch-vs-clb-nasaf-qarshi-luc-1815-ngay-03-12-2026-jek33i8vn69u9ko&ch=0
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/cb045077b1cf7fa3c7a1aec74546bb15.png!w80",tvg-name="Xorazm Urganch vs CLB Nasaf Qarshi",Xorazm Urganch vs CLB Nasaf Qarshi [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-xorazm-urganch-vs-clb-nasaf-qarshi-luc-1815-ngay-03-12-2026-jek33i8vn69u9ko&ch=1
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/cb045077b1cf7fa3c7a1aec74546bb15.png!w80",tvg-name="Xorazm Urganch vs CLB Nasaf Qarshi",Xorazm Urganch vs CLB Nasaf Qarshi [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-xorazm-urganch-vs-clb-nasaf-qarshi-luc-1815-ngay-03-12-2026-jek33i8vn69u9ko&ch=2
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/861b0ac69ac20155f30c2ebe6ad8ff05.png!w80",tvg-name="Lok. Tashkent vs Buxoro FK",Lok. Tashkent vs Buxoro FK [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-lok-tashkent-vs-buxoro-fk-luc-1815-ngay-03-12-2026-edq09il4exvueqx&ch=0
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/861b0ac69ac20155f30c2ebe6ad8ff05.png!w80",tvg-name="Lok. Tashkent vs Buxoro FK",Lok. Tashkent vs Buxoro FK [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-lok-tashkent-vs-buxoro-fk-luc-1815-ngay-03-12-2026-edq09il4exvueqx&ch=1
-#EXTINF:-1,group-title="Uzbekistan Super League",tvg-logo="https://img.cltvap.cc/football/team/861b0ac69ac20155f30c2ebe6ad8ff05.png!w80",tvg-name="Lok. Tashkent vs Buxoro FK",Lok. Tashkent vs Buxoro FK [18:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-lok-tashkent-vs-buxoro-fk-luc-1815-ngay-03-12-2026-edq09il4exvueqx&ch=2
-#EXTINF:-1,group-title="IDN LC",tvg-logo="https://img.cltvap.cc/football/team/84cbbc8bc40a15d27aafc116d775cd27.png!w80",tvg-name="Semen Padang vs PSPS Riau",Semen Padang vs PSPS Riau [19:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-semen-padang-vs-psps-riau-luc-1900-ngay-03-12-2026-63kv9i6m28nsx7e&ch=0
-#EXTINF:-1,group-title="IDN LC",tvg-logo="https://img.cltvap.cc/football/team/84cbbc8bc40a15d27aafc116d775cd27.png!w80",tvg-name="Semen Padang vs PSPS Riau",Semen Padang vs PSPS Riau [19:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-semen-padang-vs-psps-riau-luc-1900-ngay-03-12-2026-63kv9i6m28nsx7e&ch=1
-#EXTINF:-1,group-title="IDN LC",tvg-logo="https://img.cltvap.cc/football/team/84cbbc8bc40a15d27aafc116d775cd27.png!w80",tvg-name="Semen Padang vs PSPS Riau",Semen Padang vs PSPS Riau [19:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-semen-padang-vs-psps-riau-luc-1900-ngay-03-12-2026-63kv9i6m28nsx7e&ch=2
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/8d9561a580262bbe28642af67c42cf83.png!w80",tvg-name="CLB Kitchee vs Kuching City FC",CLB Kitchee vs Kuching City FC [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-kitchee-vs-kuching-city-fc-luc-1915-ngay-03-12-2026-vrqwni4xr61f4qn&ch=0
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/8d9561a580262bbe28642af67c42cf83.png!w80",tvg-name="CLB Kitchee vs Kuching City FC",CLB Kitchee vs Kuching City FC [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-kitchee-vs-kuching-city-fc-luc-1915-ngay-03-12-2026-vrqwni4xr61f4qn&ch=1
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/8d9561a580262bbe28642af67c42cf83.png!w80",tvg-name="CLB Kitchee vs Kuching City FC",CLB Kitchee vs Kuching City FC [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-clb-kitchee-vs-kuching-city-fc-luc-1915-ngay-03-12-2026-vrqwni4xr61f4qn&ch=2
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/03dd1707147dbd5897a8dcae40991e2c.png!w80",tvg-name="Phnom Penh Crown vs Gangwon",Phnom Penh Crown vs Gangwon [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-phnom-penh-crown-vs-gangwon-luc-1915-ngay-03-12-2026-j374oi025vdbgqo&ch=0
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/03dd1707147dbd5897a8dcae40991e2c.png!w80",tvg-name="Phnom Penh Crown vs Gangwon",Phnom Penh Crown vs Gangwon [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-phnom-penh-crown-vs-gangwon-luc-1915-ngay-03-12-2026-j374oi025vdbgqo&ch=1
-#EXTINF:-1,group-title="AFC Champions League Two",tvg-logo="https://img.cltvap.cc/football/team/03dd1707147dbd5897a8dcae40991e2c.png!w80",tvg-name="Phnom Penh Crown vs Gangwon",Phnom Penh Crown vs Gangwon [19:15 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-phnom-penh-crown-vs-gangwon-luc-1915-ngay-03-12-2026-j374oi025vdbgqo&ch=2
-#EXTINF:-1,group-title="Turkish Cup",tvg-logo="https://img.cltvap.cc/football/team/5a15fbeafbace6653cf789b2a252615f.png!w80",tvg-name="CLB Eyupspor vs xạ hương",CLB Eyupspor vs xạ hương [19:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-eyupspor-vs-xa-huong-luc-1930-ngay-03-12-2026-34kgmig2g4nseko&ch=0
-#EXTINF:-1,group-title="Turkish Cup",tvg-logo="https://img.cltvap.cc/football/team/5a15fbeafbace6653cf789b2a252615f.png!w80",tvg-name="CLB Eyupspor vs xạ hương",CLB Eyupspor vs xạ hương [19:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-clb-eyupspor-vs-xa-huong-luc-1930-ngay-03-12-2026-34kgmig2g4nseko&ch=1
-#EXTINF:-1,group-title="Turkish Cup",tvg-logo="https://img.cltvap.cc/football/team/5a15fbeafbace6653cf789b2a252615f.png!w80",tvg-name="CLB Eyupspor vs xạ hương",CLB Eyupspor vs xạ hương [19:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-clb-eyupspor-vs-xa-huong-luc-1930-ngay-03-12-2026-34kgmig2g4nseko&ch=2
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/da5a07224920e4856d3b14e7e1a86741.png!w80",tvg-name="Al Wahda vs Al Wasl",Al Wahda vs Al Wasl [19:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-wahda-vs-al-wasl-luc-1945-ngay-03-12-2026-vrqwni01dxlt4qn&ch=0
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/da5a07224920e4856d3b14e7e1a86741.png!w80",tvg-name="Al Wahda vs Al Wasl",Al Wahda vs Al Wasl [19:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-wahda-vs-al-wasl-luc-1945-ngay-03-12-2026-vrqwni01dxlt4qn&ch=1
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/da5a07224920e4856d3b14e7e1a86741.png!w80",tvg-name="Al Wahda vs Al Wasl",Al Wahda vs Al Wasl [19:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-wahda-vs-al-wasl-luc-1945-ngay-03-12-2026-vrqwni01dxlt4qn&ch=2
-#EXTINF:-1,group-title="Qatar Stars League",tvg-logo="https://img.cltvap.cc/football/team/af47207f36a49c89502312138e54f6a7.png!w80",tvg-name="Al Shamal vs Al Arabi",Al Shamal vs Al Arabi [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-shamal-vs-al-arabi-luc-2000-ngay-03-12-2026-jr7owiy6543ugq0&ch=0
-#EXTINF:-1,group-title="Qatar Stars League",tvg-logo="https://img.cltvap.cc/football/team/af47207f36a49c89502312138e54f6a7.png!w80",tvg-name="Al Shamal vs Al Arabi",Al Shamal vs Al Arabi [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-shamal-vs-al-arabi-luc-2000-ngay-03-12-2026-jr7owiy6543ugq0&ch=1
-#EXTINF:-1,group-title="Qatar Stars League",tvg-logo="https://img.cltvap.cc/football/team/af47207f36a49c89502312138e54f6a7.png!w80",tvg-name="Al Shamal vs Al Arabi",Al Shamal vs Al Arabi [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-shamal-vs-al-arabi-luc-2000-ngay-03-12-2026-jr7owiy6543ugq0&ch=2
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/775bc655c77d679c193f1982dac04668.png!w80",tvg-name="Ý U17 vs Bỉ U17",Ý U17 vs Bỉ U17 [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-y-u17-vs-bi-u17-luc-2000-ngay-03-12-2026-9gklzi5y3pzfm7x&ch=0
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/775bc655c77d679c193f1982dac04668.png!w80",tvg-name="Ý U17 vs Bỉ U17",Ý U17 vs Bỉ U17 [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-y-u17-vs-bi-u17-luc-2000-ngay-03-12-2026-9gklzi5y3pzfm7x&ch=1
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/775bc655c77d679c193f1982dac04668.png!w80",tvg-name="Ý U17 vs Bỉ U17",Ý U17 vs Bỉ U17 [20:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-y-u17-vs-bi-u17-luc-2000-ngay-03-12-2026-9gklzi5y3pzfm7x&ch=2
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/0c383e8deecbd58d5cbdfd324132b91f.png!w80",tvg-name="Croatia U17 vs Argentina U17",Croatia U17 vs Argentina U17 [21:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-croatia-u17-vs-argentina-u17-luc-2100-ngay-03-12-2026-ndkz6i28965hxq3&ch=0
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/0c383e8deecbd58d5cbdfd324132b91f.png!w80",tvg-name="Croatia U17 vs Argentina U17",Croatia U17 vs Argentina U17 [21:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-croatia-u17-vs-argentina-u17-luc-2100-ngay-03-12-2026-ndkz6i28965hxq3&ch=1
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/0c383e8deecbd58d5cbdfd324132b91f.png!w80",tvg-name="Croatia U17 vs Argentina U17",Croatia U17 vs Argentina U17 [21:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-croatia-u17-vs-argentina-u17-luc-2100-ngay-03-12-2026-ndkz6i28965hxq3&ch=2
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png!w80",tvg-name="Al-Shabab vs Al Ettifaq",Al-Shabab vs Al Ettifaq [21:40 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-shabab-vs-al-ettifaq-luc-2140-ngay-03-12-2026-vmqy9iv19lxugk9&ch=0
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png!w80",tvg-name="Al-Shabab vs Al Ettifaq",Al-Shabab vs Al Ettifaq [21:40 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-shabab-vs-al-ettifaq-luc-2140-ngay-03-12-2026-vmqy9iv19lxugk9&ch=1
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png!w80",tvg-name="Al-Shabab vs Al Ettifaq",Al-Shabab vs Al Ettifaq [21:40 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-shabab-vs-al-ettifaq-luc-2140-ngay-03-12-2026-vmqy9iv19lxugk9&ch=2
-#EXTINF:-1,group-title="Giải Vô địch quốc gia Ả-rập Xê-út",tvg-logo="https://img.cltvap.cc/football/team/440da1fad5d16ada9a9742bf5d14c98e.png!w80",tvg-name="Al-Taawoun vs Abha",Al-Taawoun vs Abha [21:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-taawoun-vs-abha-luc-2145-ngay-03-12-2026-o17pjiowmj8uy7j&ch=0
-#EXTINF:-1,group-title="Giải Vô địch quốc gia Ả-rập Xê-út",tvg-logo="https://img.cltvap.cc/football/team/440da1fad5d16ada9a9742bf5d14c98e.png!w80",tvg-name="Al-Taawoun vs Abha",Al-Taawoun vs Abha [21:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-taawoun-vs-abha-luc-2145-ngay-03-12-2026-o17pjiowmj8uy7j&ch=1
-#EXTINF:-1,group-title="Giải Vô địch quốc gia Ả-rập Xê-út",tvg-logo="https://img.cltvap.cc/football/team/440da1fad5d16ada9a9742bf5d14c98e.png!w80",tvg-name="Al-Taawoun vs Abha",Al-Taawoun vs Abha [21:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-taawoun-vs-abha-luc-2145-ngay-03-12-2026-o17pjiowmj8uy7j&ch=2
-#EXTINF:-1,group-title="Cúp Liên đoàn Bóng đá Ai Cập",tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80",tvg-name="Asyut Petroleum vs Arab Contractors",Asyut Petroleum vs Arab Contractors [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-asyut-petroleum-vs-arab-contractors-luc-2200-ngay-03-12-2026-j374oi4859wtgqo&ch=0
-#EXTINF:-1,group-title="Cúp Liên đoàn Bóng đá Ai Cập",tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80",tvg-name="Asyut Petroleum vs Arab Contractors",Asyut Petroleum vs Arab Contractors [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-asyut-petroleum-vs-arab-contractors-luc-2200-ngay-03-12-2026-j374oi4859wtgqo&ch=1
-#EXTINF:-1,group-title="Cúp Liên đoàn Bóng đá Ai Cập",tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80",tvg-name="Asyut Petroleum vs Arab Contractors",Asyut Petroleum vs Arab Contractors [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-asyut-petroleum-vs-arab-contractors-luc-2200-ngay-03-12-2026-j374oi4859wtgqo&ch=2
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/99bf3d153d4bf67d640051a1af322505.png!w80",tvg-name="Brazil U17 vs Ma Rốc U17",Brazil U17 vs Ma Rốc U17 [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-brazil-u17-vs-ma-roc-u17-luc-2200-ngay-03-12-2026-527r3i39vl0b47e&ch=0
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/99bf3d153d4bf67d640051a1af322505.png!w80",tvg-name="Brazil U17 vs Ma Rốc U17",Brazil U17 vs Ma Rốc U17 [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-brazil-u17-vs-ma-roc-u17-luc-2200-ngay-03-12-2026-527r3i39vl0b47e&ch=1
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/99bf3d153d4bf67d640051a1af322505.png!w80",tvg-name="Brazil U17 vs Ma Rốc U17",Brazil U17 vs Ma Rốc U17 [22:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-brazil-u17-vs-ma-roc-u17-luc-2200-ngay-03-12-2026-527r3i39vl0b47e&ch=2
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/9352b8e0b9515b84abf716a32c42777e.png!w80",tvg-name="Al Jazira vs Al Ain",Al Jazira vs Al Ain [22:25 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-jazira-vs-al-ain-luc-2225-ngay-03-12-2026-ndqmli94ergarkv&ch=0
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/9352b8e0b9515b84abf716a32c42777e.png!w80",tvg-name="Al Jazira vs Al Ain",Al Jazira vs Al Ain [22:25 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-jazira-vs-al-ain-luc-2225-ngay-03-12-2026-ndqmli94ergarkv&ch=1
-#EXTINF:-1,group-title="UAE League",tvg-logo="https://img.cltvap.cc/football/team/9352b8e0b9515b84abf716a32c42777e.png!w80",tvg-name="Al Jazira vs Al Ain",Al Jazira vs Al Ain [22:25 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-jazira-vs-al-ain-luc-2225-ngay-03-12-2026-ndqmli94ergarkv&ch=2
-#EXTINF:-1,group-title="Giải vô địch quốc gia Qatar",tvg-logo="https://img.cltvap.cc/football/team/48feed47ac02cae502daed358319eec0.png!w80",tvg-name="Al Ahli Doha vs CLB Al Sadd",Al Ahli Doha vs CLB Al Sadd [22:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-ahli-doha-vs-clb-al-sadd-luc-2230-ngay-03-12-2026-9gklzi50zd4um7x&ch=0
-#EXTINF:-1,group-title="Giải vô địch quốc gia Qatar",tvg-logo="https://img.cltvap.cc/football/team/48feed47ac02cae502daed358319eec0.png!w80",tvg-name="Al Ahli Doha vs CLB Al Sadd",Al Ahli Doha vs CLB Al Sadd [22:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-ahli-doha-vs-clb-al-sadd-luc-2230-ngay-03-12-2026-9gklzi50zd4um7x&ch=1
-#EXTINF:-1,group-title="Giải vô địch quốc gia Qatar",tvg-logo="https://img.cltvap.cc/football/team/48feed47ac02cae502daed358319eec0.png!w80",tvg-name="Al Ahli Doha vs CLB Al Sadd",Al Ahli Doha vs CLB Al Sadd [22:30 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-ahli-doha-vs-clb-al-sadd-luc-2230-ngay-03-12-2026-9gklzi50zd4um7x&ch=2
-#EXTINF:-1,group-title="Polish Cup",tvg-logo="https://img.cltvap.cc/football/team/865e53e151038994f4de010721c298ee.png!w80",tvg-name="Termalica B-B vs Jagiellonia Bialystok",Termalica B-B vs Jagiellonia Bialystok [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-termalica-b-b-vs-jagiellonia-bialystok-luc-2300-ngay-03-12-2026-l6kegirz89wtv75&ch=0
-#EXTINF:-1,group-title="Polish Cup",tvg-logo="https://img.cltvap.cc/football/team/865e53e151038994f4de010721c298ee.png!w80",tvg-name="Termalica B-B vs Jagiellonia Bialystok",Termalica B-B vs Jagiellonia Bialystok [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-termalica-b-b-vs-jagiellonia-bialystok-luc-2300-ngay-03-12-2026-l6kegirz89wtv75&ch=1
-#EXTINF:-1,group-title="Polish Cup",tvg-logo="https://img.cltvap.cc/football/team/865e53e151038994f4de010721c298ee.png!w80",tvg-name="Termalica B-B vs Jagiellonia Bialystok",Termalica B-B vs Jagiellonia Bialystok [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-termalica-b-b-vs-jagiellonia-bialystok-luc-2300-ngay-03-12-2026-l6kegirz89wtv75&ch=2
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/e5858bd2ddb51631a85b1af22f5a1a6a.png!w80",tvg-name="Tây Ban Nha U17 vs Ireland U17",Tây Ban Nha U17 vs Ireland U17 [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-tay-ban-nha-u17-vs-ireland-u17-luc-2300-ngay-03-12-2026-wv78xi1djmpfokr&ch=0
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/e5858bd2ddb51631a85b1af22f5a1a6a.png!w80",tvg-name="Tây Ban Nha U17 vs Ireland U17",Tây Ban Nha U17 vs Ireland U17 [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-tay-ban-nha-u17-vs-ireland-u17-luc-2300-ngay-03-12-2026-wv78xi1djmpfokr&ch=1
-#EXTINF:-1,group-title="FIFA U17 World Cup",tvg-logo="https://img.cltvap.cc/football/team/e5858bd2ddb51631a85b1af22f5a1a6a.png!w80",tvg-name="Tây Ban Nha U17 vs Ireland U17",Tây Ban Nha U17 vs Ireland U17 [23:00 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-tay-ban-nha-u17-vs-ireland-u17-luc-2300-ngay-03-12-2026-wv78xi1djmpfokr&ch=2
-#EXTINF:-1,group-title="Hungary Fizz Liga",tvg-logo="https://img.cltvap.cc/football/team/202e45f30a94193466ba2ae8a96e7685.png!w80",tvg-name="Ferencvarosi TC vs Budapest Honved",Ferencvarosi TC vs Budapest Honved [23:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-ferencvarosi-tc-vs-budapest-honved-luc-2345-ngay-03-12-2026-xvkjoi8p0rei879&ch=0
-#EXTINF:-1,group-title="Hungary Fizz Liga",tvg-logo="https://img.cltvap.cc/football/team/202e45f30a94193466ba2ae8a96e7685.png!w80",tvg-name="Ferencvarosi TC vs Budapest Honved",Ferencvarosi TC vs Budapest Honved [23:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-ferencvarosi-tc-vs-budapest-honved-luc-2345-ngay-03-12-2026-xvkjoi8p0rei879&ch=1
-#EXTINF:-1,group-title="Hungary Fizz Liga",tvg-logo="https://img.cltvap.cc/football/team/202e45f30a94193466ba2ae8a96e7685.png!w80",tvg-name="Ferencvarosi TC vs Budapest Honved",Ferencvarosi TC vs Budapest Honved [23:45 03/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-ferencvarosi-tc-vs-budapest-honved-luc-2345-ngay-03-12-2026-xvkjoi8p0rei879&ch=2
-#EXTINF:-1,group-title="Croatian Football League",tvg-logo="https://img.cltvap.cc/football/team/8089e760b9d728fbecc6efe12cdf52a1.png!w80",tvg-name="Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb",Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb [00:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-rijeka-vs-cau-lac-bo-bong-da-dinamo-zagreb-luc-0000-ngay-04-12-2026-g6763i5oyyxco7r&ch=0
-#EXTINF:-1,group-title="Croatian Football League",tvg-logo="https://img.cltvap.cc/football/team/8089e760b9d728fbecc6efe12cdf52a1.png!w80",tvg-name="Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb",Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb [00:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-rijeka-vs-cau-lac-bo-bong-da-dinamo-zagreb-luc-0000-ngay-04-12-2026-g6763i5oyyxco7r&ch=1
-#EXTINF:-1,group-title="Croatian Football League",tvg-logo="https://img.cltvap.cc/football/team/8089e760b9d728fbecc6efe12cdf52a1.png!w80",tvg-name="Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb",Rijeka vs Câu lạc bộ bóng đá Dinamo Zagreb [00:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-rijeka-vs-cau-lac-bo-bong-da-dinamo-zagreb-luc-0000-ngay-04-12-2026-g6763i5oyyxco7r&ch=2
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/07a555616afab7be32e00150eacf4197.png!w80",tvg-name="Al Hilal vs Al Draih",Al Hilal vs Al Draih [00:30 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-hilal-vs-al-draih-luc-0030-ngay-04-12-2026-xvkjoi8wy0zb879&ch=0
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/07a555616afab7be32e00150eacf4197.png!w80",tvg-name="Al Hilal vs Al Draih",Al Hilal vs Al Draih [00:30 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-al-hilal-vs-al-draih-luc-0030-ngay-04-12-2026-xvkjoi8wy0zb879&ch=1
-#EXTINF:-1,group-title="Saudi Professional League",tvg-logo="https://img.cltvap.cc/football/team/07a555616afab7be32e00150eacf4197.png!w80",tvg-name="Al Hilal vs Al Draih",Al Hilal vs Al Draih [00:30 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-al-hilal-vs-al-draih-luc-0030-ngay-04-12-2026-xvkjoi8wy0zb879&ch=2
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/a2be7e8bbaaae5f62e13b12ef3269dc1.png!w80",tvg-name="Emmen vs Utrecht",Emmen vs Utrecht [00:45 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-emmen-vs-utrecht-luc-0045-ngay-04-12-2026-8lk2di3g6lwhz73&ch=0
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/a2be7e8bbaaae5f62e13b12ef3269dc1.png!w80",tvg-name="Emmen vs Utrecht",Emmen vs Utrecht [00:45 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-emmen-vs-utrecht-luc-0045-ngay-04-12-2026-8lk2di3g6lwhz73&ch=1
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/a2be7e8bbaaae5f62e13b12ef3269dc1.png!w80",tvg-name="Emmen vs Utrecht",Emmen vs Utrecht [00:45 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-emmen-vs-utrecht-luc-0045-ngay-04-12-2026-8lk2di3g6lwhz73&ch=2
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/cb57f8bf6fe11ca38d53893143f21bf3.png",tvg-name="CD Atletico Paso vs Sevilla",CD Atletico Paso vs Sevilla [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6410763694808397224&ch=0
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/cb57f8bf6fe11ca38d53893143f21bf3.png",tvg-name="CD Atletico Paso vs Sevilla",CD Atletico Paso vs Sevilla [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=6410763694808397224&ch=1
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/cb57f8bf6fe11ca38d53893143f21bf3.png",tvg-name="CD Atletico Paso vs Sevilla",CD Atletico Paso vs Sevilla [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=6410763694808397224&ch=2
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/16/8cb5ad2627803910f5b2e7d915ba5b81.jpg",tvg-name="Real Avila vs Getafe",Real Avila vs Getafe [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7059282041149748648&ch=0
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/16/8cb5ad2627803910f5b2e7d915ba5b81.jpg",tvg-name="Real Avila vs Getafe",Real Avila vs Getafe [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=7059282041149748648&ch=1
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/16/8cb5ad2627803910f5b2e7d915ba5b81.jpg",tvg-name="Real Avila vs Getafe",Real Avila vs Getafe [01:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=7059282041149748648&ch=2
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=0
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=1
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=8534792204282382184&ch=2
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=3
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=4
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=8534792204282382184&ch=5
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=6
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8534792204282382184&ch=7
-#EXTINF:-1,group-title="Premier League",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/57b889253b5fbd5c206f23c4093ba10e.png",tvg-name="Tottenham Hotspur vs Fulham",Tottenham Hotspur vs Fulham [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=8534792204282382184&ch=8
-#EXTINF:-1,group-title="Coppa Italia",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/d08b44b1aa1eb378e67426a82263e205.jpg",tvg-name="Juventus vs Sassuolo",Juventus vs Sassuolo [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2700016305884875272&ch=0
-#EXTINF:-1,group-title="Coppa Italia",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/d08b44b1aa1eb378e67426a82263e205.jpg",tvg-name="Juventus vs Sassuolo",Juventus vs Sassuolo [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=2700016305884875272&ch=1
-#EXTINF:-1,group-title="Coppa Italia",tvg-logo="https://pbcdn.aoneroom.com/image/2025/03/13/d08b44b1aa1eb378e67426a82263e205.jpg",tvg-name="Juventus vs Sassuolo",Juventus vs Sassuolo [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=2700016305884875272&ch=2
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/25263bf6439c5cd045147a59ac01ab07.png",tvg-name="CD Coria vs Malaga",CD Coria vs Malaga [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8644549109984163240&ch=0
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/25263bf6439c5cd045147a59ac01ab07.png",tvg-name="CD Coria vs Malaga",CD Coria vs Malaga [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8644549109984163240&ch=1
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/25263bf6439c5cd045147a59ac01ab07.png",tvg-name="CD Coria vs Malaga",CD Coria vs Malaga [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=8644549109984163240&ch=2
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/5bad0e90f7dbcd3e2845efc2c46c0daf.png",tvg-name="SD Amorebieta vs Osasuna",SD Amorebieta vs Osasuna [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8291016539235664592&ch=0
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/5bad0e90f7dbcd3e2845efc2c46c0daf.png",tvg-name="SD Amorebieta vs Osasuna",SD Amorebieta vs Osasuna [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=8291016539235664592&ch=1
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2026/10/14/5bad0e90f7dbcd3e2845efc2c46c0daf.png",tvg-name="SD Amorebieta vs Osasuna",SD Amorebieta vs Osasuna [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=8291016539235664592&ch=2
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/15/dd1e3b65a6034b77b0ea973645db3bfe.jpg",tvg-name="Real Jaen vs Valencia",Real Jaen vs Valencia [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=3210956159561745104&ch=0
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/15/dd1e3b65a6034b77b0ea973645db3bfe.jpg",tvg-name="Real Jaen vs Valencia",Real Jaen vs Valencia [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=3210956159561745104&ch=1
-#EXTINF:-1,group-title="Copa del Rey",tvg-logo="https://pbcdn.aoneroom.com/image/2025/10/15/dd1e3b65a6034b77b0ea973645db3bfe.jpg",tvg-name="Real Jaen vs Valencia",Real Jaen vs Valencia [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=3210956159561745104&ch=2
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/187929503752357480bce47813a9741f.png!w80",tvg-name="Câu lạc bộ AFC Ajax vs CLB Den Bosch",Câu lạc bộ AFC Ajax vs CLB Den Bosch [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-cau-lac-bo-afc-ajax-vs-clb-den-bosch-luc-0300-ngay-04-12-2026-wv78xi1pxr8tokr&ch=0
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/187929503752357480bce47813a9741f.png!w80",tvg-name="Câu lạc bộ AFC Ajax vs CLB Den Bosch",Câu lạc bộ AFC Ajax vs CLB Den Bosch [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-cau-lac-bo-afc-ajax-vs-clb-den-bosch-luc-0300-ngay-04-12-2026-wv78xi1pxr8tokr&ch=1
-#EXTINF:-1,group-title="Netherlands KNVB Cup",tvg-logo="https://img.cltvap.cc/football/team/187929503752357480bce47813a9741f.png!w80",tvg-name="Câu lạc bộ AFC Ajax vs CLB Den Bosch",Câu lạc bộ AFC Ajax vs CLB Den Bosch [03:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-cau-lac-bo-afc-ajax-vs-clb-den-bosch-luc-0300-ngay-04-12-2026-wv78xi1pxr8tokr&ch=2
-#EXTINF:-1,group-title="Giải vô địch quốc gia Uruguay",tvg-logo="https://img.cltvap.cc/football/team/051be0a9b61dedb583315fb75eaa8308.png!w80",tvg-name="Liverpool M vs CA Penarol",Liverpool M vs CA Penarol [06:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-liverpool-m-vs-ca-penarol-luc-0600-ngay-04-12-2026-9gklzi5yywybm7x&ch=0
-#EXTINF:-1,group-title="Giải vô địch quốc gia Uruguay",tvg-logo="https://img.cltvap.cc/football/team/051be0a9b61dedb583315fb75eaa8308.png!w80",tvg-name="Liverpool M vs CA Penarol",Liverpool M vs CA Penarol [06:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.m3u8?id=cola-liverpool-m-vs-ca-penarol-luc-0600-ngay-04-12-2026-9gklzi5yywybm7x&ch=1
-#EXTINF:-1,group-title="Giải vô địch quốc gia Uruguay",tvg-logo="https://img.cltvap.cc/football/team/051be0a9b61dedb583315fb75eaa8308.png!w80",tvg-name="Liverpool M vs CA Penarol",Liverpool M vs CA Penarol [06:00 04/12/26]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-https://exsample.d-n-s.name/proxy.php?id=cola-liverpool-m-vs-ca-penarol-luc-0600-ngay-04-12-2026-9gklzi5yywybm7x&ch=2
+#EXTVLCOPT:http-referrer=https://stream.rakettv.win/
+https://exsample.d-n-s.name/proxy.php?id=cola-shanghai-shenhua-vs-vikingur-reykjavik-luc-1700-ngay-03-12-2026-oj7x9ix489dc47g&ch=2
