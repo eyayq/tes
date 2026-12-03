@@ -17,23 +17,14 @@ PROXY_M3U8 = "https://exsample.d-n-s.name/proxy.m3u8"
 PROXY_FLV  = "https://exsample.d-n-s.name/proxy.php"
 
 SPORT_LABEL = {
-    "0": "Football",
-    "1": "Football",
-    "2": "Basketball",
-    "so-boxing": "Boxing",
-    "so-volleyball": "Volleyball",
-    "so-baseball": "Baseball",
-    "so-tennis": "Tennis",
-    "so-golf": "Golf",
-    "so-f1": "Formula 1",
-    "so-ufc": "UFC/MMA",
-    "so-motogp": "MotoGP",
-    "so-cricket": "Cricket",
-    "so-hockey": "Hockey",
-    "so-rugby": "Rugby",
-    "so-nfl": "NFL",
-    "so-snooker": "Snooker",
-    "so-other": "Other",
+    "0": "Football", "1": "Football", "2": "Basketball",
+    "so-boxing": "Boxing", "so-volleyball": "Volleyball",
+    "so-baseball": "Baseball", "so-tennis": "Tennis",
+    "so-golf": "Golf", "so-f1": "Formula 1",
+    "so-ufc": "UFC/MMA", "so-motogp": "MotoGP",
+    "so-cricket": "Cricket", "so-hockey": "Hockey",
+    "so-rugby": "Rugby", "so-nfl": "NFL",
+    "so-snooker": "Snooker", "so-other": "Other",
 }
 
 HEADERS = {
@@ -57,17 +48,14 @@ def api_post(body):
 
 
 def get_tabs():
-    """Fetch sport tabs yang ada live."""
     data = api_post({"action": "sportsonline-tabs"})
     if not data:
         return []
-    tabs = data.get("tabs", [])
-    return [t["id"] for t in tabs if t.get("count", 0) > 0]
+    return [t["id"] for t in data.get("tabs", []) if t.get("count", 0) > 0]
 
 
-def api_live(st):
-    body = {"action": "live", "sportType": st,
-            "date": int(time.time() * 1000)}
+def api_live(st, date_ms):
+    body = {"action": "live", "sportType": st, "date": date_ms}
     data = api_post(body)
     if not data:
         return []
@@ -75,7 +63,6 @@ def api_live(st):
 
 
 def fetch_rbtv_streams(match):
-    """Fallback: fetch stream via action rbtv saat sources kosong."""
     body = {
         "action": "rbtv",
         "home": match.get("homeName", ""),
@@ -89,6 +76,15 @@ def fetch_rbtv_streams(match):
     return data.get("streams", [])
 
 
+def is_valid_match(m):
+    """Filter: skip event, skip tanpa away, skip non-live."""
+    if m.get("event"):
+        return False
+    if not m.get("awayName"):
+        return False
+    return True
+
+
 def wib_str(ts):
     if not ts:
         return "LIVE"
@@ -97,43 +93,55 @@ def wib_str(ts):
 
 
 def fetch_all():
-    # Step 1: Discover sport tabs
     print("  Fetching sport tabs...")
     tabs = get_tabs()
-    print(f"  Active tabs: {tabs}\n")
+    print(f"  Active: {tabs}\n")
 
-    # Sport utama (selalu fetch)
     base_sports = ["0", "1", "2"]
     all_sports = list(set(base_sports + tabs))
 
+    # Multi-date: hari ini + besok
+    now_ms = int(time.time() * 1000)
+    tomorrow_ms = now_ms + 86400000
+    dates = [now_ms, tomorrow_ms]
+
     seen = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(api_live, st): st for st in all_sports}
+        futs = {}
+        for st in all_sports:
+            for d in dates:
+                futs[pool.submit(api_live, st, d)] = (st, d)
+
         for fut in as_completed(futs):
-            st = futs[fut]
+            st, d = futs[fut]
             ms = fut.result()
-            print(f"  [{st}] {len(ms)}")
+            label = "today" if d == now_ms else "tomorrow"
+            if ms:
+                print(f"  [{st} {label}] {len(ms)}")
             for m in ms:
                 mid = m.get("id")
                 if mid and mid not in seen:
                     seen[mid] = m
 
-    # Step 2: Fetch rbtv untuk match yang sources kosong
-    print("\n  Fetching RBTV streams (sources kosong)...")
-    empty_matches = [m for m in seen.values()
-                     if m.get("status") == "live"
-                     and not m.get("sources")]
+    # Filter valid + fetch rbtv
+    valid = [m for m in seen.values() if is_valid_match(m)]
+    empty = [m for m in valid
+             if m.get("status") == "live"
+             and not m.get("sources")]
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(fetch_rbtv_streams, m): m for m in empty_matches}
-        for fut in as_completed(futs):
-            m = futs[fut]
-            streams = fut.result()
-            if streams:
-                m["sources"] = streams
-                print(f"  [RBTV] {m.get('title','?')} -> {len(streams)} stream")
+    if empty:
+        print(f"\n  RBTV fallback: {len(empty)} match...")
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            futs = {pool.submit(fetch_rbtv_streams, m): m for m in empty}
+            for fut in as_completed(futs):
+                m = futs[fut]
+                streams = fut.result()
+                if streams:
+                    m["sources"] = streams
+                    print(f"  [RBTV] {m.get('title','?')} "
+                          f"-> {len(streams)} stream")
 
-    return sorted(seen.values(), key=lambda x: x.get("date") or 0)
+    return sorted(valid, key=lambda x: x.get("date") or 0)
 
 
 def build_m3u(matches, out="playlist.m3u"):
@@ -184,9 +192,9 @@ def build_m3u(matches, out="playlist.m3u"):
 
 def main():
     print("=== Raket TV Live Scraper ===\n")
-    print("Step 1: Discover + Fetch semua sport...")
+    print("Step 1: Fetch semua sport (today + tomorrow)...")
     matches = fetch_all()
-    print(f"\nTotal match unik: {len(matches)}\n")
+    print(f"\nTotal match valid: {len(matches)}\n")
 
     if not matches:
         print("⚠️  Tidak ada match.")
