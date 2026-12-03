@@ -1,28 +1,28 @@
 from playwright.sync_api import sync_playwright
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import base64, time, sys, json
 from datetime import datetime, timezone, timedelta
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlencode
 
 BASE = "https://www.qiuba002.vip"
 WIB  = timezone(timedelta(hours=7))
 UA   = ("Mozilla/5.0 (Linux; Android 10; K) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/158.0.0.0 Mobile Safari/537.36")
-MAX_WORKERS = 5
 PROXY = "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@104.207.56.172:3129"
 
-# ─── Shared browser context ───
 _browser = None
 _ctx = None
 
 
 def init_browser():
     global _browser, _ctx
-    _browser = sync_playwright().start()
+    pw = sync_playwright().start()
+    _browser = pw.chromium.launch(
+        proxy={"server": PROXY},
+        headless=True,
+    )
     _ctx = _browser.new_context(
         user_agent=UA,
-        proxy={"server": PROXY},
         locale="id-ID",
         viewport={"width": 390, "height": 844},
     )
@@ -34,16 +34,14 @@ def init_browser():
 def close_browser():
     global _browser
     if _browser:
-        _browser.stop()
+        _browser.close()
+        _browser = None
 
 
 def fetch_api(path, method="GET", data=None, params=None):
-    """Fetch via Playwright request context (JS-capable)."""
     url = f"{BASE}{path}"
     if params:
-        from urllib.parse import urlencode
         url += "?" + urlencode(params)
-
     try:
         if method == "GET":
             r = _ctx.request.get(url, timeout=30000)
@@ -130,7 +128,8 @@ def sport_label(m):
     if "hockey" in comp: return "Hockey"
     if "rugby" in comp: return "Rugby"
     if "snooker" in comp or "billiard" in comp: return "Snooker"
-    if "ufc" in comp or "mma" in comp or "boxing" in comp: return "UFC/Boxing"
+    if "ufc" in comp or "mma" in comp or "boxing" in comp:
+        return "UFC/Boxing"
     if "f1" in comp or "formula" in comp: return "Formula 1"
     return "Football"
 
