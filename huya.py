@@ -24,6 +24,24 @@ SPORTS = [
     "so-rugby", "so-other",
 ]
 
+SPORT_LABEL = {
+    "0": "Football",
+    "1": "Football",
+    "2": "Basketball",
+    "so-boxing": "Boxing",
+    "so-volleyball": "Volleyball",
+    "so-baseball": "Baseball",
+    "so-tennis": "Tennis",
+    "so-golf": "Golf",
+    "so-f1": "Formula 1",
+    "so-ufc": "UFC/MMA",
+    "so-motogp": "MotoGP",
+    "so-cricket": "Cricket",
+    "so-hockey": "Hockey",
+    "so-rugby": "Rugby",
+    "so-other": "Other",
+}
+
 HEADERS = {
     "Origin": BASE,
     "Referer": f"{BASE}/sports",
@@ -81,7 +99,10 @@ def build_m3u(matches, out="playlist.m3u"):
         logo  = m.get("homeBadge", "")
         t     = wib_str(m.get("date"))
         mid   = m.get("id", "")
-        full  = f"{title} [{t}]"
+
+        sport = SPORT_LABEL.get(m.get("sportType", ""), "")
+        prefix = f"{sport} - " if sport else ""
+        full = f"{prefix}{title} [{t}]"
 
         for i, src in enumerate(m.get("sources", [])):
             url = src.get("url", "")
