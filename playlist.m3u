@@ -1,23 +1,8 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/114.png" group-title="إنجلترا, الدوري الإنجليزي",توتنهام هوتسبر vs فولهام (03:00 05/12 WIB) [Server 1]
+#EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/114.png" group-title="إنجلترا, الدوري الإنجليزي",توتنهام هوتسبر vs فولهام (03:00 05/12 WIB)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://9.tvkoraa.com/
 https://ec.koooracity.press/vooone1.m3u8
-
-#EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/114.png" group-title="إنجلترا, الدوري الإنجليزي",توتنهام هوتسبر vs فولهام (03:00 05/12 WIB) [Server 2]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://9.tvkoraa.com/
-https://912acsss8af382.siiir.online/playerv5.php
-
-#EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/114.png" group-title="إنجلترا, الدوري الإنجليزي",توتنهام هوتسبر vs فولهام (03:00 05/12 WIB) [Server 3]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://9.tvkoraa.com/
-https://s14.yalla-max.com/ch/ch1.php
-
-#EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/114.png" group-title="إنجلترا, الدوري الإنجليزي",توتنهام هوتسبر vs فولهام (03:00 05/12 WIB) [Server 4]
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://9.tvkoraa.com/
-https://edge22.358598.ir.cdn.ir/hls2/bein1.m3u8
 
 #EXTINF:-1 tvg-logo="https://yalla-shoot.direct/wp-content/uploads/2026/11/226.png" group-title="إيطاليا, كأس إيطاليا - دور الـ 16",يوفنتوس vs ساسولو (03:00 05/12 WIB)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
