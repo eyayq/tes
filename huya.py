@@ -1,550 +1,317 @@
 #!/usr/bin/env python3
 """
-M3U Generator - thuckhuyatv1.com
-+ curl_cffi + SeleniumBase UC + Camoufox + Playwright
-+ ThreadPool + Stream Intercept (no proxy)
+Scrape matches from yalla-shoot.direct → generate playlist.m3u
+Flow: matches-today → player page (w9.mkooraa.com) → iframe player (9.tvkoraa.com) → stream URLs
 """
 
 import re
 import time
-import json
-import base64
-import html as html_mod
-import threading
-import argparse
-from datetime import datetime, timezone, timedelta
-from urllib.parse import urlparse
-from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
-import seleniumbase
+from datetime import datetime, timedelta, timezone
 from bs4 import BeautifulSoup
-from curl_cffi import requests as cffi_requests
-from seleniumbase import Driver
-from playwright.sync_api import sync_playwright
-from camoufox.sync_api import Camoufox
+from curl_cffi import requests
+from urllib.parse import urlparse
 
-# ===================== KONFIG =====================
-BASE = "https://thuckhuyatv1.com"
-VIDEO_API = "https://video.footballvn.cc/videoInfo/getMatchVideoUrl"
-WIB = timezone(timedelta(hours=7))
-OUTPUT_FILE = "playlist.m3u"
-MAX_PAGES = 20
-DELAY = 0.5
-MAX_WORKERS = 7
-IMPERSONATE = "chrome"
-DEBUG = True 
+# ─── Config ───────────────────────────────────────────────
+UA = ("Mozilla/5.0 (Linux; Android 10; K) "
+      "AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/158.0.0.0 Mobile Safari/537.36")
+BASE_URL = "https://yalla-shoot.direct"
+MATCHES_URL = f"{BASE_URL}/matches-today/"
+OUTPUT = "playlist.m3u"
+DELAY = 1.5  # delay between requests (seconds)
 
-HEADERS_UA = (
-    "Mozilla/5.0 (Linux; Android 10; K) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/158.0.0.0 Mobile Safari/537.36"
-)
+# Riyadh = UTC+3, WIB = UTC+7 → offset +4h
+RIYADH_TZ = timezone(timedelta(hours=3))
+WIB_TZ = timezone(timedelta(hours=7))
 
-EXTRA_HEADERS = {
-    "accept-language": "id-ID,id;q=0.5",
-}
-
-# ===================== SESSIONS =====================
-_session = cffi_requests.Session()
-_sb_lock = threading.Lock()
-_cm_lock = threading.Lock()
-_pw_lock = threading.Lock()
-_cf_cookies = {}
+# ─── Session ──────────────────────────────────────────────
+session = requests.Session(impersonate="chrome")
+session.headers.update({
+    "User-Agent": UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "id-ID,id;q=0.8",
+})
 
 
-# ===================== SELENIUMBASE WARMUP =====================
-
-def sb_warmup(url=None):
-    global _cf_cookies
-    url = url or f"{BASE}/today"
-    with _sb_lock:
-        print("[*] SeleniumBase UC warmup...")
-        driver = Driver(uc=True)
-        try:
-            driver.uc_open_with_reconnect(url, 4)
-            for _ in range(15):
-                cookies = driver.get_cookies()
-                if any(c["name"] == "cf_clearance" for c in cookies):
-                    break
-                time.sleep(1)
-            cookies = driver.get_cookies()
-            for c in cookies:
-                _cf_cookies[c["name"]] = c["value"]
-            if "cf_clearance" in _cf_cookies:
-                print("[i] cf_clearance acquired (SB)")
-            else:
-                print("[!] cf_clearance NOT found (SB)")
-        except Exception as e:
-            print(f"[!] SeleniumBase: {e}")
-        finally:
-            driver.quit()
-    return _cf_cookies
+def fetch(url: str, referer: str = None) -> str:
+    """Fetch page with proper referer."""
+    headers = {}
+    if referer:
+        headers["Referer"] = referer
+    r = session.get(url, headers=headers, timeout=20)
+    r.raise_for_status()
+    time.sleep(DELAY)
+    return r.text
 
 
-# ===================== CAMOUFOX WARMUP =====================
-
-def cm_warmup(url=None):
-    global _cf_cookies
-    url = url or f"{BASE}/today"
-    with _cm_lock:
-        print("[*] Camoufox warmup...")
-        try:
-            with Camoufox(
-                headless=True,
-                geoip=True,
-                canvas_noise=False,
-                i_know_what_im_doing=True,
-            ) as browser:
-                context = browser.new_context()
-                page = context.new_page()
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-
-                for _ in range(20):
-                    cookies = context.cookies()
-                    if any(c["name"] == "cf_clearance" for c in cookies):
-                        break
-                    time.sleep(1)
-
-                cookies = context.cookies()
-                for c in cookies:
-                    _cf_cookies[c["name"]] = c["value"]
-                if "cf_clearance" in _cf_cookies:
-                    print("[i] cf_clearance acquired (Camoufox)")
-                else:
-                    print("[!] cf_clearance NOT found (Camoufox)")
-        except Exception as e:
-            print(f"[!] Camoufox: {e}")
-    return _cf_cookies
+def parse_time_riyadh(time_str: str) -> datetime:
+    """Convert '11:00 PM' (Riyadh) → datetime in WIB."""
+    dt = datetime.strptime(time_str.strip(), "%I:%M %p")
+    # Assume today in Riyadh
+    now_riyadh = datetime.now(RIYADH_TZ)
+    dt = dt.replace(year=now_riyadh.year,
+                    month=now_riyadh.month,
+                    day=now_riyadh.day,
+                    tzinfo=RIYADH_TZ)
+    # Convert to WIB
+    dt_wib = dt.astimezone(WIB_TZ)
+    return dt_wib
 
 
-# ===================== PLAYWRIGHT WARMUP =====================
+def scrape_matches() -> list[dict]:
+    """Scrape all matches from the main page."""
+    html = fetch(MATCHES_URL, referer=BASE_URL + "/")
+    soup = BeautifulSoup(html, "html.parser")
+    matches = []
 
-def pw_warmup(url=None):
-    global _cf_cookies
-    url = url or f"{BASE}/today"
-    with _pw_lock:
-        print("[*] Playwright warmup...")
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(
-                    headless=True,
-                    args=["--no-sandbox"],
-                )
-                ctx = browser.new_context(
-                    user_agent=HEADERS_UA,
-                    locale="id-ID",
-                    viewport={"width": 390, "height": 844},
-                )
-                ctx.add_init_script("""
-                    Object.defineProperty(navigator, 'webdriver',
-                        {get: () => undefined});
-                    window.chrome = { runtime: {} };
-                """)
-                page = ctx.new_page()
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-
-                for _ in range(20):
-                    cookies = ctx.cookies()
-                    if any(c["name"] == "cf_clearance" for c in cookies):
-                        break
-                    time.sleep(1)
-
-                cookies = ctx.cookies()
-                for c in cookies:
-                    _cf_cookies[c["name"]] = c["value"]
-                if "cf_clearance" in _cf_cookies:
-                    print("[i] cf_clearance acquired (PW)")
-                else:
-                    print("[!] cf_clearance NOT found (PW)")
-                browser.close()
-        except Exception as e:
-            print(f"[!] Playwright: {e}")
-    return _cf_cookies
-
-
-def get_cookies_header():
-    if not _cf_cookies:
-        return ""
-    return "; ".join(f"{k}={v}" for k, v in _cf_cookies.items())
-
-
-def inject_cookies(headers):
-    cookie_str = get_cookies_header()
-    if cookie_str:
-        h = dict(headers)
-        h["cookie"] = cookie_str
-        return h
-    return headers
-
-
-def refresh_cookies(url=None):
-    url = url or f"{BASE}/today"
-    sb_warmup(url)
-    if "cf_clearance" not in _cf_cookies:
-        cm_warmup(url)
-    if "cf_clearance" not in _cf_cookies:
-        pw_warmup(url)
-
-
-# ===================== UTILS =====================
-
-def clean(t):
-    t = html_mod.unescape(t)
-    t = t.replace(",", " ").replace('"', "'").strip()
-    return re.sub(r"\s+", " ", t)
-
-
-def get_stream_domain_referrer(url):
-    p = urlparse(url)
-    return f"{p.scheme}://{p.netloc}/"
-
-
-def b64_decode(s):
-    s = s.strip()
-    # URL-safe → standard
-    s = s.replace("-", "+").replace("_", "/")
-    pad = 4 - len(s) % 4
-    if pad != 4:
-        s += "=" * pad
-    return base64.b64decode(s).decode("utf-8", errors="ignore")
-
-
-def b64_encode(s):
-    return base64.b64encode(s.encode()).decode()
-
-
-def parse_match_time_vn(time_str):
-    now = datetime.now(tz=WIB)
-    m = re.match(
-        r"(Hôm nay|Ngày mai)\s+(\d{2}:\d{2})", time_str
-    )
-    if not m:
-        return time_str
-    day_word, hm = m.group(1), m.group(2)
-    h, mi = map(int, hm.split(":"))
-    if day_word == "Hôm nay":
-        dt = now.replace(hour=h, minute=mi, second=0)
-    else:
-        dt = (now + timedelta(days=1)).replace(
-            hour=h, minute=mi, second=0
-        )
-    return dt.strftime("%Y-%m-%d %H:%M")
-
-
-def sort_key(s):
-    ts = s.get("time_sort", 0)
-    return (1 if ts == 0 else 0, ts)
-
-
-# ===================== FETCH =====================
-
-def fetch_page(url, retries=3):
-    h = inject_cookies(EXTRA_HEADERS)
-    for attempt in range(retries):
-        try:
-            r = _session.get(
-                url, headers=h,
-                impersonate=IMPERSONATE,
-                timeout=30
-            )
-            if r.status_code == 200:
-                return r.text
-            elif r.status_code == 429:
-                time.sleep((attempt + 1) * 3)
-                continue
-            elif r.status_code == 403:
-                print(f"    [!] 403, refresh cookie")
-                refresh_cookies(url)
-                h = inject_cookies(EXTRA_HEADERS)
-                continue
-            else:
-                return ""
-        except Exception:
-            if attempt < retries - 1:
-                time.sleep(2 * (attempt + 1))
-            else:
-                return ""
-    return ""
-
-
-# ===================== VIDEO DECODE =====================
-
-def decode_video_response(resp_json):
-    urls = []
-    url_field = resp_json.get("url", "")
-    if not url_field:
-        return urls
-    try:
-        inner_str = b64_decode(url_field)
-        if DEBUG:
-            print(f"        [DEBUG] inner: {inner_str[:100]}")
-        inner = json.loads(inner_str)
-        for key in ("vul", "mvu"):
-            val = inner.get(key, "")
-            if val:
-                try:
-                    decoded = b64_decode(val)
-                    if decoded.startswith("http"):
-                        urls.append(decoded)
-                except Exception:
-                    if val.startswith("http"):
-                        urls.append(val)
-    except Exception as e:
-        print(f"        [!] Decode: {e}")
-        if DEBUG:
-            print(f"        [DEBUG] raw url field: {url_field[:100]}")
-    return urls
-
-
-# ===================== STREAM INTERCEPT (THREADED) =====================
-
-def _intercept_one(idx, total, match):
-    du = match["detail_url"]
-    if not du:
-        return du, []
-
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--no-sandbox"],
-            )
-            ctx = browser.new_context(
-                user_agent=HEADERS_UA,
-                locale="id-ID",
-                viewport={"width": 390, "height": 844},
-            )
-            ctx.add_init_script("""
-                Object.defineProperty(navigator, 'webdriver',
-                    {get: () => undefined});
-                window.chrome = { runtime: {} };
-            """)
-            page = ctx.new_page()
-            captured = []
-
-            def on_response(resp):
-                if "getMatchVideoUrl" in resp.url:
-                    try:
-                        body = resp.json()
-                        if DEBUG:
-                            print(f"        [DEBUG] API: {str(body)[:150]}")
-                        captured.extend(decode_video_response(body))
-                    except Exception as e:
-                        if DEBUG:
-                            try:
-                                print(f"        [DEBUG] resp: {resp.text[:200]}")
-                            except Exception:
-                                pass
-                        print(f"        [!] Intercept: {e}")
-
-            page.on("response", on_response)
-            try:
-                page.goto(du, wait_until="networkidle", timeout=30000)
-                page.wait_for_timeout(2000)
-            except Exception:
-                pass
-            browser.close()
-
-        status = f"{len(captured)} stream" if captured else "NO stream"
-        print(f"  [{idx}/{total}] {match['home']} vs {match['away']}: {status}")
-        return du, captured
-    except Exception as e:
-        print(f"  [{idx}/{total}] {match['home']}: [!] {e}")
-        return du, []
-
-
-def _intercept_all(matches):
-    results = {}
-    total = len(matches)
-    print(f"\n[*] Intercepting {total} matches ({MAX_WORKERS} threads)...")
-
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {
-            pool.submit(_intercept_one, i + 1, total, m): m
-            for i, m in enumerate(matches)
-        }
-        for f in as_completed(futs):
-            try:
-                du, urls = f.result()
-                results[du] = urls
-            except Exception as e:
-                print(f"  [!] {e}")
-    return results
-
-
-# ===================== LISTING =====================
-
-def fetch_all_matches():
-    print("[*] Mengambil daftar match...")
-    all_items = []
-    for page in range(1, MAX_PAGES + 1):
-        url = (f"{BASE}/today" if page == 1
-               else f"{BASE}/today?pageNum={page}")
-        try:
-            html = fetch_page(url)
-            if not html:
-                break
-            soup = BeautifulSoup(html, "html.parser")
-            items = soup.find_all("bongda")
-            if not items:
-                break
-            for item in items:
-                match = parse_match_item(item)
-                if match:
-                    all_items.append(match)
-            print(f"    -> Page {page}: {len(items)}")
-            tips = soup.find("div", id="pageTips")
-            if tips:
-                m = re.search(r"of\s+(\d+)\s+items", tips.get_text())
-                if m and len(all_items) >= int(m.group(1)):
-                    break
-            if len(items) < 5:
-                break
-            time.sleep(DELAY)
-        except Exception as e:
-            print(f"    [!] Page {page}: {e}")
-            break
-    print(f"    Total: {len(all_items)}")
-    return all_items
-
-
-def parse_match_item(item):
-    try:
-        td = item.find("div", class_="football_item_title")
-        if not td:
-            return None
-        divs = td.find_all("div")
-        league = divs[0].get_text(strip=True) if divs else ""
-        time_raw = divs[1].get_text(strip=True) if len(divs) > 1 else ""
-
-        teams = item.find_all("div", class_="team-item")
+    for card in soup.select("div.AY_Match"):
+        teams = card.select("div.TM_Name")
         if len(teams) < 2:
-            return None
+            continue
 
-        hn, hl, an, al = "", "", "", ""
-        i1, n1 = teams[0].find("img"), teams[0].find("div", class_="team-name")
-        if i1: hl = i1.get("src", "")
-        if n1: hn = n1.get_text(strip=True)
-        i2, n2 = teams[1].find("img"), teams[1].find("div", class_="team-name")
-        if i2: al = i2.get("src", "")
-        if n2: an = n2.get_text(strip=True)
+        team1 = teams[0].get_text(strip=True)
+        team2 = teams[1].get_text(strip=True)
 
-        a = item.find("a", class_="football_item_team_info")
-        du = ""
-        if a:
-            h = a.get("href", "")
-            if h.startswith("/"): du = f"{BASE}{h}"
-            elif h.startswith("http"): du = h
+        # Logos
+        logos = card.select("div.TM_Logo img")
+        logo1 = logos[0].get("data-src", "") if len(logos) > 0 else ""
+        logo2 = logos[1].get("data-src", "") if len(logos) > 1 else ""
 
-        tl = parse_match_time_vn(time_raw)
-        ts = 0
+        # Time
+        time_el = card.select_one("span.MT_Time")
+        time_str = time_el.get_text(strip=True) if time_el else "00:00 AM"
+
+        # Tournament
+        tour_el = card.select_one("div.TourName")
+        tournament = tour_el.get_text(strip=True) if tour_el else "Lainnya"
+
+        # Player link
+        link_el = card.select_one("a[href]")
+        player_url = link_el["href"] if link_el else ""
+
+        if not player_url or player_url == "/":
+            continue
+
+        dt_wib = parse_time_riyadh(time_str)
+
+        matches.append({
+            "team1": team1,
+            "team2": team2,
+            "logo1": logo1,
+            "logo2": logo2,
+            "time_str": time_str,
+            "dt_wib": dt_wib,
+            "tournament": tournament,
+            "player_url": player_url,
+        })
+
+    return matches
+
+
+def extract_streams(player_url: str) -> list[dict]:
+    """
+    Follow: player page → iframe → extract stream URLs.
+    Returns list of {url, referrer, user_agent}
+    """
+    streams = []
+
+    # Step 1: Fetch the web player page (e.g., w9.mkooraa.com/sport-hd1/)
+    try:
+        html = fetch(player_url, referer=BASE_URL + "/")
+    except Exception as e:
+        print(f"  [WARN] Cannot fetch {player_url}: {e}")
+        return streams
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    # Step 2: Find iframe src (the actual player, e.g., 9.tvkoraa.com/...)
+    iframes = soup.select("iframe[src]")
+    iframe_urls = []
+    for iframe in iframes:
+        src = iframe.get("src", "")
+        if src and src.startswith("http"):
+            iframe_urls.append(src)
+
+    # Also check .video-serv links
+    for a in soup.select(".video-serv a[href]"):
+        href = a.get("href", "")
+        if href.startswith("http") and href not in iframe_urls:
+            iframe_urls.append(href)
+
+    if not iframe_urls:
+        print(f"  [WARN] No iframe found in {player_url}")
+        return streams
+
+    # Step 3: Fetch each player page and extract streams
+    seen = set()
+    for iframe_url in iframe_urls:
         try:
-            dt = datetime.strptime(tl, "%Y-%m-%d %H:%M").replace(tzinfo=WIB)
-            ts = int(dt.timestamp())
-        except Exception:
-            pass
+            player_html = fetch(iframe_url, referer=player_url)
+        except Exception as e:
+            print(f"  [WARN] Cannot fetch {iframe_url}: {e}")
+            continue
 
-        return {
-            "league": clean(league),
-            "home": clean(hn),
-            "away": clean(an),
-            "home_logo": hl,
-            "away_logo": al,
-            "time_label": tl,
-            "time_sort": ts,
-            "detail_url": du,
-        }
-    except Exception:
-        return None
+        # Determine referrer = domain of the player (e.g., https://9.tvkoraa.com/)
+        parsed = urlparse(iframe_url)
+        referrer = f"{parsed.scheme}://{parsed.netloc}/"
 
-
-# ===================== M3U =====================
-
-def generate_m3u(matches, stream_map):
-    entries = []
-    for m in matches:
-        title = (f"{m['league']} {m['home']} "
-                 f"VS {m['away']} [{m['time_label']}]")
-        logo = m["home_logo"] or m["away_logo"]
-        urls = stream_map.get(m["detail_url"], [])
-        if urls:
-            for u in urls:
-                entries.append({
-                    "title": clean(title),
-                    "logo": logo,
-                    "league": m["league"],
-                    "url": u,
-                    "time_sort": m["time_sort"],
+        # Extract stream URLs from the player HTML
+        # Pattern 1: source:"URL" or source:'URL'
+        src_pattern = re.compile(
+            r'source\s*[:=]\s*["\']([^"\']+\.(?:m3u8|flv|mpd|ts|php))["\']',
+            re.IGNORECASE
+        )
+        for m in src_pattern.finditer(player_html):
+            stream_url = m.group(1).strip()
+            if stream_url not in seen:
+                seen.add(stream_url)
+                streams.append({
+                    "url": stream_url,
+                    "referrer": referrer,
+                    "user_agent": UA,
                 })
-        else:
-            entries.append({
-                "title": clean(title),
+
+        # Pattern 2: direct URL in src attributes
+        src_attr_pattern = re.compile(
+            r'src\s*=\s*["\']([^"\']+\.(?:m3u8|flv|mpd|ts|php))["\']',
+            re.IGNORECASE
+        )
+        for m in src_attr_pattern.finditer(player_html):
+            stream_url = m.group(1).strip()
+            if stream_url not in seen:
+                seen.add(stream_url)
+                streams.append({
+                    "url": stream_url,
+                    "referrer": referrer,
+                    "user_agent": UA,
+                })
+
+        # Pattern 3: any http URL ending in stream extensions
+        url_pattern = re.compile(
+            r'(https?://[^\s"\'<>]+\.(?:m3u8|flv|mpd|ts|php))',
+            re.IGNORECASE
+        )
+        for m in url_pattern.finditer(player_html):
+            stream_url = m.group(1).strip().rstrip('"\'\\')
+            if stream_url not in seen:
+                seen.add(stream_url)
+                streams.append({
+                    "url": stream_url,
+                    "referrer": referrer,
+                    "user_agent": UA,
+                })
+
+        # Step 4: Check ?serv=N variants for additional streams
+        base_player = iframe_url.split("?")[0]
+        for serv in range(1, 9):
+            serv_url = f"{base_player}?serv={serv}"
+            if serv_url == iframe_url:
+                continue
+            try:
+                serv_html = fetch(serv_url, referer=player_url)
+                for m in src_pattern.finditer(serv_html):
+                    stream_url = m.group(1).strip()
+                    if stream_url not in seen:
+                        seen.add(stream_url)
+                        streams.append({
+                            "url": stream_url,
+                            "referrer": referrer,
+                            "user_agent": UA,
+                        })
+                for m in url_pattern.finditer(serv_html):
+                    stream_url = m.group(1).strip().rstrip('"\'\\')
+                    if stream_url not in seen:
+                        seen.add(stream_url)
+                        streams.append({
+                            "url": stream_url,
+                            "referrer": referrer,
+                            "user_agent": UA,
+                        })
+            except Exception:
+                continue
+
+    return streams
+
+
+def generate_m3u(matches: list[dict]) -> str:
+    """Generate M3U content sorted by WIB time."""
+    lines = ["#EXTM3U"]
+    all_entries = []
+
+    for i, match in enumerate(matches, 1):
+        name = f"{match['team1']} vs {match['team2']}"
+        logo = match['logo1']  # use team1 logo as channel logo
+        group = match['tournament']
+        dt_wib = match['dt_wib']
+
+        # Format: "HH:MM DD/MM"
+        time_label = dt_wib.strftime("%H:%M %d/%m")
+        title = f"{name} ({time_label} WIB)"
+
+        print(f"[{i}/{len(matches)}] {name} → {match['player_url']}")
+
+        streams = extract_streams(match['player_url'])
+
+        if not streams:
+            # No stream found, still add entry with player URL as fallback
+            all_entries.append({
+                "dt_wib": dt_wib,
+                "name": title,
                 "logo": logo,
-                "league": m["league"],
-                "url": m["detail_url"],
-                "time_sort": m["time_sort"],
+                "group": group,
+                "url": match['player_url'],
+                "referrer": match['player_url'],
+                "user_agent": UA,
+            })
+            continue
+
+        for j, stream in enumerate(streams):
+            suffix = f" [Server {j+1}]" if len(streams) > 1 else ""
+            all_entries.append({
+                "dt_wib": dt_wib,
+                "name": f"{title}{suffix}",
+                "logo": logo,
+                "group": group,
+                "url": stream['url'],
+                "referrer": stream['referrer'],
+                "user_agent": stream['user_agent'],
             })
 
-    entries.sort(key=sort_key)
-    lines = ["#EXTM3U"]
-    seen = set()
-    for e in entries:
-        u = e["url"]
-        if u in seen:
-            continue
-        seen.add(u)
-        ref = get_stream_domain_referrer(u)
-        lines.append(
-            f'#EXTINF:-1 tvg-id="" '
-            f'tvg-name="{e["title"]}" '
-            f'tvg-logo="{e["logo"]}" '
-            f'group-title="{e["league"]}",{e["title"]}'
+    # Sort by WIB time
+    all_entries.sort(key=lambda x: x["dt_wib"])
+
+    # Write M3U
+    for e in all_entries:
+        extinf = (
+            f'#EXTINF:-1 tvg-logo="{e["logo"]}" '
+            f'group-title="{e["group"]}",{e["name"]}'
         )
-        lines.append(u)
-        lines.append(f"#EXTVLCOPT:http-referrer={ref}")
-    return "\n".join(lines) + "\n"
+        lines.append(extinf)
+        lines.append(f'#EXTVLCOPT:http-user-agent={e["user_agent"]}')
+        lines.append(f'#EXTVLCOPT:http-referrer={e["referrer"]}')
+        lines.append(e["url"])
+        lines.append("")  # blank line between entries
 
+    return "\n".join(lines)
 
-# ===================== MAIN =====================
 
 def main():
-    global DEBUG
+    print("🔍 Scraping matches...")
+    matches = scrape_matches()
+    print(f"   Found {len(matches)} matches\n")
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--debug", action="store_true")
-    args = parser.parse_args()
-    if args.debug:
-        DEBUG = True
+    if not matches:
+        print("No matches found. Exiting.")
+        return
 
-    print("=" * 45)
-    print("  M3U Generator - thuckhuyatv1.com")
-    print(f"  Workers: {MAX_WORKERS} (no proxy)")
-    print("  curl_cffi(chrome) + SB + Camoufox + PW")
-    print("=" * 45)
+    print("📡 Extracting streams & generating M3U...\n")
+    m3u_content = generate_m3u(matches)
 
-    # 1. Warmup cookie
-    refresh_cookies()
+    with open(OUTPUT, "w", encoding="utf-8") as f:
+        f.write(m3u_content)
 
-    # 2. Ambil listing
-    matches = fetch_all_matches()
-
-    # 3. Intercept semua stream (parallel)
-    stream_map = _intercept_all(matches)
-
-    # 4. Generate M3U
-    total_streams = sum(len(v) for v in stream_map.values())
-    print(f"\n[*] Total matches: {len(matches)}")
-    print(f"    Total streams: {total_streams}")
-
-    m3u = generate_m3u(matches, stream_map)
-    out = Path(OUTPUT_FILE)
-    out.write_text(m3u, encoding="utf-8")
-    print(f"[OK] {out.resolve()}")
-    print(f"     {out.stat().st_size / 1024:.1f} KB")
-
-    if DEBUG:
-        print(f"\n[DEBUG] Done.")
+    print(f"\n✅ Done! Saved → {OUTPUT}")
+    print(f"   Total entries: {m3u_content.count('#EXTINF')}")
 
 
 if __name__ == "__main__":
