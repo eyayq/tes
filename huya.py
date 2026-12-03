@@ -1,4 +1,4 @@
-import requests
+from curl_cffi import requests as cr
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse, parse_qs
 from datetime import datetime, timedelta, timezone
@@ -10,22 +10,26 @@ import json
 BASE = "https://rakettv.win"
 WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"
-HEADERS = {
-    "User-Agent": UA,
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "id-ID,id;q=0.5",
-}
+IMPERSONATE = "chrome"  # TLS fingerprint Chrome
 MAX_WORKERS = 5
 
 def get_soup(url):
-    r = requests.get(url, headers=HEADERS, timeout=30)
+    r = cr.get(url, impersonate=IMPERSONATE, timeout=30)
     r.raise_for_status()
     return BeautifulSoup(r.text, "html.parser")
 
 def get_json(url):
-    r = requests.get(url, headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    return r.json()
+    r = cr.get(url, impersonate=IMPERSONATE, timeout=15)
+    if r.status_code != 200:
+        return None
+    try:
+        return r.json()
+    except:
+        return None
+
+def get_raw(url):
+    r = cr.get(url, impersonate=IMPERSONATE, timeout=15)
+    return r
 
 # ─── Scrape list match (HANYA LIVE) ───
 
@@ -44,7 +48,6 @@ def scrape_matches():
         if not href or "/sports/" not in href:
             continue
 
-        # "Live now" ada di teks <li>, bukan <a>
         li_text = li.get_text(" ", strip=True)
         if "live now" not in li_text.lower():
             continue
@@ -55,7 +58,6 @@ def scrape_matches():
         date_ms = qs.get("date", [None])[0]
 
         title = a.get_text(strip=True)
-
         league = ""
         if "·" in li_text:
             league = li_text.split("·")[-1].strip()
@@ -78,7 +80,7 @@ def scrape_matches():
         })
     return matches
 
-# ─── Parse halaman match (JSON-LD + stream) ───
+# ─── Parse halaman match ───
 
 def parse_match_page(url):
     soup = get_soup(url)
@@ -88,7 +90,6 @@ def parse_match_page(url):
         "streams": [], "player_domain": None,
     }
 
-    # JSON-LD → SportsEvent
     for script in soup.find_all("script", type="application/ld+json"):
         try:
             data = json.loads(script.string or "")
@@ -107,12 +108,12 @@ def parse_match_page(url):
         if h1:
             meta["name"] = h1.get_text(strip=True).replace(" live stream", "")
 
-    # Stream
     match_id = urlparse(url).path.split("/")[-1]
     meta["streams"], meta["player_domain"] = try_get_streams(match_id, url)
     return meta
 
 def try_get_streams(match_id, page_url):
+    # Banyak pola API yang dicoba
     api_patterns = [
         f"{BASE}/api/match/{match_id}",
         f"{BASE}/api/matches/{match_id}",
@@ -122,33 +123,26 @@ def try_get_streams(match_id, page_url):
         f"{BASE}/api/v1/matches/{match_id}",
         f"{BASE}/api/live/{match_id}",
         f"{BASE}/api/channels/{match_id}",
+        f"{BASE}/api/streams/{match_id}",
+        f"{BASE}/api/player/{match_id}",
+        f"{BASE}/api/source/{match_id}",
+        f"{BASE}/api/sources/{match_id}",
+        f"{BASE}/api/match/{match_id}/streams",
+        f"{BASE}/api/match/{match_id}/channels",
+        f"{BASE}/api/match/{match_id}/sources",
     ]
-    for api_url in api_patterns:
-        try:
-            r = requests.get(api_url, headers=HEADERS, timeout=10)
-            if r.status_code == 200:
-                data = r.json()
-                streams = []
-                for key in ("sources", "streams", "channels", "data"):
-                    arr = data.get(key, [])
-                    if isinstance(arr, list):
-                        for s in arr:
-                            if isinstance(s, dict):
-                                u = s.get("source") or s.get("url") or s.get("stream") or ""
-                            else:
-                                u = str(s)
-                            if u.startswith("http"):
-                                streams.append(u)
-                    elif isinstance(arr, str) and arr.startswith("http"):
-                        streams.append(arr)
-                if streams:
-                    pd = urlparse(streams[0]).netloc
-                    print(f"    [API OK] {api_url}")
-                    return streams, pd
-        except:
-            continue
 
-    # Fallback: iframe/script di halaman
+    for api_url in api_patterns:
+        data = get_json(api_url)
+        if not data:
+            continue
+        streams = extract_streams_from_json(data)
+        if streams:
+            pd = urlparse(streams[0]).netloc
+            print(f"    [API OK] {api_url}")
+            return streams, pd
+
+    # Fallback: scrape HTML (iframe/script)
     soup = get_soup(page_url)
     streams = []
     pd = None
@@ -171,7 +165,37 @@ def try_get_streams(match_id, page_url):
                     pd = d
     return streams, pd
 
-# ─── Process per match (thread-safe) ───
+def extract_streams_from_json(data):
+    """Cari URL stream dari berbagai format JSON."""
+    streams = []
+    if not isinstance(data, dict):
+        return streams
+
+    # Langsung di root
+    for key in ("sources", "streams", "channels", "data", "result"):
+        arr = data.get(key)
+        if isinstance(arr, list):
+            for s in arr:
+                u = ""
+                if isinstance(s, dict):
+                    u = (s.get("source") or s.get("url") or
+                         s.get("stream") or s.get("file") or "")
+                elif isinstance(s, str):
+                    u = s
+                if u.startswith("http"):
+                    streams.append(u)
+        elif isinstance(arr, str) and arr.startswith("http"):
+            streams.append(arr)
+
+    # Nested: data.sources, data.data.sources, dll
+    for v in data.values():
+        if isinstance(v, dict):
+            sub = extract_streams_from_json(v)
+            streams.extend(sub)
+
+    return streams
+
+# ─── Process per match ───
 
 def process_match(m):
     try:
@@ -189,7 +213,7 @@ def build_m3u(all_matches, out="playlist.m3u"):
     total = 0
 
     if not all_matches:
-        print("Tidak ada match live saat ini.")
+        print("Tidak ada match live.")
         with open(out, "w", encoding="utf-8") as f:
             f.write("#EXTM3U\n")
         return
@@ -255,7 +279,7 @@ def build_m3u(all_matches, out="playlist.m3u"):
 
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"\nSelesai: {total} entry (live only) -> {out}")
+    print(f"\nSelesai: {total} entry -> {out}")
 
 def main():
     print("Scrape rakettv.win/sports (LIVE only) ...")
