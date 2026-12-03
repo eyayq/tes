@@ -1,569 +1,689 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080
-https://pulltx.cqsycw.com/live/202_6110182_1.m3u8?txSecret=a053195124317dc18a8589f334238fe6&txTime=6B119728
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Croatia U17 VS Argentina U17 [2026-12-03 21:00] 1920x1080
-https://pulltxra.qqtidg.com/live/202_6110182_1.flv?txSecret=21aedf7d3cd95afa4bc112e79b6b2e9b&txTime=6B1195FC
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MwarmCiyyK3hDYuDg.m3u8?txSecret=d59ba168cf3d88f376ad7235d67a21bf&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6MwarmCiyyK3hDYuDg.m3u8?txSecret=6a3feace9963096ed724fdf32c8c516b&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MwarmCiyyK3hDYuDg.flv?txSecret=e5747fe904b79e4270370574e77c2f98&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6MwarmCiyyK3hDYuDg.flv?txSecret=2d4db6578da69b6c705848cf6815410a&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078
-https://pulltx.cqsycw.com/live/202_5677465_1.m3u8?txSecret=71a3edea3322b434dbc5279e6aaa047d&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_5677465_1.m3u8?txSecret=88936ea9146458bb55f3ccbbef879b60&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Liga Pro Saudi Al Shabab VS Al Ettifaq [2026-12-03 21:40] 1920x1078
-https://pulltxra.qqtidg.com/live/202_5677465_1.flv?txSecret=65abe8dbf43ed0e2e9dfb242c419a1d6&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_5677465_1.flv?txSecret=139bc10934196456c8cb8fa81d880e72&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MwarmCiz5uVJf2egN.m3u8?txSecret=ab55ef89293fd80cae20413cccbde18d&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6MwarmCiz5uVJf2egN.m3u8?txSecret=d75ed5ffd30d2ba2a0acbeeca5de6112&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MwarmCiz5uVJf2egN.flv?txSecret=142b56a960ebb16a73bc48ea8af771d6&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6MwarmCiz5uVJf2egN.flv?txSecret=3b7a81af018f0f4e30b6283ade010818&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078
-https://pulltx.cqsycw.com/live/202_5677464_1.m3u8?txSecret=22af037e3b83c236d2ddaae8b3e049af&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_5677464_1.m3u8?txSecret=4597b9f3461a7f8e5811f969c6911937&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Liga Pro Saudi Al Taawoun VS Abha [2026-12-03 21:45] 1920x1078
-https://pulltxra.qqtidg.com/live/202_5677464_1.flv?txSecret=57658f2586bc6925559c924b2583bb4c&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_5677464_1.flv?txSecret=173c4ae4b443a04c21f7b9010da90c2a&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltx.cqsycw.com/live/sd-6wXsn9AYVAU8HLzKVG.m3u8?txSecret=0649ea9a0e45015e2e50ae7ca65b6945&txTime=6B119728
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Doubles Boris Arias/Ignacio Carou VS Joao Victor Couto Loureiro/Wilson Leite [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/70630948070da4ffc0bd53c0ee065425.png" group-title="Tenis",ATP Challenger Temuco Chile Men Doubles Boris Arias/Ignacio Carou VS Joao Victor Couto Loureiro/Wilson Leite [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU2uBS31BJ8qU2.m3u8?txSecret=45bacbf0b492b06a011bb0ce270241a4&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltxra.qqtidg.com/live/sd-6wXsn9AYVAU8HLzKVG.flv?txSecret=6c31ed5c532653312e1e07edc52fc04d&txTime=6B1195FC
-#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltx.cqsycw.com/live/201_6043827_1.m3u8?txSecret=ee4e8dd62efff3449534695a3dd3ff29&txTime=6B119728
-#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
-https://pulltxra.qqtidg.com/live/201_6043827_1.flv?txSecret=63b25a091624e69d97055a42bed67978&txTime=6B1195FC
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Doubles Boris Arias/Ignacio Carou VS Joao Victor Couto Loureiro/Wilson Leite [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/70630948070da4ffc0bd53c0ee065425.png" group-title="Tenis",ATP Challenger Temuco Chile Men Doubles Boris Arias/Ignacio Carou VS Joao Victor Couto Loureiro/Wilson Leite [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU2uBS31BJ8qU2.flv?txSecret=bbd7480a3c9bcc105629b80c3663e5b0&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxjot45HMkPtyFzSA.m3u8?txSecret=4dfc191c7ab18d10b2c81e82f0ad4164&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjot45HMkPtyFzSA.m3u8?txSecret=f0d18984621b63dbf8da98d2e8ae1cd2&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxjot45HMkPtyFzSA.flv?txSecret=a41009954336db04db745eb646211704&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjot45HMkPtyFzSA.flv?txSecret=e473becdd8b3ff527125d81d39c633a5&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080
-https://pulltx.cqsycw.com/live/202_6110181_1.m3u8?txSecret=2d0706bd8b73983f1c3b76943965011b&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6110181_1.m3u8?txSecret=1e9fc7f887ebc2e3e82c3e3790a989bc&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/8f1cede667dd40babe801d43821420aa.png" group-title="Sepak Bola",Piala Dunia U17 Brazil U17 VS Morocco U17 [2026-12-03 22:00] 1920x1080
-https://pulltxra.qqtidg.com/live/202_6110181_1.flv?txSecret=581424f3adf9553cd1f0cef97c5787c4&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6110181_1.flv?txSecret=1dee3070a8fd040209687c2d4ed94efe&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Valerio Aboian VS Johan Alexander Rodriguez Rodriguez [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Valerio Aboian VS Johan Alexander Rodriguez Rodriguez [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU3eLKP7a5ZoLa.m3u8?txSecret=2ffa59b032ccb45bec115ac21648c7af&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Valerio Aboian VS Johan Alexander Rodriguez Rodriguez [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Valerio Aboian VS Johan Alexander Rodriguez Rodriguez [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU3eLKP7a5ZoLa.flv?txSecret=783ad4fdc33ddb2237d6cf629dcc8fea&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Miguel Tobon VS Radu David Turcanu [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Miguel Tobon VS Radu David Turcanu [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU3eLCnfxe63st.m3u8?txSecret=508570c3817eb59e433f50a3deaac9f8&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Miguel Tobon VS Radu David Turcanu [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Miguel Tobon VS Radu David Turcanu [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU3eLCnfxe63st.flv?txSecret=90b3e42b55e4cef589a69ff90c20ee33&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Facundo Mena VS Lorenzo Claverie [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Facundo Mena VS Lorenzo Claverie [2026-12-03 22:00] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU3eLEz9q7uy2n.m3u8?txSecret=b98ddfb1f8dae4b81302cbcd5990948c&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Facundo Mena VS Lorenzo Claverie [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/458d81f6e7e0c9700f4694c3edab39b1.png" group-title="Tenis",ATP Challenger Bogota (Los Lagartos) Colombia Men Singles Facundo Mena VS Lorenzo Claverie [2026-12-03 22:00] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU3eLEz9q7uy2n.flv?txSecret=7fd49b5c7cc317d7b93a6364d855e3c6&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Tenis",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6SkkNU2tqzVVhBKhn6.m3u8?txSecret=0db4325735898c16094751b7d3fcfe90&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6SkkNU2tqzVVhBKhn6.m3u8?txSecret=abefa04c7023b41ae66651034835809f&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/b72863988ccb380d15c23acd1d111043.png" group-title="Tenis",ATP Challenger Temuco Chile Men Singles Federico Agustin Gomez VS Javier Barranco Cosano [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6SkkNU2tqzVVhBKhn6.flv?txSecret=e0a3b32a022b99fb7a0721b2ee016c9d&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6SkkNU2tqzVVhBKhn6.flv?txSecret=2362a7e4357f845e2ee0039fbdbc5170&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltx.cqsycw.com/live/sd-6wXsn9AYVAU8HLzKVG.m3u8?txSecret=00a37485e6fa09139fbf5e345c2e8f33&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltxra.qqtidg.com/live/sd-6wXsn9AYVAU8HLzKVG.flv?txSecret=19d530e891e5ed236068ce4e9f063a22&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltx.cqsycw.com/live/201_6043827_1.m3u8?txSecret=8f04c986f30423007e7fcdece519f5d2&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/1d777f4679e117d0fc5996ac3dac6627.png" group-title="Basket",Kup Wanita Rusia Sparta and K Vidnoe Women VS Dynamo Moscow Women [2026-12-03 22:00] 640x360
+https://pulltxra.qqtidg.com/live/201_6043827_1.flv?txSecret=483ae7e696722a71f07fe89ac35df565&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxk46RmqgFxbusGr2.m3u8?txSecret=6dfb0a4053c46c56c41ecd8c19bf64eb&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxk46RmqgFxbusGr2.m3u8?txSecret=b823fa1ae85582b49d4324e7bd747c1d&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxk46RmqgFxbusGr2.flv?txSecret=e48cf785b3034d80a85fe5f641c2708a&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxk46RmqgFxbusGr2.flv?txSecret=511219dac93753b731a60938b3603334&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/202_6019779_1.m3u8?txSecret=2c179b1da551c0bdcf5b986eb998d55f&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6019779_1.m3u8?txSecret=9a92251571e37219ebb414fe3df07333&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/df788219029240c7d067b3e9c69cc56e.png" group-title="Sepak Bola",Turkish Cup Ankaragucu VS Genclerbirligi S.K. [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_6019779_1.flv?txSecret=f074b586b31fa2eff868fbd9545a9650&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6019779_1.flv?txSecret=0943f6c861cd91e0686c949419984cb6&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6MxjZfbyyMDz8Ha8oQ.m3u8?txSecret=6011bbaffbcc996617044cdb66d8b1f1&txTime=6B119728
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1920x1080
+https://pulltx.cqsycw.com/live/sd-6MxjZfbyyMDz8Ha8oQ.m3u8?txSecret=62a0a687e5bad4bbb11cba38a853e86b&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6MxjZfbyyMDz8Ha8oQ.flv?txSecret=b6f68df331c25a137d0af762ea078423&txTime=6B1195FC
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1920x1080
+https://pulltxra.qqtidg.com/live/sd-6MxjZfbyyMDz8Ha8oQ.flv?txSecret=1009d37c5536a8b1b2d9387b12169039&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
-https://pulltx.cqsycw.com/live/202_5873201_1.m3u8?txSecret=014fdf91bc48e4fff3573602a2fda0e4&txTime=6B119728
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1280x720
+https://pulltx.cqsycw.com/live/202_5873201_1.m3u8?txSecret=d758880ad75477e4be1667771099629a&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_5873201_1.flv?txSecret=ed24125962d05da470a79846eab2388b&txTime=6B1195FC
+#EXTINF:-1 tvg-id="" tvg-name="Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/83de79c5af1aa8e7d2f4f445045c4b9d.png" group-title="Sepak Bola",Egypt League Cup Asyut Petroleum VS El Mokawloon El Arab [2026-12-03 22:10] 1280x720
+https://pulltxra.qqtidg.com/live/202_5873201_1.flv?txSecret=88fd183feed6a31fb0abb60b4677b07c&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Trnava Slovakia Men Double Daniel Blazka/Botond Kisantal VS Daniel Siniakov/Dominik Recek [2026-12-03 22:20] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/fb0f86e707ce7069a7a1977f19453169.png" group-title="Tenis",ATP Challenger Trnava Slovakia Men Double Daniel Blazka/Botond Kisantal VS Daniel Siniakov/Dominik Recek [2026-12-03 22:20] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU4PewbieAKHdY.m3u8?txSecret=fe800136c4c4eee88986185c7a3be2ff&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Trnava Slovakia Men Double Daniel Blazka/Botond Kisantal VS Daniel Siniakov/Dominik Recek [2026-12-03 22:20] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/fb0f86e707ce7069a7a1977f19453169.png" group-title="Tenis",ATP Challenger Trnava Slovakia Men Double Daniel Blazka/Botond Kisantal VS Daniel Siniakov/Dominik Recek [2026-12-03 22:20] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU4PewbieAKHdY.flv?txSecret=e8cad96cf9334fe5011134c6f784d534&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltx.cqsycw.com/live/sd-6MxjK1E3Nxd57HprKx.m3u8?txSecret=2631c952711e38935bb05f29ee071af9&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6MxjK1E3Nxd57HprKx.m3u8?txSecret=8746f637e54a1817cf2ee44278002839&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6MxjK1E3Nxd57HprKx.flv?txSecret=75cdc3b84602911c3da390ac12df3026&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6MxjK1E3Nxd57HprKx.flv?txSecret=48329e73f8a5bba0c0c05d883268cd1f&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltx.cqsycw.com/live/202_5897911_1.m3u8?txSecret=2406acfaa8b0e07940376fcc98937b5f&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_5897911_1.m3u8?txSecret=2dbeac125908fcb6757228515e8dd5de&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",Liga Pro UAE Al-Jazira(UAE) VS Al-Ain FC [2026-12-03 22:25] 1280x720
-https://pulltxra.qqtidg.com/live/202_5897911_1.flv?txSecret=0a1e58c92eb1b5602dcbddb4de501629&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_5897911_1.flv?txSecret=38d1c3d4558b6f0fbb199f2b7b61a7b4&txTime=6B119A34
+#EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Trnava Slovakia Men Double Lui Maxted/Max Wiskandt VS Ignasi Forcano/Mario Mansilla Diez [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/fb0f86e707ce7069a7a1977f19453169.png" group-title="Tenis",ATP Challenger Trnava Slovakia Men Double Lui Maxted/Max Wiskandt VS Ignasi Forcano/Mario Mansilla Diez [2026-12-03 22:30] 1280x720
+https://pulltx.cqsycw.com/live/sd-6SkkNU4PeyoCWe9CnS.m3u8?txSecret=f7185faf6cb73019f3f2aaec35d0b630&txTime=6B119B60
+#EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="ATP Challenger Trnava Slovakia Men Double Lui Maxted/Max Wiskandt VS Ignasi Forcano/Mario Mansilla Diez [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/v2/unique-tournament/fb0f86e707ce7069a7a1977f19453169.png" group-title="Tenis",ATP Challenger Trnava Slovakia Men Double Lui Maxted/Max Wiskandt VS Ignasi Forcano/Mario Mansilla Diez [2026-12-03 22:30] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6SkkNU4PeyoCWe9CnS.flv?txSecret=aab5698f0a4e4ac55cb2c03d950f032e&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6Mxjobp5AjYA5Vuk5t.m3u8?txSecret=bb5683217348921779c0c6847fef8e0f&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjobp5AjYA5Vuk5t.m3u8?txSecret=af275064f671f2b32c3f98338bd59926&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6Mxjobp5AjYA5Vuk5t.flv?txSecret=af43cdd559d13652d8c17a3c4f1f6932&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjobp5AjYA5Vuk5t.flv?txSecret=41c5be620f43b023b5f8da35a7419bff&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/202_6076010_1.m3u8?txSecret=0ee5c6cc1bd44276c985618ffa43a394&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6076010_1.m3u8?txSecret=a846a866bd84d11873ac10b504e0a68b&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Liga Bintang Qatar Al-Ahli Sports Club(Qatar) VS Al-Sadd Sports Club [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/202_6076010_1.flv?txSecret=bc172d06f408d0f9ff91e632092af5de&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6076010_1.flv?txSecret=d3751103c54562d203286def17fcfe0c&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Basket",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/sd-6wXsHS33QYywP8Lden.m3u8?txSecret=b33e636927f462e617b3739e8b107788&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6wXsHS33QYywP8Lden.m3u8?txSecret=f16c50af488ca89cb295029a97c745f4&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/basketball/competition/67530f71c9378732212b310f852c58cb.png" group-title="Basket",EuroCup Women Elitzur Ramla Women VS Cluj Napoca Women [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6wXsHS33QYywP8Lden.flv?txSecret=550a5b391720b61b77ab3480ce213289&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6wXsHS33QYywP8Lden.flv?txSecret=7cfdbd569aabe55f071f077bf9b8ab19&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6Mxj4cwzDuaiG1GeWA.m3u8?txSecret=70d09ded9e85f1f5fdfe127bd37e40d4&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxj4cwzDuaiG1GeWA.m3u8?txSecret=703933cf2869bb8f5e7fdade4b7e9146&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6Mxj4cwzDuaiG1GeWA.flv?txSecret=254ec4f2c5e595f85d11c83326c26f6d&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxj4cwzDuaiG1GeWA.flv?txSecret=840c296dcb8322c8847b0b210fbe7bd6&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
-https://pulltx.cqsycw.com/live/202_5728915_1.m3u8?txSecret=504ead9e115a0f7783abe6e54905a5ae&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_5728915_1.m3u8?txSecret=2f787f4fad863f7dfc0fb73a43fe3dcd&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/0504b24f98f8c083439816864fcf485c.png" group-title="Sepak Bola",Liga Bintang Irak Mosul FC VS Al-Mina'a SC [2026-12-03 22:30] 1280x720
-https://pulltxra.qqtidg.com/live/202_5728915_1.flv?txSecret=922398baf03fa16e5716b686f1e8cb50&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_5728915_1.flv?txSecret=d27970405ca0f2558d6f65e12c006595&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
-https://pulltx.cqsycw.com/live/sd-6Mxjot45HKYv2VS5HG.m3u8?txSecret=b130d3f9a378ba65004bc4d4307e4518&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjot45HKYv2VS5HG.m3u8?txSecret=75c4034da50aa14ee90385293101b5d6&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
-https://pulltxra.qqtidg.com/live/sd-6Mxjot45HKYv2VS5HG.flv?txSecret=5d76b059d65cce78620aca808c11a12f&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjot45HKYv2VS5HG.flv?txSecret=99886ecf1f08ea717209cf8a34c97041&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
-https://pulltx.cqsycw.com/live/202_6110180_1.m3u8?txSecret=a5d6d24ca7b61f2cffc871d995d32ae0&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6110180_1.m3u8?txSecret=520f6b1543a24a790675eebc8ebdaac6&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",Piala Dunia U17 Spain U17 VS Ireland U17 [2026-12-03 23:00] 960x540
-https://pulltxra.qqtidg.com/live/202_6110180_1.flv?txSecret=02e1342c188290a949cc7cf7c3277971&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6110180_1.flv?txSecret=3bd4e97a6e889dcae343bfa7b8605d11&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxjot18fjrshRiXAW.m3u8?txSecret=f79354eb5944e95d441e6acfacf47e52&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjot18fjrshRiXAW.m3u8?txSecret=e0f0d1435db7156cb8cdc05c8b258b02&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxjot18fjrshRiXAW.flv?txSecret=5a661eb3b2d14095bd00644c5571f037&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18fjrshRiXAW.flv?txSecret=824a454faf5b280b35df8ce8c1b20ffb&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
-https://pulltx.cqsycw.com/live/202_6106512_1.m3u8?txSecret=94fb96e8879ecdec5343b6c4cf917f3f&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6106512_1.m3u8?txSecret=702e075a4618181137c77235f36ebcbc&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ittifaq VS Sitra [2026-12-03 23:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_6106512_1.flv?txSecret=02ff0fe60048af16de415aa08993c755&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6106512_1.flv?txSecret=b85667a3181e72b4b71a2fa58fc148c3&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxjot18fn4MZuYSKQ.m3u8?txSecret=f99655b7264a621ac79570b75e986125&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjot18fn4MZuYSKQ.m3u8?txSecret=a1d5528131ad421ea9eb9ea8fb400593&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxjot18fn4MZuYSKQ.flv?txSecret=13c71fe1b5b6be733fcf1e5c93302b0b&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18fn4MZuYSKQ.flv?txSecret=7f65e90706dc7daf23b4983d6e20e3f5&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
-https://pulltx.cqsycw.com/live/202_6106509_1.m3u8?txSecret=4f3bcccf2f8094600ceb3b5983321ef8&txTime=6B119728
+https://pulltx.cqsycw.com/live/202_6106509_1.m3u8?txSecret=43e3d605ae565ae1236fccc8e3b385d3&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/7cc4e152c3bd41bc7f6658cc6ef88eae.png" group-title="Sepak Bola",Bahrain Premier League Al-Ahli(Manama) VS Najma Manama [2026-12-03 23:00] 1280x720
-https://pulltxra.qqtidg.com/live/202_6106509_1.flv?txSecret=9286d2d49f3a9fa1fb07e25535555347&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/202_6106509_1.flv?txSecret=5b2337f6c2fe3e9723a4ccc3109223e5&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0491b771979f645f30154b7ab2125f69.png" group-title="Sepak Bola",Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080
-https://pulltx.cqsycw.com/live/sd-6Mxjot18gA3AGhobrN.m3u8?txSecret=c5b3988b396711874731840b281405ae&txTime=6B119728
+https://pulltx.cqsycw.com/live/sd-6Mxjot18gA3AGhobrN.m3u8?txSecret=fc31e4aae4d46011195eaa454dcaf059&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080" tvg-logo="https://img-prod.51lxlg.com/football/competition/0491b771979f645f30154b7ab2125f69.png" group-title="Sepak Bola",Jordan Premier League Al-Jazeera VS Al-Hussein SC (Irbid) [2026-12-03 23:00] 1920x1080
-https://pulltxra.qqtidg.com/live/sd-6Mxjot18gA3AGhobrN.flv?txSecret=155b9fc0bffd9721b598844bec11eeb6&txTime=6B1195FC
+https://pulltxra.qqtidg.com/live/sd-6Mxjot18gA3AGhobrN.flv?txSecret=03178473b3fd5292e5a026852c382037&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720
-https://pulltx.cqsycw.com/live/sd-6Mxk49gkR6nStkNpYE.m3u8?txSecret=b5c3895a479aaeb6152e22208a2d6f2e&txTime=6B119728
+#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:30] 1280x720
+https://pulltx.cqsycw.com/live/sd-6Mxk49gkR6nStkNpYE.m3u8?txSecret=c6e2fb3cbbd196dbe129860ed891a093&txTime=6B119B60
 #EXTVLCOPT:http-referrer=https://pulltx.cqsycw.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:00] 1280x720
-https://pulltxra.qqtidg.com/live/sd-6Mxk49gkR6nStkNpYE.flv?txSecret=94861bcfbcd4c479bf1887d1257c624b&txTime=6B1195FC
+#EXTINF:-1 tvg-id="" tvg-name="Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:30] 1280x720" tvg-logo="https://img-prod.51lxlg.com/football/competition/c388ed79b130f27d9ec33a7f04a0734f.png" group-title="Sepak Bola",Polish Cup Bruk Bet Termalica VS Jagiellonia Bialystok [2026-12-03 23:30] 1280x720
+https://pulltxra.qqtidg.com/live/sd-6Mxk49gkR6nStkNpYE.flv?txSecret=eea451e1764d64cf3f914f72a819ec3f&txTime=6B119A34
 #EXTVLCOPT:http-referrer=https://pulltxra.qqtidg.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
-https://live.fq3nvb.com/live/1861623845589172226_sd.m3u8?auth_key=1796310003-0-0-ad893b853385e78a79eadb2d3b358daa
+#EXTINF:-1 tvg-id="" tvg-name="Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]
+https://live.fq3nvb.com/live/1861623484015001602_relay_sd.m3u8?auth_key=1796318712-0-0-7996fe85f2c59819b1ea68669a0bd1d6
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]
+https://live.fq3nvb.com/live/1861623484015001602_relay_sd.flv?auth_key=1796318712-0-0-e523ba704f57346478c42f6b18986928
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]
+https://live.fq3nvb.com/live/1861623484015001602_relay_ud.m3u8?auth_key=1796318712-0-0-bed87d3d99e7dfbfe5132e1c94b797b7
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/99b9e5475b90aa5b91fe68685bcd5e78.png" group-title="Sepak Bola",Qatar United Doha Al-Ahli vs. Al Sadd [LIVE]
+https://live.fq3nvb.com/live/1861623484015001602_relay_ud.flv?auth_key=1796318712-0-0-faf44be6757d3c7d93d52a17aa0c26cc
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]
+https://live.fq3nvb.com/live/1966809652611178497_relay_sd.m3u8?auth_key=1796318712-0-0-f12ed7df74842d43f375b35e711c9097
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]
+https://live.fq3nvb.com/live/1966809652611178497_relay_sd.flv?auth_key=1796318712-0-0-7482ad378a9fc2c7a63f176cfffd8b0b
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]
+https://live.fq3nvb.com/live/1966809652611178497_relay_ud.m3u8?auth_key=1796318712-0-0-8854af4b8fd8147592e950987c1827b2
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Sepak Bola",Saudi League: Riyadh Youth vs. Dammam Collaboration [LIVE]
+https://live.fq3nvb.com/live/1966809652611178497_relay_ud.flv?auth_key=1796318712-0-0-41999114f452cfc72096d7651a67ba70
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]
+https://live.fq3nvb.com/live/1861623503224360961_relay_sd.m3u8?auth_key=1796318712-0-0-ce7ceaaf204ec56b0b977c353d59461c
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]
+https://live.fq3nvb.com/live/1861623503224360961_relay_sd.flv?auth_key=1796318712-0-0-35ca61e835fc3d8ba2876e1a446809c8
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]
+https://live.fq3nvb.com/live/1861623503224360961_relay_ud.m3u8?auth_key=1796318712-0-0-8f1acc6d941da1cbdb44c575d8f36eea
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/440da1fad5d16ada9a9742bf5d14c98e.png" group-title="Sepak Bola",Saudi Alam Al-Brahman Al-Ahli vs. Al-Abha [LIVE]
+https://live.fq3nvb.com/live/1861623503224360961_relay_ud.flv?auth_key=1796318712-0-0-262aeadd53eea92d70f37a00c672c4f4
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]
+https://live.fq3nvb.com/live/2115380744857264130_relay_sd.m3u8?auth_key=1796318712-0-0-8f3ff84b72a9aba9db9895849408197c
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]
+https://live.fq3nvb.com/live/2115380744857264130_relay_sd.flv?auth_key=1796318712-0-0-326da9e9764db8c2132d3a61be06bef6
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]
+https://live.fq3nvb.com/live/2115380744857264130_relay_ud.m3u8?auth_key=1796318712-0-0-73fe6df6641c22b80c4acb65fa1e3f31
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/9352b8e0b9515b84abf716a32c42777e.png" group-title="Sepak Bola",UAE Premier League: Al Abu Dhabi Peninsula vs. Al Ain [LIVE]
+https://live.fq3nvb.com/live/2115380744857264130_relay_ud.flv?auth_key=1796318712-0-0-bbb3fc1b120b7d730ff75a6422044f77
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="U17 World Cup: Spain U17 vs Ireland U17 [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",U17 World Cup: Spain U17 vs Ireland U17 [LIVE]
+https://live.fq3nvb.com/live/1894309702641639425_relay_sd.m3u8?auth_key=1796318712-0-0-b4f8e7d0c11c0402dc4e859a2f1b6faf
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="U17 World Cup: Spain U17 vs Ireland U17 [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",U17 World Cup: Spain U17 vs Ireland U17 [LIVE]
+https://live.fq3nvb.com/live/1894309702641639425_relay_sd.flv?auth_key=1796318712-0-0-4ac35d6d510a94fc5be28f0d33d66651
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="U17 World Cup: Spain U17 vs Ireland U17 [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",U17 World Cup: Spain U17 vs Ireland U17 [LIVE]
+https://live.fq3nvb.com/live/1894309702641639425_relay_ud.m3u8?auth_key=1796318712-0-0-022715b6437818b67680b897c35ef886
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="U17 World Cup: Spain U17 vs Ireland U17 [LIVE]" tvg-logo="https://img-prod.51lxlg.com/football/team/7047154c41354672b060d2abb72f17b4.png" group-title="Sepak Bola",U17 World Cup: Spain U17 vs Ireland U17 [LIVE]
+https://live.fq3nvb.com/live/1894309702641639425_relay_ud.flv?auth_key=1796318712-0-0-bd42d1e2a65e0a21cbbafb011af5cdbd
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
-https://live.fq3nvb.com/live/1861623845589172226_sd.flv?auth_key=1796310003-0-0-a509c13e104342211ca9da904efd5b03
+https://live.fq3nvb.com/live/1861623845589172226_sd.m3u8?auth_key=1796318712-0-0-59f58c57175715397efa11743db57629
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
-https://live.fq3nvb.com/live/1861623845589172226_ud.m3u8?auth_key=1796310003-0-0-0bb620b895f1e37cc5aa5eec9f5005fa
+https://live.fq3nvb.com/live/1861623845589172226_sd.flv?auth_key=1796318712-0-0-9ad6b16fafff24cbb75d934b3b49890c
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
-https://live.fq3nvb.com/live/1861623845589172226_ud.flv?auth_key=1796310003-0-0-528c47760a796901f8555b76ed024539
+https://live.fq3nvb.com/live/1861623845589172226_ud.m3u8?auth_key=1796318712-0-0-20b15c366208cb3ed5c3677f0caa3c10
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
+https://live.fq3nvb.com/live/1861623845589172226_ud.flv?auth_key=1796318712-0-0-5e82b99ea6c1b2d34d2db6e605f7a0c2
+#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
+https://tplay.opkuib.com/live/1861623845589172226.m3u8?txSecret=9f16c7760baf0cae37dced9cd306334d&txTime=6B12E968
+#EXTVLCOPT:http-referrer=https://tplay.opkuib.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/bfcc11388f724e5791d9933b30d9e35b.jpg" group-title="Game",DOTA2 DreamLeague Liquid VS LGD: Consistent winning bets. [LIVE]
+https://tplay.opkuib.com/live/1861623845589172226.flv?txSecret=9f16c7760baf0cae37dced9cd306334d&txTime=6B12E968
+#EXTVLCOPT:http-referrer=https://tplay.opkuib.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
+https://live.fq3nvb.com/live/1921855317634813954_sd.m3u8?auth_key=1796318712-0-0-c6198b36f0101f0127f2cb74999ceade
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
-https://live.fq3nvb.com/live/1921855317634813954_sd.m3u8?auth_key=1796307491-0-0-7948113ff4fd906b88af44f17ad210fc
+https://live.fq3nvb.com/live/1921855317634813954_sd.flv?auth_key=1796318712-0-0-57f94bce69e7bab7935c4f4b13b4860b
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
-https://live.fq3nvb.com/live/1921855317634813954_sd.flv?auth_key=1796307491-0-0-48e19ec75a8a44ef802e0695df324e31
+https://live.fq3nvb.com/live/1921855317634813954_ud.m3u8?auth_key=1796318712-0-0-b9af94aa4f3732ea08ba39507c3a33f5
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
-https://live.fq3nvb.com/live/1921855317634813954_ud.m3u8?auth_key=1796307491-0-0-6ccbaf6db88476d8f06c6b382cea560d
+https://live.fq3nvb.com/live/1921855317634813954_ud.flv?auth_key=1796318712-0-0-e27b42f228705e98fd507734f3df3872
 #EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
-https://live.fq3nvb.com/live/1921855317634813954_ud.flv?auth_key=1796307491-0-0-197666124a5fa1187e7777785261debe
-#EXTVLCOPT:http-referrer=https://live.fq3nvb.com/
+https://tplay.opkuib.com/live/1921855317634813954.m3u8?txSecret=7757e540b79bfd71a9a72349c85888fa&txTime=6B12E968
+#EXTVLCOPT:http-referrer=https://tplay.opkuib.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/ecf75d29300f4b63a737daddf636fc99.jpg" group-title="Game",CS2 Major Stage 3: Aurora vs. NIP - Copy Betting Guaranteed to Win! [LIVE]
+https://tplay.opkuib.com/live/1921855317634813954.flv?txSecret=7757e540b79bfd71a9a72349c85888fa&txTime=6B12E968
+#EXTVLCOPT:http-referrer=https://tplay.opkuib.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
-https://live.edcfkah.com/live/1863894254669574145_sd.m3u8?auth_key=1796272810-0-0-4bdbf782d10305f73e0894f500c56681
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
-https://live.edcfkah.com/live/1863894254669574145_sd.flv?auth_key=1796272810-0-0-a4dea48526fe8483c1bad3c1db506ee1
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
-https://live.edcfkah.com/live/1863894254669574145_ud.m3u8?auth_key=1796272810-0-0-30f9b875ebce0ce71b5e70ab87228c9f
+https://live.edcfkah.com/live/1863894254669574145_sd.m3u8?auth_key=1796318712-0-0-2a94d6f76899ef688c83c6600342baff
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
-https://live.edcfkah.com/live/1863894254669574145_ud.flv?auth_key=1796272810-0-0-19e27647872392319bdf348d62bfbaa8
+https://live.edcfkah.com/live/1863894254669574145_sd.flv?auth_key=1796318712-0-0-23e959da4abdf8c5a4886b9580b57640
+#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
+https://live.edcfkah.com/live/1863894254669574145_ud.m3u8?auth_key=1796318712-0-0-726466a0018975cf07b334aba2fddbd9
+#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTINF:-1 tvg-id="" tvg-name="The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a12e1f2eaf614513a1beed3923bbc991.jpg" group-title="Highlight",The 31st round of the Premier League is full of intense battles. Who do you think will break through? [LIVE]
+https://live.edcfkah.com/live/1863894254669574145_ud.flv?auth_key=1796318712-0-0-5dad209db1ce7db48ed4cd7b7c707527
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/3ff7602b17f34c3b86924dcff25122de.jpg" group-title="Highlight",The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]
-https://live.edcfkah.com/live/1863890773011378178_sd.m3u8?auth_key=1796272792-0-0-2b0787bf7d9a9376dcd093e2cb22ece3
+https://live.edcfkah.com/live/1863890773011378178_sd.m3u8?auth_key=1796318712-0-0-61981634d7f3d26ca323cbc57813972e
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/3ff7602b17f34c3b86924dcff25122de.jpg" group-title="Highlight",The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]
-https://live.edcfkah.com/live/1863890773011378178_sd.flv?auth_key=1796272792-0-0-10816d45284e793720c8eb73448a963c
+https://live.edcfkah.com/live/1863890773011378178_sd.flv?auth_key=1796318712-0-0-263730ba3291218279afc4e01c529246
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/3ff7602b17f34c3b86924dcff25122de.jpg" group-title="Highlight",The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]
-https://live.edcfkah.com/live/1863890773011378178_ud.m3u8?auth_key=1796272792-0-0-24005d9f2dd6789c3d3be52ff012527e
+https://live.edcfkah.com/live/1863890773011378178_ud.m3u8?auth_key=1796318712-0-0-1c600f1e84986f9a8c14b7bbf0a72d53
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/3ff7602b17f34c3b86924dcff25122de.jpg" group-title="Highlight",The 29th round of La Liga features a series of highly anticipated matches. Can your team grab points and climb to the top? [LIVE]
-https://live.edcfkah.com/live/1863890773011378178_ud.flv?auth_key=1796272792-0-0-af917b13e7a704e7b935f306e346699e
+https://live.edcfkah.com/live/1863890773011378178_ud.flv?auth_key=1796318712-0-0-2ad33e98d948078fb6209cd669d72d13
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/53481879d61d4ce98629ce68475471f7.jpg" group-title="Highlight",The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]
-https://live.edcfkah.com/live/1863890548434444290_sd.m3u8?auth_key=1796272786-0-0-4548b03bac83df6fe7ec601d2843cdf0
+https://live.edcfkah.com/live/1863890548434444290_sd.m3u8?auth_key=1796318712-0-0-10aaa677758af8780fb7a919d8cb8463
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/53481879d61d4ce98629ce68475471f7.jpg" group-title="Highlight",The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]
-https://live.edcfkah.com/live/1863890548434444290_sd.flv?auth_key=1796272786-0-0-61b0a73d0bc97181203d18d2605dd9a5
+https://live.edcfkah.com/live/1863890548434444290_sd.flv?auth_key=1796318712-0-0-ab4987f8bd1140e8dcaa461156b3a0aa
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/53481879d61d4ce98629ce68475471f7.jpg" group-title="Highlight",The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]
-https://live.edcfkah.com/live/1863890548434444290_ud.m3u8?auth_key=1796272786-0-0-0d1ee1991744e7552d1973762cbe51ec
+https://live.edcfkah.com/live/1863890548434444290_ud.m3u8?auth_key=1796318712-0-0-160beddb23474de90e36da23c2602bc4
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/53481879d61d4ce98629ce68475471f7.jpg" group-title="Highlight",The pace of the competition is accelerating! The 27th round of the Bundesliga features some intense and exciting matches that are definitely worth watching! [LIVE]
-https://live.edcfkah.com/live/1863890548434444290_ud.flv?auth_key=1796272786-0-0-a12bf2af11b27c470426e2382c500f61
+https://live.edcfkah.com/live/1863890548434444290_ud.flv?auth_key=1796318712-0-0-b77e62f71bb5227955fc289f8bf615a0
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f431bb32bdb94d05abab2b641de931ee.jpg" group-title="Highlight",The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]
-https://live.edcfkah.com/live/1863890279013326849_sd.m3u8?auth_key=1796272805-0-0-f8741ee40b30308b54286980a8588f52
+https://live.edcfkah.com/live/1863890279013326849_sd.m3u8?auth_key=1796318712-0-0-3ed72324b9bae6d0efe401133f89bc1c
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f431bb32bdb94d05abab2b641de931ee.jpg" group-title="Highlight",The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]
-https://live.edcfkah.com/live/1863890279013326849_sd.flv?auth_key=1796272805-0-0-f9abb6182480ee2b78028df21c4a55c9
+https://live.edcfkah.com/live/1863890279013326849_sd.flv?auth_key=1796318712-0-0-335b6cd10c9291826eeb08004fe7e4e8
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f431bb32bdb94d05abab2b641de931ee.jpg" group-title="Highlight",The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]
-https://live.edcfkah.com/live/1863890279013326849_ud.m3u8?auth_key=1796272805-0-0-a11f31568b4306b9c10e4f046eabea78
+https://live.edcfkah.com/live/1863890279013326849_ud.m3u8?auth_key=1796318712-0-0-a02d7e23f6b9c3077823f3caccf3f00f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f431bb32bdb94d05abab2b641de931ee.jpg" group-title="Highlight",The firepower clashes intensify! The 27th round of Ligue 1 is packed with exciting matches you won't want to miss! [LIVE]
-https://live.edcfkah.com/live/1863890279013326849_ud.flv?auth_key=1796272805-0-0-55f00fc230f79b770e722a286ab75364
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/b267603a865046818e11cf94951af7bd.jpg" group-title="Aktivitas",USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]
-https://live.edcfkah.com/live/1863893228583432193_sd.m3u8?auth_key=1796231725-0-0-2636a877c5c9b738d3a986fc432812ff
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/b267603a865046818e11cf94951af7bd.jpg" group-title="Aktivitas",USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]
-https://live.edcfkah.com/live/1863893228583432193_sd.flv?auth_key=1796231725-0-0-b6fb54488d59d884e40527637c5ae976
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/b267603a865046818e11cf94951af7bd.jpg" group-title="Aktivitas",USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]
-https://live.edcfkah.com/live/1863893228583432193_ud.m3u8?auth_key=1796231725-0-0-5f3e5c65281ee89f942c673fd6e7eb11
-#EXTVLCOPT:http-referrer=https://live.edcfkah.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-name="USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/b267603a865046818e11cf94951af7bd.jpg" group-title="Aktivitas",USDT usage tutorial: how to trade virtual currencies quickly and safely [LIVE]
-https://live.edcfkah.com/live/1863893228583432193_ud.flv?auth_key=1796231725-0-0-cfa218b10dd54ace5a549607a57a0646
+https://live.edcfkah.com/live/1863890279013326849_ud.flv?auth_key=1796318712-0-0-b955a849406f116c9940747381b3d92f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f90766c19edd491a8a86c1b6586a8685.jpg" group-title="Highlight",Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]
-https://live.edcfkah.com/live/1863895730610282498_sd.m3u8?auth_key=1796272871-0-0-1f7df9d97c9e031e04be02fb4162d128
+https://live.edcfkah.com/live/1863895730610282498_sd.m3u8?auth_key=1796318712-0-0-da500336dfc02935d804e507314b986a
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f90766c19edd491a8a86c1b6586a8685.jpg" group-title="Highlight",Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]
-https://live.edcfkah.com/live/1863895730610282498_sd.flv?auth_key=1796272871-0-0-2406618475eab2e0177d1cbd6e75e7d5
+https://live.edcfkah.com/live/1863895730610282498_sd.flv?auth_key=1796318712-0-0-c0b550941bb024568000441f064fcacf
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f90766c19edd491a8a86c1b6586a8685.jpg" group-title="Highlight",Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]
-https://live.edcfkah.com/live/1863895730610282498_ud.m3u8?auth_key=1796272871-0-0-084040b6e5f4f26e6c22e80ae79a9034
+https://live.edcfkah.com/live/1863895730610282498_ud.m3u8?auth_key=1796318712-0-0-858a69e0a27cd4423710309225d14e53
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f90766c19edd491a8a86c1b6586a8685.jpg" group-title="Highlight",Patriots' three touchdowns devastated the New York Jets' rivalry showcasing a thrilling offensive and defensive battle. [LIVE]
-https://live.edcfkah.com/live/1863895730610282498_ud.flv?auth_key=1796272871-0-0-3349a50d8f269fd99ec1533e6e9c4417
+https://live.edcfkah.com/live/1863895730610282498_ud.flv?auth_key=1796318712-0-0-2321d912611c28f6a6082acb93515f63
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/90334b7efef04bbebce50f1ffcec5ebc.jpg" group-title="Foto",Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]
-https://live.edcfkah.com/live/1863892585764401154_sd.m3u8?auth_key=1796272825-0-0-7d65e5ea8c914981880a67fd824c504a
+https://live.edcfkah.com/live/1863892585764401154_sd.m3u8?auth_key=1796318712-0-0-502bcab9df5a5c0620b769ad1effdd8b
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/90334b7efef04bbebce50f1ffcec5ebc.jpg" group-title="Foto",Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]
-https://live.edcfkah.com/live/1863892585764401154_sd.flv?auth_key=1796272825-0-0-f4e923473b86c13543a28b28bb697125
+https://live.edcfkah.com/live/1863892585764401154_sd.flv?auth_key=1796318712-0-0-29155c5ec946401a01dcff95f01dfba6
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/90334b7efef04bbebce50f1ffcec5ebc.jpg" group-title="Foto",Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]
-https://live.edcfkah.com/live/1863892585764401154_ud.m3u8?auth_key=1796272825-0-0-afce04cf5ef9be951e95867b111ea189
+https://live.edcfkah.com/live/1863892585764401154_ud.m3u8?auth_key=1796318712-0-0-18c8fe4ab9ded61defd41b9a2c08f8ba
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/90334b7efef04bbebce50f1ffcec5ebc.jpg" group-title="Foto",Exclusive behind-the-scenes look at Kawase Moe's first photobook shoot: A captivating glimpse into the filming process. [LIVE]
-https://live.edcfkah.com/live/1863892585764401154_ud.flv?auth_key=1796272825-0-0-e68f453e49ee2ae1ee38ada4efdee862
+https://live.edcfkah.com/live/1863892585764401154_ud.flv?auth_key=1796318712-0-0-7194bd5e99c2596ff0ec27e903fb89ce
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/7492b3104c484b848664bcfcfd790bbd.jpg" group-title="Highlight",Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]
-https://live.edcfkah.com/live/1863895556060127233_sd.m3u8?auth_key=1796273010-0-0-76e44a33ffcf2063a04b5fddd16baec1
+https://live.edcfkah.com/live/1863895556060127233_sd.m3u8?auth_key=1796318712-0-0-72f03f04fd0c413f70c68d3935d24505
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/7492b3104c484b848664bcfcfd790bbd.jpg" group-title="Highlight",Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]
-https://live.edcfkah.com/live/1863895556060127233_sd.flv?auth_key=1796273010-0-0-da17494946826545518da427388e98c1
+https://live.edcfkah.com/live/1863895556060127233_sd.flv?auth_key=1796318712-0-0-b35e74967615ed4c332053f077d2425f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/7492b3104c484b848664bcfcfd790bbd.jpg" group-title="Highlight",Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]
-https://live.edcfkah.com/live/1863895556060127233_ud.m3u8?auth_key=1796273010-0-0-bfe0207600eac6ec74f9b5048a8109c7
+https://live.edcfkah.com/live/1863895556060127233_ud.m3u8?auth_key=1796318712-0-0-9ccd617c4a8a1d0253b80554313f1b0f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/7492b3104c484b848664bcfcfd790bbd.jpg" group-title="Highlight",Zhang Zhizhen swept aside the Japanese rising star in straight sets to advance to the Brisbane semifinals. [LIVE]
-https://live.edcfkah.com/live/1863895556060127233_ud.flv?auth_key=1796273010-0-0-a34122420a32d14416bce20e850d1912
+https://live.edcfkah.com/live/1863895556060127233_ud.flv?auth_key=1796318712-0-0-a550df7d0daacc3774c8f17700bf3b13
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/69f3a18489b14997a29e6d4bc798c81d.png" group-title="Highlight",The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]
-https://live.edcfkah.com/live/1863893141266411522_sd.m3u8?auth_key=1796272840-0-0-37f774a0ab863d0dae0d489fc5e4621f
+https://live.edcfkah.com/live/1863893141266411522_sd.m3u8?auth_key=1796318712-0-0-fcb3fe34ab525ea4494725fe6d28b83d
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/69f3a18489b14997a29e6d4bc798c81d.png" group-title="Highlight",The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]
-https://live.edcfkah.com/live/1863893141266411522_sd.flv?auth_key=1796272840-0-0-907db9f4e9716cad6aa01eb560eb1317
+https://live.edcfkah.com/live/1863893141266411522_sd.flv?auth_key=1796318712-0-0-b70c9e24b2738f43132a81a3ebbec843
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/69f3a18489b14997a29e6d4bc798c81d.png" group-title="Highlight",The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]
-https://live.edcfkah.com/live/1863893141266411522_ud.m3u8?auth_key=1796272840-0-0-95b1e26a969f97b5f7e479cd4653b95d
+https://live.edcfkah.com/live/1863893141266411522_ud.m3u8?auth_key=1796318712-0-0-6f7193d9882857698103b1c824c19104
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/69f3a18489b14997a29e6d4bc798c81d.png" group-title="Highlight",The powerful duo of Sha and Tou join forces to face a formidable opponent in the semifinals of the National Championships mixed doubles. [LIVE]
-https://live.edcfkah.com/live/1863893141266411522_ud.flv?auth_key=1796272840-0-0-a25b3dd87d61d021ba2fe031d4bb6887
+https://live.edcfkah.com/live/1863893141266411522_ud.flv?auth_key=1796318712-0-0-c779fdfe20020046a87ed623bb75e80d
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a7718436fce74666921161ae253f86d1.jpg" group-title="Foto",Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]
-https://live.edcfkah.com/live/1863893028224409601_sd.m3u8?auth_key=1796272799-0-0-8ea00c602a738f0a75a466c7ae53629b
+https://live.edcfkah.com/live/1863893028224409601_sd.m3u8?auth_key=1796318712-0-0-78476565cc58f1d069bb028f432bd9eb
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a7718436fce74666921161ae253f86d1.jpg" group-title="Foto",Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]
-https://live.edcfkah.com/live/1863893028224409601_sd.flv?auth_key=1796272799-0-0-7ed09ab4e97620512b043431f9152e71
+https://live.edcfkah.com/live/1863893028224409601_sd.flv?auth_key=1796318712-0-0-a3f1ad5b8797aadfa14460fd9b93c0c9
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a7718436fce74666921161ae253f86d1.jpg" group-title="Foto",Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]
-https://live.edcfkah.com/live/1863893028224409601_ud.m3u8?auth_key=1796272799-0-0-7b947f06095b0340f993fd8b7a9e2484
+https://live.edcfkah.com/live/1863893028224409601_ud.m3u8?auth_key=1796318712-0-0-aea6b9d09daf7435d4e6fce4c48275f0
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a7718436fce74666921161ae253f86d1.jpg" group-title="Foto",Capturing the Springtime Atmosphere of Barcelona: A Grand Photoshoot for Spring 2026 [LIVE]
-https://live.edcfkah.com/live/1863893028224409601_ud.flv?auth_key=1796272799-0-0-b8ea0f6b6eb368e810106ca62234c7ce
+https://live.edcfkah.com/live/1863893028224409601_ud.flv?auth_key=1796318712-0-0-d297280ad63695e940ae2e43fc92e5ca
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A home run! Yu Han's support electrified the entire crowd! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/c395bdc172fb4bf3b3292d35645308cf.jpg" group-title="Foto",A home run! Yu Han's support electrified the entire crowd! [LIVE]
-https://live.edcfkah.com/live/1863894568369958913_sd.m3u8?auth_key=1796272859-0-0-1829a1bd033265c06c746ed0742c7110
+https://live.edcfkah.com/live/1863894568369958913_sd.m3u8?auth_key=1796318713-0-0-d4db7b4631dbedc7df67d2b84f2dc02d
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A home run! Yu Han's support electrified the entire crowd! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/c395bdc172fb4bf3b3292d35645308cf.jpg" group-title="Foto",A home run! Yu Han's support electrified the entire crowd! [LIVE]
-https://live.edcfkah.com/live/1863894568369958913_sd.flv?auth_key=1796272859-0-0-1d5c85a9d35c21c76d6dec210b265ba4
+https://live.edcfkah.com/live/1863894568369958913_sd.flv?auth_key=1796318713-0-0-b20d99b4de8860b15971fa5a34633138
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A home run! Yu Han's support electrified the entire crowd! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/c395bdc172fb4bf3b3292d35645308cf.jpg" group-title="Foto",A home run! Yu Han's support electrified the entire crowd! [LIVE]
-https://live.edcfkah.com/live/1863894568369958913_ud.m3u8?auth_key=1796272859-0-0-634b9661c8466132903cde96b00cef11
+https://live.edcfkah.com/live/1863894568369958913_ud.m3u8?auth_key=1796318713-0-0-67f2f7d9d07845b7e506edce2d2b66f3
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A home run! Yu Han's support electrified the entire crowd! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/c395bdc172fb4bf3b3292d35645308cf.jpg" group-title="Foto",A home run! Yu Han's support electrified the entire crowd! [LIVE]
-https://live.edcfkah.com/live/1863894568369958913_ud.flv?auth_key=1796272859-0-0-71646eb9853d761ad5d46692b36a6e7a
+https://live.edcfkah.com/live/1863894568369958913_ud.flv?auth_key=1796318713-0-0-aa0e216563b493a608475b22d61777c6
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e7b6adcb3b4745a7871fd9d85813c19a.jpg" group-title="Foto",Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]
-https://live.edcfkah.com/live/1863892454991446018_sd.m3u8?auth_key=1796272817-0-0-04c62360bae38aac40d998fb65ee2075
+https://live.edcfkah.com/live/1863892454991446018_sd.m3u8?auth_key=1796318713-0-0-7c40f823a59f67bcd76456ac2840cade
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e7b6adcb3b4745a7871fd9d85813c19a.jpg" group-title="Foto",Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]
-https://live.edcfkah.com/live/1863892454991446018_sd.flv?auth_key=1796272817-0-0-ac799321555927b44ff34207e4e3b42e
+https://live.edcfkah.com/live/1863892454991446018_sd.flv?auth_key=1796318713-0-0-b6fd2f1f021155a0040389a53d3b80fe
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e7b6adcb3b4745a7871fd9d85813c19a.jpg" group-title="Foto",Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]
-https://live.edcfkah.com/live/1863892454991446018_ud.m3u8?auth_key=1796272817-0-0-21bdc6122e8509783c7d5507a83dc779
+https://live.edcfkah.com/live/1863892454991446018_ud.m3u8?auth_key=1796318713-0-0-8d973959fe7e04484b5184802d3eed2f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e7b6adcb3b4745a7871fd9d85813c19a.jpg" group-title="Foto",Rina the leader of Rakuten Monkeys' girl group radiated charm and became the center of attention on the second day of the YOKOSO party. [LIVE]
-https://live.edcfkah.com/live/1863892454991446018_ud.flv?auth_key=1796272817-0-0-11da99c6a0df2c0c33d8a55ddc29c439
+https://live.edcfkah.com/live/1863892454991446018_ud.flv?auth_key=1796318713-0-0-5bde53bcbbc35e4e9c27425753a09ad2
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f79e69ef125b4b4fac3e08028774ee97.jpg" group-title="Highlight",August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]
-https://live.edcfkah.com/live/1863892196608487426_sd.m3u8?auth_key=1796272854-0-0-f340d22196b81f326430ce722c5eb71b
+https://live.edcfkah.com/live/1863892196608487426_sd.m3u8?auth_key=1796318713-0-0-56fb6b640c2adada4d2014bf7b0c23ea
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f79e69ef125b4b4fac3e08028774ee97.jpg" group-title="Highlight",August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]
-https://live.edcfkah.com/live/1863892196608487426_sd.flv?auth_key=1796272854-0-0-6eb6397c0e7d9861fec8e7c367dbeed8
+https://live.edcfkah.com/live/1863892196608487426_sd.flv?auth_key=1796318713-0-0-55697f194c9eae406d93876fe7a7e09f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f79e69ef125b4b4fac3e08028774ee97.jpg" group-title="Highlight",August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]
-https://live.edcfkah.com/live/1863892196608487426_ud.m3u8?auth_key=1796272854-0-0-8ca14bebc98c725225dac3b2e1832d31
+https://live.edcfkah.com/live/1863892196608487426_ud.m3u8?auth_key=1796318713-0-0-56c04f1f26d8fd5b232a49e3b5531217
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/f79e69ef125b4b4fac3e08028774ee97.jpg" group-title="Highlight",August's MLB highlight reel: Super rookies explode with incredible moments [LIVE]
-https://live.edcfkah.com/live/1863892196608487426_ud.flv?auth_key=1796272854-0-0-e4261442b7dc5b2304b0089479cd7b6a
+https://live.edcfkah.com/live/1863892196608487426_ud.flv?auth_key=1796318713-0-0-355b2bcbc989f476fbde67b58420fb68
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e1767a1df3d34b32a8cb4165a705650f.jpg" group-title="Highlight",The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]
-https://live.edcfkah.com/live/1863892535684411394_sd.m3u8?auth_key=1796272880-0-0-76ef84d4d4e1a0958e366910f2df7950
+https://live.edcfkah.com/live/1863892535684411394_sd.m3u8?auth_key=1796318713-0-0-9df2524dc8f163b24e6bd621cb7ec4ed
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e1767a1df3d34b32a8cb4165a705650f.jpg" group-title="Highlight",The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]
-https://live.edcfkah.com/live/1863892535684411394_sd.flv?auth_key=1796272880-0-0-01d321d7eacc420d05cab9769e639c6a
+https://live.edcfkah.com/live/1863892535684411394_sd.flv?auth_key=1796318713-0-0-e5484e52a16a61069f4e7aef6c0d7785
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e1767a1df3d34b32a8cb4165a705650f.jpg" group-title="Highlight",The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]
-https://live.edcfkah.com/live/1863892535684411394_ud.m3u8?auth_key=1796272880-0-0-4772a4f7885952140ffc00b5e0014beb
+https://live.edcfkah.com/live/1863892535684411394_ud.m3u8?auth_key=1796318713-0-0-02da53ee09570e28d7a75ddd57bb3b5b
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e1767a1df3d34b32a8cb4165a705650f.jpg" group-title="Highlight",The IELTS team staged a stunning comeback against a formidable South Korean opponent in a thrilling three-game battle. [LIVE]
-https://live.edcfkah.com/live/1863892535684411394_ud.flv?auth_key=1796272880-0-0-8b0665fd7c4795ae0df5bfb614031614
+https://live.edcfkah.com/live/1863892535684411394_ud.flv?auth_key=1796318713-0-0-85731512adc0a8c9a56d8d2ced00e575
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/6c3eb2f4870747809d294a737886fb1c.jpg" group-title="Highlight",Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]
-https://live.edcfkah.com/live/1863895041750376449_sd.m3u8?auth_key=1796273003-0-0-fef37e1f5ce7f057e864999c1c4a96fc
+https://live.edcfkah.com/live/1863895041750376449_sd.m3u8?auth_key=1796318713-0-0-cbbb8a7937a93818eafeaee3b91a847a
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/6c3eb2f4870747809d294a737886fb1c.jpg" group-title="Highlight",Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]
-https://live.edcfkah.com/live/1863895041750376449_sd.flv?auth_key=1796273003-0-0-d3345bdae8b6dee0db1492c8e20645ae
+https://live.edcfkah.com/live/1863895041750376449_sd.flv?auth_key=1796318713-0-0-32e0243400c4339f799ead10b3f003d6
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/6c3eb2f4870747809d294a737886fb1c.jpg" group-title="Highlight",Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]
-https://live.edcfkah.com/live/1863895041750376449_ud.m3u8?auth_key=1796273003-0-0-0aad12ffdec1810dbef6d248e35356bc
+https://live.edcfkah.com/live/1863895041750376449_ud.m3u8?auth_key=1796318713-0-0-807295a6bc530d4d4b0ceeb4903f0c7f
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/6c3eb2f4870747809d294a737886fb1c.jpg" group-title="Highlight",Yan Xiaonan delivered a staggering 115 headbutts setting a new record in the strawweight division. [LIVE]
-https://live.edcfkah.com/live/1863895041750376449_ud.flv?auth_key=1796273003-0-0-08b91a9bb2147f038f3308c291da0008
+https://live.edcfkah.com/live/1863895041750376449_ud.flv?auth_key=1796318713-0-0-2ddb94441f1050072bc2efd1a5db43c6
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/73faf60ca6cc48468292f87f3bf15ad0.jpg" group-title="Foto",Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]
-https://live.edcfkah.com/live/1863894685147770882_sd.m3u8?auth_key=1796272832-0-0-6ec3f541b8cb1555979a0133b3de528b
+https://live.edcfkah.com/live/1863894685147770882_sd.m3u8?auth_key=1796318713-0-0-4a8dfafb91a893ee6811d3e01c78dcfa
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/73faf60ca6cc48468292f87f3bf15ad0.jpg" group-title="Foto",Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]
-https://live.edcfkah.com/live/1863894685147770882_sd.flv?auth_key=1796272832-0-0-dfa03504c387d765a5f587964bf8e746
+https://live.edcfkah.com/live/1863894685147770882_sd.flv?auth_key=1796318713-0-0-5332b951ee715f32ac6348e76c105dcb
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/73faf60ca6cc48468292f87f3bf15ad0.jpg" group-title="Foto",Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]
-https://live.edcfkah.com/live/1863894685147770882_ud.m3u8?auth_key=1796272832-0-0-704b409fe994f3ac67fd0ef0ff110561
+https://live.edcfkah.com/live/1863894685147770882_ud.m3u8?auth_key=1796318713-0-0-b438aa966a086c2a7b26b66a1f1bbbec
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/73faf60ca6cc48468292f87f3bf15ad0.jpg" group-title="Foto",Korean stage goddess unleashes her charm with fiery dance moves igniting the entire audience and creating a visual feast. [LIVE]
-https://live.edcfkah.com/live/1863894685147770882_ud.flv?auth_key=1796272832-0-0-7794e9d3822d9a5d56290193d2374b0c
+https://live.edcfkah.com/live/1863894685147770882_ud.flv?auth_key=1796318713-0-0-6d6d0d1bcc00ad36c9017754c563f27b
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a894ec1b3f8e4724bfa5944628d5e5e5.png" group-title="Highlight",Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]
-https://live.edcfkah.com/live/1863891455513968642_sd.m3u8?auth_key=1796272884-0-0-08391dab221a8c9d681c75c81480279b
+https://live.edcfkah.com/live/1863891455513968642_sd.m3u8?auth_key=1796318713-0-0-8345919ec54a52d086bc901f4ceacfe4
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a894ec1b3f8e4724bfa5944628d5e5e5.png" group-title="Highlight",Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]
-https://live.edcfkah.com/live/1863891455513968642_sd.flv?auth_key=1796272884-0-0-ac95ffe6638ca647ea86c753c10582da
+https://live.edcfkah.com/live/1863891455513968642_sd.flv?auth_key=1796318713-0-0-c9caf056bb680a16420eec675e16f0a6
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a894ec1b3f8e4724bfa5944628d5e5e5.png" group-title="Highlight",Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]
-https://live.edcfkah.com/live/1863891455513968642_ud.m3u8?auth_key=1796272884-0-0-5929c1aa6ee78d31c3cf75f0605b7f16
+https://live.edcfkah.com/live/1863891455513968642_ud.m3u8?auth_key=1796318713-0-0-f8af103b17cdaa9ad60e4b1fd85745a3
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a894ec1b3f8e4724bfa5944628d5e5e5.png" group-title="Highlight",Deconstructing Badminton Betting Odds! Unraveling the Mysteries of Odds! [LIVE]
-https://live.edcfkah.com/live/1863891455513968642_ud.flv?auth_key=1796272884-0-0-f164ca7baf83a08b982f6ba30eb57921
+https://live.edcfkah.com/live/1863891455513968642_ud.flv?auth_key=1796318713-0-0-a7d0538fbff1067a2cfea09a69033afa
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A gathering place for dance lovers enjoy the beats together [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e6b7197ea055450e81179cc0217c3c82.jpg" group-title="Live",A gathering place for dance lovers enjoy the beats together [LIVE]
-https://live.edcfkah.com/live/1863895267266834434_sd.m3u8?auth_key=1796273016-0-0-ac2c06d7065bd26702639dd2a9102b79
+https://live.edcfkah.com/live/1863895267266834434_sd.m3u8?auth_key=1796318713-0-0-6c463efe9eb6727e0cbc9828e0f4d9c9
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A gathering place for dance lovers enjoy the beats together [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e6b7197ea055450e81179cc0217c3c82.jpg" group-title="Live",A gathering place for dance lovers enjoy the beats together [LIVE]
-https://live.edcfkah.com/live/1863895267266834434_sd.flv?auth_key=1796273016-0-0-83ff97c417009270cf53f1184b14ad78
+https://live.edcfkah.com/live/1863895267266834434_sd.flv?auth_key=1796318713-0-0-214da8a770d144f4db5f4b31ee785a1c
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A gathering place for dance lovers enjoy the beats together [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e6b7197ea055450e81179cc0217c3c82.jpg" group-title="Live",A gathering place for dance lovers enjoy the beats together [LIVE]
-https://live.edcfkah.com/live/1863895267266834434_ud.m3u8?auth_key=1796273016-0-0-1c4d2174b0655d2a57622fb88fae22e2
+https://live.edcfkah.com/live/1863895267266834434_ud.m3u8?auth_key=1796318713-0-0-bb3f2b0babbc79375005d3f90a68808d
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="A gathering place for dance lovers enjoy the beats together [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/e6b7197ea055450e81179cc0217c3c82.jpg" group-title="Live",A gathering place for dance lovers enjoy the beats together [LIVE]
-https://live.edcfkah.com/live/1863895267266834434_ud.flv?auth_key=1796273016-0-0-354769f3723e0530bdb6c86587125411
+https://live.edcfkah.com/live/1863895267266834434_ud.flv?auth_key=1796318713-0-0-8d1fb46fe79b2510513f23d0fa0eb767
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a796b087cf8a41c8901e4c28f59a7e15.jpg" group-title="Live",Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]
-https://live.edcfkah.com/live/1863890036554510338_sd.m3u8?auth_key=1796273023-0-0-ead1dcd411e89cf918a0caa9a0908c93
+https://live.edcfkah.com/live/1863890036554510338_sd.m3u8?auth_key=1796318713-0-0-30955e0215b0445ad5eaeb1f4a605788
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a796b087cf8a41c8901e4c28f59a7e15.jpg" group-title="Live",Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]
-https://live.edcfkah.com/live/1863890036554510338_sd.flv?auth_key=1796273023-0-0-a30088263d1ff7e2541ed90617fa759b
+https://live.edcfkah.com/live/1863890036554510338_sd.flv?auth_key=1796318713-0-0-9b2dc68c167f909b8b9e49146a331654
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a796b087cf8a41c8901e4c28f59a7e15.jpg" group-title="Live",Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]
-https://live.edcfkah.com/live/1863890036554510338_ud.m3u8?auth_key=1796273023-0-0-56706d794762a9b10ff0a4f77e69fe46
+https://live.edcfkah.com/live/1863890036554510338_ud.m3u8?auth_key=1796318713-0-0-6b05d32f3ca2dd4665a3c63cf8c54594
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-name="Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]" tvg-logo="https://img.smzb365.com/scUpload/a796b087cf8a41c8901e4c28f59a7e15.jpg" group-title="Live",Financial situation is changing rapidly! We go straight to the center of the economic vortex [LIVE]
-https://live.edcfkah.com/live/1863890036554510338_ud.flv?auth_key=1796273023-0-0-1e32c68bac5f2cd8b9c28e40838888f6
+https://live.edcfkah.com/live/1863890036554510338_ud.flv?auth_key=1796318713-0-0-e22dcf767e8959817098e885e1078ca0
 #EXTVLCOPT:http-referrer=https://live.edcfkah.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
