@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 M3U Generator - thuckhuyatv1.com
-+ curl_cffi + ThreadPool + Video API
++ curl_cffi + cloudscraper fallback + ThreadPool + Video API
 + DEBUG mode: simpan HTML detail untuk analisis
 """
 
@@ -14,6 +14,8 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import cloudscraper
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
 
@@ -26,7 +28,7 @@ MAX_PAGES = 20
 DELAY = 0.5
 MAX_WORKERS = 5
 IMPERSONATE = "chrome120"
-DEBUG = True  # <-- simpan HTML detail
+DEBUG = True
 
 HEADERS = {
     "user-agent": (
@@ -59,8 +61,17 @@ HEADERS_API = {
     "accept-language": "id-ID,id;q=0.7",
 }
 
+# ===================== SESSIONS =====================
 _session = cffi_requests.Session()
-
+_cs_session = cloudscraper.create_scraper(
+    delay=10,
+    browser={
+        "browser": "chrome",
+        "platform": "windows",
+        "desktop": True,
+        "mobile": False,
+    },
+)
 
 # ===================== UTILS =====================
 
@@ -115,6 +126,7 @@ def sort_key(s):
 def fetch_page(url, headers=None, retries=3):
     h = headers or HEADERS
     for attempt in range(retries):
+        # --- coba curl_cffi dulu ---
         try:
             r = _session.get(
                 url, headers=h,
@@ -125,6 +137,8 @@ def fetch_page(url, headers=None, retries=3):
             elif r.status_code == 429:
                 time.sleep((attempt + 1) * 3)
                 continue
+            elif r.status_code == 403:
+                print(f"    [!] 403 cffi, fallback cloudscraper")
             else:
                 return ""
         except Exception:
@@ -132,6 +146,19 @@ def fetch_page(url, headers=None, retries=3):
                 time.sleep(2 * (attempt + 1))
             else:
                 return ""
+
+        # --- fallback: cloudscraper ---
+        try:
+            cs_headers = {k.lower(): v for k, v in h.items()}
+            r2 = _cs_session.get(url, headers=cs_headers, timeout=30)
+            if r2.status_code == 200:
+                print(f"    [i] cloudscraper OK")
+                return r2.text
+        except Exception as e:
+            print(f"    [!] cloudscraper: {e}")
+
+        if attempt < retries - 1:
+            time.sleep(2 * (attempt + 1))
     return ""
 
 
@@ -184,7 +211,6 @@ def fetch_stream_via_api(match_id, detail_html):
             "platform": "pc",
             "sportType": 0,
         }
-        # Coba extract sign/tc/ac
         for key, pat in [
             ("sign", r'["\']sign["\']\s*[:=]\s*["\']([^"\']+)["\']'),
             ("tc", r'["\']tc["\']\s*[:=]\s*["\']([^"\']+)["\']'),
@@ -199,6 +225,8 @@ def fetch_stream_via_api(match_id, detail_html):
         print("        [i] Data param built manually")
 
     url = f"{VIDEO_API}?data={data_b64}"
+
+    # coba cffi dulu
     try:
         r = _session.get(
             url, headers=HEADERS_API,
@@ -210,10 +238,24 @@ def fetch_stream_via_api(match_id, detail_html):
             if urls:
                 print(f"        [i] API OK: {len(urls)} URL")
             return urls
-        else:
-            print(f"        [!] API HTTP {r.status_code}")
+        elif r.status_code == 403:
+            print(f"        [!] API 403, fallback cloudscraper")
     except Exception as e:
-        print(f"        [!] API: {e}")
+        print(f"        [!] API cffi: {e}")
+
+    # fallback cloudscraper
+    try:
+        r2 = _cs_session.get(url, headers=HEADERS_API, timeout=30)
+        if r2.status_code == 200:
+            resp = r2.json()
+            urls = decode_video_response(resp)
+            if urls:
+                print(f"        [i] API OK (cs): {len(urls)} URL")
+            return urls
+        else:
+            print(f"        [!] API cs HTTP {r2.status_code}")
+    except Exception as e:
+        print(f"        [!] API cloudscraper: {e}")
     return []
 
 
@@ -234,7 +276,6 @@ def fetch_stream_urls(detail_url):
     if not detail_html:
         return []
 
-    # DEBUG: simpan HTML
     if DEBUG:
         mid = extract_match_id(detail_html)
         dbg = Path(f"/tmp/debug_{mid}.html")
@@ -243,7 +284,6 @@ def fetch_stream_urls(detail_url):
 
     urls = []
 
-    # Regex langsung
     for pat in [
         r'(https?://[^"\'\s\\]+\.m3u8[^"\'\s\\]*)',
         r'(https?://[^"\'\s\\]+\.flv[^"\'\s\\]*)',
@@ -253,7 +293,6 @@ def fetch_stream_urls(detail_url):
             if u.startswith("http") and u not in urls:
                 urls.append(u)
 
-    # Video API
     match_id = extract_match_id(detail_html)
     if match_id:
         api_urls = fetch_stream_via_api(match_id, detail_html)
@@ -414,6 +453,7 @@ def main():
     global total_matches
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
+    print("  curl_cffi + cloudscraper fallback")
     print("=" * 45)
 
     matches = fetch_all_matches()
