@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-Scraper M3U Yalla Shoot
-- curl_cffi untuk fetch cepat
-- Playwright sebagai fallback (Cloudflare/JS challenge)
-- ThreadPoolExecutor untuk paralel
-- Hanya output m3u8 / flv / mpd
+Scraper M3U Yalla Shoot — versi final
+Chain: matches-today → web player → iframe → player → m3u8/flv/mpd
+Hanya output stream asli. Tidak pernah fallback ke URL web player.
 """
 
 import re
@@ -24,9 +22,8 @@ BASE_URL = "https://yalla-shoot.direct"
 MATCHES_URL = f"{BASE_URL}/matches-today/"
 OUTPUT = "playlist.m3u"
 DELAY = 1.0
-MAX_WORKERS = 5  # jumlah thread paralel
+MAX_WORKERS = 7
 
-# Riyadh = UTC+3, WIB = UTC+7
 RIYADH_TZ = timezone(timedelta(hours=3))
 WIB_TZ = timezone(timedelta(hours=7))
 
@@ -48,16 +45,15 @@ session.headers.update({
     "Accept-Language": "id-ID,id;q=0.8",
 })
 
-# ─── Playwright (fallback) ────────────────────────────────
-_playwright_lock = threading.Lock()
+# ─── Playwright (thread-safe) ─────────────────────────────
+_pw_lock = threading.Lock()
 _pw = None
 _browser = None
 
 
 def get_browser():
-    """Inisialisasi Playwright (lazy, thread-safe)."""
     global _pw, _browser
-    with _playwright_lock:
+    with _pw_lock:
         if _browser is None:
             from playwright.sync_api import sync_playwright
             _pw = sync_playwright().start()
@@ -69,48 +65,40 @@ def get_browser():
 
 
 def fetch_playwright(url: str, referer: str = None) -> str:
-    """Fetch halaman dengan Playwright (bypass Cloudflare/JS)."""
+    """Fetch dengan Playwright (bypass CF/JS)."""
     browser = get_browser()
-    context = browser.new_context(
+    ctx = browser.new_context(
         user_agent=UA,
         extra_http_headers={"Referer": referer} if referer else {}
     )
-    page = context.new_page()
+    page = ctx.new_page()
     try:
         page.goto(url, wait_until="networkidle", timeout=30000)
         html = page.content()
     finally:
         page.close()
-        context.close()
+        ctx.close()
     return html
 
 
 # ─── Fetch utama ──────────────────────────────────────────
 def fetch(url: str, referer: str = None) -> str:
-    """Fetch dengan curl_cffi, fallback ke Playwright."""
+    """curl_cffi dulu, fallback Playwright."""
     try:
-        headers = {}
-        if referer:
-            headers["Referer"] = referer
+        headers = {"Referer": referer} if referer else {}
         r = session.get(url, headers=headers, timeout=15)
         r.raise_for_status()
-        # Deteksi Cloudflare challenge
-        if "cf-challenge" in r.text or "Just a moment" in r.text:
-            print(f"    [CF] Fallback ke Playwright: {url}")
+        text = r.text
+        if "cf-challenge" in text or "Just a moment" in text:
             return fetch_playwright(url, referer)
         time.sleep(DELAY)
-        return r.text
-    except Exception as e:
-        print(f"    [WARN] curl gagal, coba Playwright: {url}")
-        try:
-            return fetch_playwright(url, referer)
-        except Exception as e2:
-            raise RuntimeError(f"Gagal fetch {url}: {e2}")
+        return text
+    except Exception:
+        return fetch_playwright(url, referer)
 
 
 # ─── Parse waktu ──────────────────────────────────────────
-def parse_waktu_riyadh(time_str: str) -> datetime:
-    """Konversi '11:00 PM' (Riyadh) → datetime WIB."""
+def parse_waktu(time_str: str) -> datetime:
     dt = datetime.strptime(time_str.strip(), "%I:%M %p")
     now = datetime.now(RIYADH_TZ)
     dt = dt.replace(year=now.year, month=now.month,
@@ -118,9 +106,8 @@ def parse_waktu_riyadh(time_str: str) -> datetime:
     return dt.astimezone(WIB_TZ)
 
 
-# ─── Scraping match ───────────────────────────────────────
+# ─── Scrape match ─────────────────────────────────────────
 def scrape_matches() -> list[dict]:
-    """Ambil semua match dari halaman utama."""
     html = fetch(MATCHES_URL, referer=BASE_URL + "/")
     soup = BeautifulSoup(html, "html.parser")
     matches = []
@@ -129,9 +116,6 @@ def scrape_matches() -> list[dict]:
         teams = card.select("div.TM_Name")
         if len(teams) < 2:
             continue
-
-        team1 = teams[0].get_text(strip=True)
-        team2 = teams[1].get_text(strip=True)
 
         logos = card.select("div.TM_Logo img")
         logo = logos[0].get("data-src", "") if logos else ""
@@ -144,41 +128,53 @@ def scrape_matches() -> list[dict]:
 
         link_el = card.select_one("a[href]")
         player_url = link_el["href"] if link_el else ""
-
         if not player_url or player_url == "/":
             continue
 
         matches.append({
-            "tim1": team1,
-            "tim2": team2,
+            "tim1": teams[0].get_text(strip=True),
+            "tim2": teams[1].get_text(strip=True),
             "logo": logo,
-            "dt_wib": parse_waktu_riyadh(time_str),
+            "dt": parse_waktu(time_str),
             "liga": liga,
             "player_url": player_url,
         })
-
     return matches
 
 
-# ─── Intercept .php ───────────────────────────────────────
-def intercept_php(php_url: str, referrer: str, seen: set, streams: list):
-    """Fetch .php → ekstrak m3u8/flv/mpd di dalamnya."""
-    try:
-        html = fetch(php_url, referer=referrer)
-        for m in STREAM_RE.finditer(html):
-            url = m.group(1).strip()
-            if url not in seen:
-                seen.add(url)
-                streams.append({"url": url, "ref": referrer})
-    except Exception:
-        pass
+# ─── Ekstrak stream dari HTML ─────────────────────────────
+def ekstrak_stream_dari_html(html: str, referrer: str,
+                             seen: set, streams: list):
+    """Cari m3u8/flv/mpd langsung + intercept .php."""
+    # Stream langsung
+    for m in STREAM_RE.finditer(html):
+        url = m.group(1).strip()
+        if url not in seen:
+            seen.add(url)
+            streams.append({"url": url, "ref": referrer})
+
+    # Intercept .php → fetch → cari stream di dalamnya
+    for m in PHP_RE.finditer(html):
+        php_url = m.group(1).strip()
+        if php_url in seen:
+            continue
+        seen.add(php_url)
+        try:
+            php_html = fetch(php_url, referer=referrer)
+            for sm in STREAM_RE.finditer(php_html):
+                real = sm.group(1).strip()
+                if real not in seen:
+                    seen.add(real)
+                    streams.append({"url": real, "ref": referrer})
+        except Exception:
+            pass
 
 
-# ─── Ekstrak stream ───────────────────────────────────────
+# ─── Ekstrak semua stream dari 1 match ────────────────────
 def extract_streams(player_url: str) -> list[dict]:
     """
-    Alur: web player → iframe → player → stream
-    Jika curl gagal / tidak dapat iframe → Playwright
+    Chain: web player → iframe → player page → stream
+    JANGAN pernah return player_url sebagai stream.
     """
     streams = []
     seen = set()
@@ -192,123 +188,103 @@ def extract_streams(player_url: str) -> list[dict]:
 
     soup = BeautifulSoup(html, "html.parser")
 
-    # Step 2: Kumpulkan URL iframe + video-serv
-    iframe_urls = []
+    # Step 2: Kumpulkan semua URL player (iframe + video-serv)
+    player_urls = []
     for iframe in soup.select("iframe[src]"):
         src = iframe.get("src", "")
         if src.startswith("http"):
-            iframe_urls.append(src)
+            player_urls.append(src)
     for a in soup.select(".video-serv a[href]"):
         href = a.get("href", "")
-        if href.startswith("http") and href not in iframe_urls:
-            iframe_urls.append(href)
+        if href.startswith("http") and href not in player_urls:
+            player_urls.append(href)
 
     # Fallback: jika tidak ada iframe, coba Playwright
-    if not iframe_urls:
-        print(f"    [PW] Tidak ada iframe, coba Playwright: {player_url}")
+    if not player_urls:
+        print(f"    [PW] Tidak ada iframe, coba Playwright")
         try:
             pw_html = fetch_playwright(player_url, referer=BASE_URL + "/")
             pw_soup = BeautifulSoup(pw_html, "html.parser")
             for iframe in pw_soup.select("iframe[src]"):
                 src = iframe.get("src", "")
                 if src.startswith("http"):
-                    iframe_urls.append(src)
+                    player_urls.append(src)
             for a in pw_soup.select(".video-serv a[href]"):
                 href = a.get("href", "")
-                if href.startswith("http") and href not in iframe_urls:
-                    iframe_urls.append(href)
+                if href.startswith("http") and href not in player_urls:
+                    player_urls.append(href)
         except Exception:
             pass
 
-    if not iframe_urls:
+    if not player_urls:
+        print(f"    [SKIP] Tidak ada player URL ditemukan")
         return streams
 
-    # Step 3: Fetch tiap player, ekstrak stream
-    for iframe_url in iframe_urls:
+    # Step 3: Fetch tiap player page, ekstrak stream
+    for p_url in player_urls:
         try:
-            player_html = fetch(iframe_url, referer=player_url)
+            p_html = fetch(p_url, referer=player_url)
         except Exception:
-            continue
+            # Coba Playwright
+            try:
+                p_html = fetch_playwright(p_url, referer=player_url)
+            except Exception:
+                continue
 
-        parsed = urlparse(iframe_url)
+        parsed = urlparse(p_url)
         referrer = f"{parsed.scheme}://{parsed.netloc}/"
 
-        # Stream langsung (m3u8/flv/mpd)
-        for m in STREAM_RE.finditer(player_html):
-            url = m.group(1).strip()
-            if url not in seen:
-                seen.add(url)
-                streams.append({"url": url, "ref": referrer})
+        # Ekstrak stream + intercept .php
+        ekstrak_stream_dari_html(p_html, referrer, seen, streams)
 
-        # Intercept .php → cari stream di dalamnya
-        for m in PHP_RE.finditer(player_html):
-            php_url = m.group(1).strip()
-            if php_url in seen:
-                continue
-            seen.add(php_url)
-            intercept_php(php_url, referrer, seen, streams)
-
-        # Variasi ?serv=1..8
-        base = iframe_url.split("?")[0]
+        # Step 4: Cek ?serv=1..8
+        base = p_url.split("?")[0]
         for serv in range(1, 9):
             serv_url = f"{base}?serv={serv}"
-            if serv_url == iframe_url:
+            if serv_url == p_url:
                 continue
             try:
-                serv_html = fetch(serv_url, referer=player_url)
-                for m in STREAM_RE.finditer(serv_html):
-                    url = m.group(1).strip()
-                    if url not in seen:
-                        seen.add(url)
-                        streams.append({"url": url, "ref": referrer})
-                for m in PHP_RE.finditer(serv_html):
-                    php_url = m.group(1).strip()
-                    if php_url in seen:
-                        continue
-                    seen.add(php_url)
-                    intercept_php(php_url, referrer, seen, streams)
+                s_html = fetch(serv_url, referer=player_url)
+                ekstrak_stream_dari_html(s_html, referrer, seen, streams)
             except Exception:
                 continue
 
     return streams
 
 
-# ─── Proses 1 match (dipanggil dari thread) ───────────────
+# ─── Proses 1 match (thread) ──────────────────────────────
 def proses_match(match: dict) -> list[dict]:
-    """Proses 1 match → kembalikan list entry M3U."""
     nama = f"{match['tim1']} vs {match['tim2']}"
-    dt = match["dt_wib"]
+    dt = match["dt"]
     label = dt.strftime("%H:%M %d/%m")
     judul = f"{nama} ({label} WIB)"
 
-    print(f"  [{nama}] → {match['player_url']}")
+    print(f"  [{nama}]")
     streams = extract_streams(match["player_url"])
 
-    entries = []
     if not streams:
-        # Fallback: pakai player_url sebagai stream
+        print(f"    [KOSONG] Tidak ada stream ditemukan → SKIP")
+        return []
+
+    entries = []
+    for i, s in enumerate(streams):
+        suffix = f" [S{i+1}]" if len(streams) > 1 else ""
         entries.append({
-            "dt": dt, "nama": judul,
-            "logo": match["logo"], "grup": match["liga"],
-            "url": match["player_url"], "ref": match["player_url"],
+            "dt": dt,
+            "nama": judul + suffix,
+            "logo": match["logo"],
+            "grup": match["liga"],
+            "url": s["url"],
+            "ref": s["ref"],
         })
-    else:
-        for i, s in enumerate(streams):
-            suffix = f" [S{i+1}]" if len(streams) > 1 else ""
-            entries.append({
-                "dt": dt, "nama": judul + suffix,
-                "logo": match["logo"], "grup": match["liga"],
-                "url": s["url"], "ref": s["ref"],
-            })
+    print(f"    → {len(entries)} stream")
     return entries
 
 
 # ─── Generate M3U ─────────────────────────────────────────
 def generate_m3u(matches: list[dict]) -> str:
-    """Proses semua match paralel, urutkan by WIB, tulis M3U."""
     all_entries = []
 
-    # Paralel dengan ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {pool.submit(proses_match, m): m for m in matches}
         for fut in as_completed(futures):
@@ -318,10 +294,8 @@ def generate_m3u(matches: list[dict]) -> str:
                 m = futures[fut]
                 print(f"  [ERROR] {m['tim1']} vs {m['tim2']}: {e}")
 
-    # Urutkan berdasarkan jam WIB
     all_entries.sort(key=lambda x: x["dt"])
 
-    # Tulis M3U
     lines = ["#EXTM3U"]
     for e in all_entries:
         lines.append(
@@ -338,10 +312,10 @@ def generate_m3u(matches: list[dict]) -> str:
 
 # ─── Main ─────────────────────────────────────────────────
 def main():
-    print("=" * 50)
+    print("=" * 45)
     print("  YALLA SHOOT M3U SCRAPER")
     print("  curl_cffi + Playwright + ThreadPool")
-    print("=" * 50)
+    print("=" * 45)
 
     print("\n🔍 Scraping match...")
     matches = scrape_matches()
