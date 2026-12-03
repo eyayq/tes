@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 M3U Generator - thuckhuyatv1.com
-+ curl_cffi + cloudscraper fallback + ThreadPool + Video API
++ curl_cffi + SeleniumBase UC fallback + ThreadPool + Video API
 + DEBUG mode: simpan HTML detail untuk analisis
 """
 
@@ -10,14 +10,15 @@ import time
 import json
 import base64
 import html as html_mod
+import threading
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import cloudscraper
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
+from seleniumbase import Driver
 
 # ===================== KONFIG =====================
 BASE = "https://thuckhuyatv1.com"
@@ -63,15 +64,57 @@ HEADERS_API = {
 
 # ===================== SESSIONS =====================
 _session = cffi_requests.Session()
-_cs_session = cloudscraper.create_scraper(
-    delay=10,
-    browser={
-        "browser": "chrome",
-        "platform": "windows",
-        "desktop": True,
-        "mobile": False,
-    },
-)
+_sb_lock = threading.Lock()
+_cf_cookies = {}  # cache cookie cf_clearance
+
+
+# ===================== SELENIUMBASE WARMUP =====================
+
+def sb_warmup(url=None):
+    """Jalankan SeleniumBase UC mode sekali untuk ambil cf_clearance."""
+    global _cf_cookies
+    url = url or f"{BASE}/today"
+    with _sb_lock:
+        print("[*] SeleniumBase UC warmup...")
+        driver = Driver(uc=True)
+        try:
+            driver.uc_open_with_reconnect(url, 4)
+            # Tunggu challenge selesai
+            for _ in range(10):
+                cookies = driver.get_cookies()
+                if any(c["name"] == "cf_clearance" for c in cookies):
+                    break
+                time.sleep(1)
+            cookies = driver.get_cookies()
+            for c in cookies:
+                _cf_cookies[c["name"]] = c["value"]
+            if "cf_clearance" in _cf_cookies:
+                print("[i] cf_clearance acquired")
+            else:
+                print("[!] cf_clearance NOT found (mungkin tidak ada challenge)")
+        except Exception as e:
+            print(f"[!] SeleniumBase: {e}")
+        finally:
+            driver.quit()
+    return _cf_cookies
+
+
+def get_cookies_header():
+    """Buat header Cookie dari cached cf_clearance."""
+    if not _cf_cookies:
+        return ""
+    return "; ".join(f"{k}={v}" for k, v in _cf_cookies.items())
+
+
+def inject_cookies(headers):
+    """Inject cf cookie ke dict headers."""
+    cookie_str = get_cookies_header()
+    if cookie_str:
+        h = dict(headers)
+        h["cookie"] = cookie_str
+        return h
+    return headers
+
 
 # ===================== UTILS =====================
 
@@ -124,9 +167,8 @@ def sort_key(s):
 # ===================== FETCH =====================
 
 def fetch_page(url, headers=None, retries=3):
-    h = headers or HEADERS
+    h = inject_cookies(headers or HEADERS)
     for attempt in range(retries):
-        # --- coba curl_cffi dulu ---
         try:
             r = _session.get(
                 url, headers=h,
@@ -138,7 +180,10 @@ def fetch_page(url, headers=None, retries=3):
                 time.sleep((attempt + 1) * 3)
                 continue
             elif r.status_code == 403:
-                print(f"    [!] 403 cffi, fallback cloudscraper")
+                print(f"    [!] 403, refresh cookie via SB")
+                sb_warmup(url)
+                h = inject_cookies(headers or HEADERS)
+                continue
             else:
                 return ""
         except Exception:
@@ -146,19 +191,6 @@ def fetch_page(url, headers=None, retries=3):
                 time.sleep(2 * (attempt + 1))
             else:
                 return ""
-
-        # --- fallback: cloudscraper ---
-        try:
-            cs_headers = {k.lower(): v for k, v in h.items()}
-            r2 = _cs_session.get(url, headers=cs_headers, timeout=30)
-            if r2.status_code == 200:
-                print(f"    [i] cloudscraper OK")
-                return r2.text
-        except Exception as e:
-            print(f"    [!] cloudscraper: {e}")
-
-        if attempt < retries - 1:
-            time.sleep(2 * (attempt + 1))
     return ""
 
 
@@ -188,7 +220,6 @@ def decode_video_response(resp_json):
 
 
 def fetch_stream_via_api(match_id, detail_html):
-    # 1. Coba langsung ambil data param dari HTML
     m = re.search(
         r'getMatchVideoUrl\?data=([A-Za-z0-9+/=]+)',
         detail_html
@@ -197,7 +228,6 @@ def fetch_stream_via_api(match_id, detail_html):
         data_b64 = m.group(1)
         print("        [i] Data param found in HTML")
     else:
-        # 2. Build manual
         now_ms = int(time.time() * 1000)
         data_obj = {
             "time": now_ms,
@@ -225,11 +255,10 @@ def fetch_stream_via_api(match_id, detail_html):
         print("        [i] Data param built manually")
 
     url = f"{VIDEO_API}?data={data_b64}"
-
-    # coba cffi dulu
+    h = inject_cookies(HEADERS_API)
     try:
         r = _session.get(
-            url, headers=HEADERS_API,
+            url, headers=h,
             impersonate=IMPERSONATE, timeout=30
         )
         if r.status_code == 200:
@@ -239,23 +268,23 @@ def fetch_stream_via_api(match_id, detail_html):
                 print(f"        [i] API OK: {len(urls)} URL")
             return urls
         elif r.status_code == 403:
-            print(f"        [!] API 403, fallback cloudscraper")
+            print(f"        [!] API 403, refresh cookie via SB")
+            sb_warmup(url)
+            h = inject_cookies(HEADERS_API)
+            r = _session.get(
+                url, headers=h,
+                impersonate=IMPERSONATE, timeout=30
+            )
+            if r.status_code == 200:
+                resp = r.json()
+                urls = decode_video_response(resp)
+                if urls:
+                    print(f"        [i] API OK (retry): {len(urls)} URL")
+                return urls
+            else:
+                print(f"        [!] API retry HTTP {r.status_code}")
     except Exception as e:
-        print(f"        [!] API cffi: {e}")
-
-    # fallback cloudscraper
-    try:
-        r2 = _cs_session.get(url, headers=HEADERS_API, timeout=30)
-        if r2.status_code == 200:
-            resp = r2.json()
-            urls = decode_video_response(resp)
-            if urls:
-                print(f"        [i] API OK (cs): {len(urls)} URL")
-            return urls
-        else:
-            print(f"        [!] API cs HTTP {r2.status_code}")
-    except Exception as e:
-        print(f"        [!] API cloudscraper: {e}")
+        print(f"        [!] API: {e}")
     return []
 
 
@@ -283,7 +312,6 @@ def fetch_stream_urls(detail_url):
         print(f"        [DEBUG] {dbg}")
 
     urls = []
-
     for pat in [
         r'(https?://[^"\'\s\\]+\.m3u8[^"\'\s\\]*)',
         r'(https?://[^"\'\s\\]+\.flv[^"\'\s\\]*)',
@@ -453,8 +481,11 @@ def main():
     global total_matches
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
-    print("  curl_cffi + cloudscraper fallback")
+    print("  curl_cffi + SeleniumBase UC fallback")
     print("=" * 45)
+
+    # Warmup: ambil cf_clearance via SeleniumBase
+    sb_warmup()
 
     matches = fetch_all_matches()
     total_matches = len(matches)
