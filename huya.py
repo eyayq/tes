@@ -4,6 +4,7 @@ Scrape yalla-shoot.xin → playlist.m3u
 pip install curl_cffi
 """
 
+import json as _json
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 
@@ -60,8 +61,9 @@ def fetch_json(url: str, method: str = "GET", body: dict = None,
     h = get_headers(referer)
     if method == "POST":
         h["content-type"] = "application/json"
+        h["origin"] = BASE
         r = cffi_requests.post(
-            url, json=body, headers=h,
+            url, data=_json.dumps(body), headers=h,
             impersonate="chrome", timeout=15
         )
     else:
@@ -70,10 +72,16 @@ def fetch_json(url: str, method: str = "GET", body: dict = None,
             impersonate="chrome", timeout=15
         )
     r.raise_for_status()
-    return r.json()
+    data = r.json()
+    # Debug
+    if "getPCGameMatch" in url:
+        res = data.get("result")
+        print(f"     [DEBUG] {r.status_code} "
+              f"result={'null' if res is None else len(res.get('records',[]))} recs")
+    return data
 
 
-# ─── API Endpoints ─────────────────────────────────────────
+# ─── API ───────────────────────────────────────────────────
 
 def get_game_tabs() -> list:
     data = fetch_json(f"{BASE}/v3/nobarlive/gameTabs?live=true")
@@ -116,7 +124,7 @@ def get_all_matches(game_id: int) -> list:
         if not records:
             break
         all_records.extend(records)
-        print(f"     Page {page + 1}: {len(records)} (total: {total})")
+        print(f"     Page {page+1}: {len(records)} (total: {total})")
         if len(all_records) >= total:
             break
         page += 1
@@ -193,10 +201,10 @@ def main():
         print(f"   Live: {live_total} | Total: {all_total}")
 
         if live_total == 0:
-            print(f"   ⚠️ Skip (tidak ada match live)")
+            print(f"   ⚠️ Skip")
             continue
 
-        print(f"   Mengambil match (paginated)...")
+        print(f"   Mengambil match...")
         records = get_all_matches(gid)
         if not records:
             print(f"   ⚠️ Tidak ada match")
@@ -213,7 +221,7 @@ def main():
             try:
                 detail = get_match_detail(match_id, gid)
             except Exception as ex:
-                print(f"      ⚠️ Gagal: {ex}")
+                print(f"      ⚠️ {ex}")
                 continue
 
             live_urls = detail.get("liveUrls", [])
