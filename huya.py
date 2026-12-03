@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 UA = ("Mozilla/5.0 (Linux; Android 10; K) "
       "AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/158.0.0.0 Mobile Safari/537.36")
-BASE_URL = "https://yalla-shoot.direct"
+BASE_URL = "https://yalla5.space"
 MATCHES_URL = f"{BASE_URL}/matches-today/"
 OUTPUT = "playlist.m3u"
 DELAY = 1.0
