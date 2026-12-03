@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-M3U Playlist Generator v4.1 - smzb365.com
-Semua kategori, semua halaman, bahasa Indonesia
+M3U Playlist Generator v3 - smzb365.com
++ tvg-logo domain: img.smzb365.com
++ Bahasa Indonesia
 """
 
 import requests
@@ -14,12 +15,11 @@ from pathlib import Path
 
 # ===================== KONFIG =====================
 BASE = "https://smzb365.com"
-IMG_BASE = "https://img.smzb365.com"
+IMG_BASE = "https://img.smzb365.com"  # <-- domain logo
 WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 PAGE_SIZE = 100
-MAX_PAGES = 30
-SPORT_TYPES = [0]  # API mengabaikan type, cukup 1
+MAX_PAGES = 20
 
 HEADERS = {
     "sec-ch-ua-platform": '"Android"',
@@ -65,6 +65,7 @@ COOKIE = {
 }
 
 # ===================== TERJEMAHAN =====================
+# Mapping kategori EN/CN -> ID
 CAT_ID = {
     "football": "Sepak Bola",
     "足球": "Sepak Bola",
@@ -110,12 +111,10 @@ CAT_ID = {
     "table tennis": "Tenis Meja",
     "olives": "Olahraga",
     "橄榄": "Olahraga",
-    "publicity": "Promo",
-    "宣传": "Promo",
-    "beautiful woman photo": "Foto",
-    "美女写真": "Foto",
+    "african champions league tier 2 draw": "AFC CL",
 }
 
+# Mapping kompetisi (beberapa umum)
 COMP_ID = {
     "saudi professional league": "Liga Pro Saudi",
     "ksa professional league": "Liga Pro Saudi",
@@ -135,47 +134,24 @@ COMP_ID = {
     "champions league": "Champions League",
     "europa league": "Europa League",
     "epl": "Premier League",
-    "afcon": "Piala Afrika",
-    "copa libertadores": "Copa Libertadores",
-    "mls": "MLS",
-    "j-league": "J-League",
-    "k-league": "K-League",
-    "a-league": "A-League",
-    "eredivisie": "Eredivisie",
-    "primeira liga": "Primeira Liga",
-    "super league": "Super League",
-    "chinese super league": "Liga Super Tiongkok",
-    "indonesian super league": "Liga 1 Indonesia",
-    "brazilian serie a": "Seri A Brasil",
-    "argentine primera": "Primera Argentina",
-    "uruguayan primera": "Primera Uruguay",
-    "colombian primera": "Primera Kolombia",
-    "peruvian primera": "Primera Peru",
-    "chilean primera": "Primera Cile",
-    "mexican ligue mx": "Liga MX",
-    "japan l-league": "J-League",
-    "australia a-league": "A-League",
-    "india i-league": "I-League",
-    "thai league 1": "Liga 1 Thailand",
-    "vietnam v-league": "V-League",
-    "philippines pl": "Philippines PL",
-    "malaysia super league": "Liga Super Malaysia",
-    "singapore premier": "Singapore Premier",
 }
 
 
 def translate_category(name: str) -> str:
+    """Terjemahkan nama kategori ke Indonesia."""
     key = name.strip().lower()
     if key in CAT_ID:
         return CAT_ID[key]
+    # Coba tanpa spasi
     key2 = key.replace(" ", "")
     for k, v in CAT_ID.items():
         if k.replace(" ", "") == key2:
             return v
-    return name
+    return name  # fallback: biarkan原名
 
 
 def translate_competition(name: str) -> str:
+    """Terjemahkan nama kompetisi ke Indonesia."""
     key = name.strip().lower()
     if key in COMP_ID:
         return COMP_ID[key]
@@ -207,6 +183,11 @@ def clean_title(t: str) -> str:
 
 
 def full_url(path: str) -> str:
+    """
+    Prefix domain untuk path relatif.
+    /scUpload/... -> https://img.smzb365.com/scUpload/...
+    lainnya      -> https://smzb365.com/...
+    """
     if not path:
         return ""
     if path.startswith("http"):
@@ -239,15 +220,15 @@ def api_post(path: str, body: dict) -> dict:
 # ===================== SCRAPE =====================
 
 def fetch_tab_categories() -> dict:
-    """Kategori dari touristListTabList."""
-    print("[*] Mengambil kategori (tabList)...")
+    print("[*] Mengambil kategori...")
     try:
         data = api_get(
             "/liveServer/api/c/liveNewInfo/touristListTabList",
             {"sysId": 120}
         )
         cats = {}
-        for tab in data.get("data", {}).get("tabList", []):
+        tab_list = data.get("data", {}).get("tabList", [])
+        for tab in tab_list:
             for tg in tab.get("tagList", []):
                 gid = tg.get("tagGroupId", "")
                 name = tg.get("groupName", "Lainnya").strip()
@@ -260,32 +241,10 @@ def fetch_tab_categories() -> dict:
         return {}
 
 
-def fetch_all_tag_groups() -> dict:
-    """SEMUA kategori termasuk HD."""
-    print("[*] Mengambil semua tag group...")
-    try:
-        data = api_get(
-            "/userManager/api/c/tagGroup/getALLTagGroup/anchor",
-            {"parentId": "4000001260", "searchTag": "1"}
-        )
-        cats = {}
-        for g in data.get("data", []):
-            gid = g.get("tagGroupId", "")
-            name = g.get("groupName", "Lainnya").strip()
-            if gid:
-                cats[gid] = translate_category(name)
-        print(f"    -> {len(cats)} kategori")
-        return cats
-    except Exception as e:
-        print(f"    [!] Gagal: {e}")
-        return {}
-
-
 def fetch_live_rooms() -> list:
-    """Semua live room (paginated, mulai page 0)."""
     print("[*] Mengambil live rooms...")
     rooms = []
-    for page in range(0, MAX_PAGES + 1):  # FIX: mulai dari 0
+    for page in range(1, MAX_PAGES + 1):
         try:
             data = api_get(
                 "/liveServer/api/c/liveNewInfo/liveStreamingListNoLogin",
@@ -309,17 +268,16 @@ def fetch_live_rooms() -> list:
 
 
 def fetch_anchor_matches(anchor_ids: list) -> list:
-    """Detail match + logo tim."""
     if not anchor_ids:
         return []
-    print(f"[*] Anchor matches ({len(anchor_ids)} anchors)...")
+    print(f"[*] Mengambil anchor matches ({len(anchor_ids)} anchors)...")
     try:
         data = api_post(
             "/sports/api/c/anchorMatch/getMatchAnchorLiveList",
             {"anchorIds": anchor_ids, "sysId": 120, "lang": "en"}
         )
         matches = data.get("data", [])
-        print(f"    -> {len(matches)} match")
+        print(f"    -> {len(matches)} match detail")
         return matches
     except Exception as e:
         print(f"    [!] Gagal: {e}")
@@ -327,35 +285,34 @@ def fetch_anchor_matches(anchor_ids: list) -> list:
 
 
 def fetch_sports_streams() -> list:
-    """Semua sports stream."""
-    print("[*] Mengambil sports streams...")
+    print("[*] Mengambil sports stream pages...")
     matches = []
-    for st in SPORT_TYPES:
-        for page in range(0, MAX_PAGES + 1):
-            try:
-                data = api_get(
-                    "/sports/api/c/live/getMatchStreamPages",
-                    {"page": page, "pageSize": PAGE_SIZE,
-                     "type": st, "lang": "en", "sysId": 120}
-                )
-                items = data.get("data", {}).get("list", [])
-                if not items:
-                    break
-                matches.extend(items)
-                total = data["data"].get("total", 0)
-                print(f"    -> Type {st} page {page}: "
-                      f"{len(items)} (total: {total})")
-                if len(items) < PAGE_SIZE:
-                    break
-                time.sleep(0.3)
-            except Exception:
+    for page in range(1, MAX_PAGES + 1):
+        try:
+            data = api_get(
+                "/sports/api/c/live/getMatchStreamPages",
+                {"page": page, "pageSize": PAGE_SIZE,
+                 "type": 0, "lang": "en", "sysId": 120}
+            )
+            items = data.get("data", {}).get("list", [])
+            if not items:
                 break
-    print(f"    Total sports: {len(matches)}")
+            matches.extend(items)
+            total = data["data"].get("total", 0)
+            print(f"    -> Page {page}: {len(items)} (total: {total})")
+            if len(matches) >= total:
+                break
+            time.sleep(0.5)
+        except Exception as e:
+            print(f"    [!] Page {page}: {e}")
+            break
+    print(f"    Total sports streams: {len(matches)}")
     return matches
 
 
 # ===================== PARSE =====================
 
+# Global map untuk live room
 _am_by_anchor = {}
 
 
@@ -511,24 +468,14 @@ def generate_m3u(all_streams: list) -> str:
 
 def main():
     print("=" * 45)
-    print("  M3U Generator v4.1 - smzb365.com")
-    print("  Semua kategori & halaman")
+    print("  M3U Generator v3 - smzb365.com")
     print("=" * 45)
 
-    # 1. Kategori (merge 2 sumber)
     cats = fetch_tab_categories()
-    cats.update(fetch_all_tag_groups())
-    print(f"    Total kategori: {len(cats)}")
-
-    # 2. Live rooms (page 0 onwards)
     rooms = fetch_live_rooms()
 
-    # 3. Anchor IDs
-    anchor_ids = list(
-        {r.get("userId", "") for r in rooms if r.get("userId")}
-    )
-
-    # 4. Anchor matches (logo tim)
+    anchor_ids = list({r.get("userId", "")
+                       for r in rooms if r.get("userId")})
     anchor_matches = fetch_anchor_matches(anchor_ids)
 
     global _am_by_anchor
@@ -538,19 +485,14 @@ def main():
         am_map[am.get("id", "")] = am
         _am_by_anchor[am.get("anchorId", "")] = am
 
-    # 5. Sports streams
     sports_list = fetch_sports_streams()
 
-    # 6. Parse semua
     all_streams = []
-    all_streams.extend(
-        parse_sports_streams(sports_list, cats, am_map)
-    )
+    all_streams.extend(parse_sports_streams(sports_list, cats, am_map))
     all_streams.extend(parse_live_room_streams(rooms, cats))
 
     print(f"\n[*] Total stream: {len(all_streams)}")
 
-    # 7. Generate & simpan
     m3u = generate_m3u(all_streams)
     out = Path(OUTPUT_FILE)
     out.write_text(m3u, encoding="utf-8")
