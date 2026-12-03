@@ -1,37 +1,21 @@
 from curl_cffi import requests as cr
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse, parse_qs
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import re
-import time
-import json
+import time, json
 
 BASE = "https://rakettv.win"
 API = f"{BASE}/api/sports-stream"
 WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"
-IMPERSONATE = "chrome"
+IMP = "chrome"
 MAX_WORKERS = 5
-
-def get_soup(url):
-    r = cr.get(url, impersonate=IMPERSONATE, timeout=30)
-    r.raise_for_status()
-    return BeautifulSoup(r.text, "html.parser")
 
 def api_post(action, **kwargs):
     body = {"action": action, **kwargs}
-    r = cr.post(
-        API,
-        json=body,
-        impersonate=IMPERSONATE,
-        timeout=15,
-        headers={
-            "Origin": BASE,
-            "Referer": BASE,
-            "Content-Type": "application/json",
-        },
-    )
+    r = cr.post(API, json=body, impersonate=IMP, timeout=15,
+                headers={"Origin": BASE, "Referer": BASE,
+                         "Content-Type": "application/json"})
     if r.status_code != 200:
         return None
     try:
@@ -39,81 +23,51 @@ def api_post(action, **kwargs):
     except:
         return None
 
-def scrape_matches():
-    r = cr.get(f"{BASE}/sports", impersonate=IMPERSONATE, timeout=30)
-    print(f"  [DEBUG] Status: {r.status_code}, Length: {len(r.text)}")
-
-    soup = BeautifulSoup(r.text, "html.parser")
-    section = soup.select_one("section")
-    if not section:
-        print("  [DEBUG] Tidak ada <section>, coba semua <li>")
-        all_li = soup.select("li")
-    else:
-        all_li = section.select("li")
-
-    print(f"  [DEBUG] Total <li>: {len(all_li)}")
-    for i, li in enumerate(all_li[:3]):
-        print(f"  [DEBUG] li[{i}]: {li.get_text(' ', strip=True)[:80]}")
-
+def get_live_matches():
+    """Coba beberapa action untuk dapat list live."""
     matches = []
-    for li in all_li:
-        a = li.select_one("a")
-        if not a:
-            continue
-        href = a.get("href", "")
-        if not href or "/sports/" not in href:
-            continue
 
-        li_text = li.get_text(" ", strip=True)
-        if "live" not in li_text.lower():
-            continue
+    # Coba action yang mungkin return list
+    actions_to_try = [
+        {"action": "live"},
+        {"action": "lives", "sportType": "0"},
+        {"action": "fixtures", "sportType": "0"},
+        {"action": "list", "sportType": "0"},
+        {"action": "today", "sportType": "0"},
+        {"action": "socolive", "home": "", "away": "", "date": 0},
+        {"action": "socolive", "home": "live", "away": "live", "date": 0},
+    ]
 
-        parsed = urlparse(href)
-        qs = parse_qs(parsed.query)
-        sport_code = qs.get("sport", ["0"])[0]
-        date_ms = qs.get("date", [0])[0]
-        match_id = parsed.path.split("/")[-1]
-
-        title = a.get_text(strip=True)
-        league = ""
-        if "·" in li_text:
-            league = li_text.split("·")[-1].strip()
-            if "live" in league.lower():
-                league = ""
-
-        if date_ms:
-            dt_wib = datetime.fromtimestamp(int(date_ms) / 1000, tz=WIB)
-        else:
-            dt_wib = datetime.now(WIB)
-
-        full_url = urljoin(BASE, href)
-        matches.append({
-            "title": title,
-            "league": league,
-            "is_live": True,
-            "dt_wib": dt_wib,
-            "url": full_url,
-            "match_id": match_id,
-            "sport_code": sport_code,
-            "date_ms": int(date_ms) if date_ms else 0,
-        })
+    for body in actions_to_try:
+        data = api_post(**body)
+        if data:
+            print(f"  [DEBUG] action={body.get('action')} -> {json.dumps(data)[:200]}")
+            # Coba extract matches
+            for key in ("matches", "streams", "data", "list", "events"):
+                arr = data.get(key, [])
+                if isinstance(arr, list) and len(arr) > 0:
+                    for item in arr:
+                        if isinstance(item, dict):
+                            mid = item.get("id") or item.get("matchId") or ""
+                            if mid:
+                                matches.append({
+                                    "match_id": mid,
+                                    "title": item.get("title", "") or
+                                           f"{item.get('home','')} vs {item.get('away','')}",
+                                    "sport": str(item.get("sportType", "0")),
+                                    "date_ms": item.get("date", 0),
+                                })
     return matches
 
 def fetch_match_streams(m):
     match_id = m["match_id"]
-    sport = m["sport_code"]
-    date_ms = m["date_ms"]
+    sport = m["sport"]
+    date_ms = m.get("date_ms", 0)
 
-    meta = {
-        "name": m["title"],
-        "home": "", "away": "",
-        "home_logo": "", "away_logo": "",
-        "league": m["league"],
-        "streams": [],
-        "player_domain": None,
-    }
+    meta = {"name": m["title"], "home": "", "away": "",
+            "home_logo": "", "away_logo": "", "league": "",
+            "streams": [], "player_domain": None}
 
-    # 1) detail
     detail = api_post("detail", matchId=match_id, sportType=sport, date=date_ms)
     if detail and "match" in detail:
         mt = detail["match"]
@@ -121,11 +75,11 @@ def fetch_match_streams(m):
         meta["away"] = mt.get("awayName", "")
         meta["home_logo"] = mt.get("homeBadge", "")
         meta["away_logo"] = mt.get("awayBadge", "")
-        title = mt.get("title", "")
-        if title:
-            meta["name"] = title.replace("Tường thuật: ", "").replace(" - ", " vs ")
+        meta["league"] = mt.get("category", "")
+        t = mt.get("title", "")
+        if t:
+            meta["name"] = t.replace("Tường thuật: ", "").replace(" - ", " vs ")
 
-    # 2) socolive (football)
     streams = []
     if sport in ("0", "1") and meta["home"] and meta["away"]:
         soco = api_post("socolive", home=meta["home"], away=meta["away"], date=date_ms)
@@ -135,7 +89,6 @@ def fetch_match_streams(m):
                 if u.startswith("http"):
                     streams.append(u)
 
-    # 3) fallback: action=stream
     if not streams:
         st = api_post("stream", streamUrl="", matchId=match_id,
                       sportType=sport, streamId=match_id)
@@ -151,22 +104,15 @@ def fetch_match_streams(m):
 
 def process_match(m):
     try:
-        meta = fetch_match_streams(m)
-        return m, meta
+        return m, fetch_match_streams(m)
     except Exception as e:
         print(f"  [WARN] {m['title']}: {e}")
         return m, None
 
 def build_m3u(all_matches, out="playlist.m3u"):
-    all_matches.sort(key=lambda m: m["dt_wib"])
     lines = ["#EXTM3U"]
     total = 0
-
-    if not all_matches:
-        print("Tidak ada match live.")
-        with open(out, "w", encoding="utf-8") as f:
-            f.write("#EXTM3U\n")
-        return
+    now = datetime.now(WIB)
 
     results = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -175,55 +121,42 @@ def build_m3u(all_matches, out="playlist.m3u"):
             m, meta = fut.result()
             results.append((m, meta))
 
-    results.sort(key=lambda x: x[0]["dt_wib"])
-
     for m, meta in results:
         if not meta:
             continue
-
         name = meta["name"]
         league = meta["league"]
         logo = meta["home_logo"] or meta["away_logo"] or f"{BASE}/logo.png"
-        t_str = m["dt_wib"].strftime("%d-%m %H:%M")
-
+        t_str = now.strftime("%d-%m %H:%M")
         base_title = f"🔴 LIVE - {name} [{league}] ({t_str} WIB)"
-        group = f"{m['sport_code']} - {league}" if league else str(m["sport_code"])
-        referrer = (
-            f"https://{meta['player_domain']}/"
-            if meta["player_domain"] else m["url"]
-        )
+        group = f"Live - {league}" if league else "Live"
+        referrer = f"https://{meta['player_domain']}/" if meta["player_domain"] else BASE
 
         if meta["streams"]:
             for i, su in enumerate(meta["streams"]):
                 label = f" [CH{i+1}]" if len(meta["streams"]) > 1 else ""
                 lines.append(
                     f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
-                    f'tvg-logo="{logo}" group-title="{group}",{base_title}{label}'
-                )
+                    f'tvg-logo="{logo}" group-title="{group}",{base_title}{label}')
                 lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
                 lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
                 lines.append(su)
                 total += 1
             print(f"  [OK] {name} -> {len(meta['streams'])} stream")
         else:
-            lines.append(
-                f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
-                f'tvg-logo="{logo}" group-title="{group}",{base_title}'
-            )
-            lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
-            lines.append(f'#EXTVLCOPT:http-referrer={m["url"]}')
-            lines.append(m["url"])
-            total += 1
-            print(f"  [LIVE-NO-STREAM] {name}")
+            print(f"  [NO-STREAM] {name}")
 
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"\nSelesai: {total} entry -> {out}")
 
 def main():
-    print("Scrape rakettv.win/sports (LIVE only) ...")
-    all_matches = scrape_matches()
+    print("Cari live match via API ...")
+    all_matches = get_live_matches()
     print(f"Match live: {len(all_matches)}\n")
+    if not all_matches:
+        print("Gagal ambil list. Coba manual dengan match_id.")
+        return
     build_m3u(all_matches)
 
 if __name__ == "__main__":
