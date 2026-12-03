@@ -2,18 +2,35 @@ from curl_cffi import requests as cr
 from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import time, json
+import time, json, sys
 
 BASE = "https://rakettv.win"
 API = f"{BASE}/api/sports-stream"
 WIB = timezone(timedelta(hours=7))
 UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"
-IMP = "chrome"
 MAX_WORKERS = 5
+
+SPORTS = [
+    ("0", "Football"),
+    ("1", "Football"),
+    ("2", "Basketball"),
+    ("so-tennis", "Tennis"),
+    ("so-motogp", "MotoGP"),
+    ("so-f1", "Formula 1"),
+    ("so-ufc", "UFC/MMA"),
+    ("so-volleyball", "Volleyball"),
+    ("so-baseball", "Baseball"),
+    ("so-golf", "Golf"),
+    ("so-cricket", "Cricket"),
+    ("so-boxing", "Boxing"),
+    ("so-hockey", "Hockey"),
+    ("so-rugby", "Rugby"),
+    ("so-other", "Other"),
+]
 
 def api_post(action, **kwargs):
     body = {"action": action, **kwargs}
-    r = cr.post(API, json=body, impersonate=IMP, timeout=15,
+    r = cr.post(API, json=body, impersonate="chrome", timeout=15,
                 headers={"Origin": BASE, "Referer": BASE,
                          "Content-Type": "application/json"})
     if r.status_code != 200:
@@ -23,41 +40,87 @@ def api_post(action, **kwargs):
     except:
         return None
 
-def get_live_matches():
-    """Coba beberapa action untuk dapat list live."""
-    matches = []
+def get_live_list():
+    """Coba semua kemungkinan action untuk dapat list live."""
+    all_matches = []
+    seen_ids = set()
 
-    # Coba action yang mungkin return list
-    actions_to_try = [
+    # 1) Coba action umum
+    test_actions = [
         {"action": "live"},
-        {"action": "lives", "sportType": "0"},
+        {"action": "live", "sportType": "0"},
+        {"action": "lives"},
         {"action": "fixtures", "sportType": "0"},
-        {"action": "list", "sportType": "0"},
+        {"action": "fixtures", "sportType": "0", "date": 0},
         {"action": "today", "sportType": "0"},
+        {"action": "list", "sportType": "0"},
         {"action": "socolive", "home": "", "away": "", "date": 0},
-        {"action": "socolive", "home": "live", "away": "live", "date": 0},
+        {"action": "socolive", "home": "live", "away": "", "date": 0},
+        {"action": "schedule", "sportType": "0"},
+        {"action": "events", "sportType": "0"},
     ]
 
-    for body in actions_to_try:
+    for body in test_actions:
         data = api_post(**body)
-        if data:
-            print(f"  [DEBUG] action={body.get('action')} -> {json.dumps(data)[:200]}")
-            # Coba extract matches
-            for key in ("matches", "streams", "data", "list", "events"):
-                arr = data.get(key, [])
-                if isinstance(arr, list) and len(arr) > 0:
-                    for item in arr:
-                        if isinstance(item, dict):
-                            mid = item.get("id") or item.get("matchId") or ""
-                            if mid:
-                                matches.append({
-                                    "match_id": mid,
-                                    "title": item.get("title", "") or
-                                           f"{item.get('home','')} vs {item.get('away','')}",
-                                    "sport": str(item.get("sportType", "0")),
-                                    "date_ms": item.get("date", 0),
-                                })
-    return matches
+        if not data:
+            continue
+        preview = json.dumps(data)[:150]
+        print(f"  [API] {body.get('action')} -> {preview}")
+
+        # Extract matches dari response
+        for key in ("matches", "streams", "data", "list", "events",
+                    "fixtures", "results", "items"):
+            arr = data.get(key, [])
+            if isinstance(arr, list):
+                for item in arr:
+                    if not isinstance(item, dict):
+                        continue
+                    mid = (item.get("id") or item.get("matchId")
+                           or item.get("streamId") or "")
+                    if not mid or mid in seen_ids:
+                        continue
+                    seen_ids.add(mid)
+                    sport = str(item.get("sportType",
+                               item.get("sport", "0")))
+                    all_matches.append({
+                        "match_id": mid,
+                        "title": (item.get("title") or
+                                  f"{item.get('home','')} vs "
+                                  f"{item.get('away','')}"),
+                        "sport": sport,
+                        "date_ms": item.get("date", 0),
+                    })
+
+    # 2) Coba per sport type
+    for sport_code, _ in SPORTS:
+        data = api_post("socolive", home="", away="",
+                        sportType=sport_code, date=0)
+        if data and isinstance(data, list):
+            for item in data:
+                if isinstance(item, dict):
+                    mid = item.get("id", "")
+                    if mid and mid not in seen_ids:
+                        seen_ids.add(mid)
+                        all_matches.append({
+                            "match_id": mid,
+                            "title": item.get("title", mid),
+                            "sport": sport_code,
+                            "date_ms": item.get("date", 0),
+                        })
+        elif data and "streams" in data:
+            for item in data["streams"]:
+                if isinstance(item, dict):
+                    mid = item.get("id", "")
+                    if mid and mid not in seen_ids:
+                        seen_ids.add(mid)
+                        all_matches.append({
+                            "match_id": mid,
+                            "title": item.get("label", mid),
+                            "sport": sport_code,
+                            "date_ms": 0,
+                        })
+
+    return all_matches
 
 def fetch_match_streams(m):
     match_id = m["match_id"]
@@ -68,7 +131,9 @@ def fetch_match_streams(m):
             "home_logo": "", "away_logo": "", "league": "",
             "streams": [], "player_domain": None}
 
-    detail = api_post("detail", matchId=match_id, sportType=sport, date=date_ms)
+    # detail
+    detail = api_post("detail", matchId=match_id,
+                      sportType=sport, date=date_ms)
     if detail and "match" in detail:
         mt = detail["match"]
         meta["home"] = mt.get("homeName", "")
@@ -78,11 +143,14 @@ def fetch_match_streams(m):
         meta["league"] = mt.get("category", "")
         t = mt.get("title", "")
         if t:
-            meta["name"] = t.replace("Tường thuật: ", "").replace(" - ", " vs ")
+            meta["name"] = t.replace("Tường thuật: ", "")\
+                             .replace(" - ", " vs ")
 
+    # streams
     streams = []
     if sport in ("0", "1") and meta["home"] and meta["away"]:
-        soco = api_post("socolive", home=meta["home"], away=meta["away"], date=date_ms)
+        soco = api_post("socolive", home=meta["home"],
+                        away=meta["away"], date=date_ms)
         if soco and "streams" in soco:
             for s in soco["streams"]:
                 u = s.get("url", "")
@@ -126,18 +194,21 @@ def build_m3u(all_matches, out="playlist.m3u"):
             continue
         name = meta["name"]
         league = meta["league"]
-        logo = meta["home_logo"] or meta["away_logo"] or f"{BASE}/logo.png"
+        logo = (meta["home_logo"] or meta["away_logo"]
+                or f"{BASE}/logo.png")
         t_str = now.strftime("%d-%m %H:%M")
         base_title = f"🔴 LIVE - {name} [{league}] ({t_str} WIB)"
         group = f"Live - {league}" if league else "Live"
-        referrer = f"https://{meta['player_domain']}/" if meta["player_domain"] else BASE
+        referrer = (f"https://{meta['player_domain']}/"
+                    if meta["player_domain"] else BASE)
 
         if meta["streams"]:
             for i, su in enumerate(meta["streams"]):
                 label = f" [CH{i+1}]" if len(meta["streams"]) > 1 else ""
                 lines.append(
                     f'#EXTINF:-1 tvg-id="" tvg-name="{name}" '
-                    f'tvg-logo="{logo}" group-title="{group}",{base_title}{label}')
+                    f'tvg-logo="{logo}" group-title="{group}",'
+                    f'{base_title}{label}')
                 lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
                 lines.append(f'#EXTVLCOPT:http-referrer={referrer}')
                 lines.append(su)
@@ -151,12 +222,29 @@ def build_m3u(all_matches, out="playlist.m3u"):
     print(f"\nSelesai: {total} entry -> {out}")
 
 def main():
-    print("Cari live match via API ...")
-    all_matches = get_live_matches()
+    print("=== Raket TV Live Scraper ===\n")
+    print("Step 1: Cari list live match via API...")
+    all_matches = get_live_list()
     print(f"Match live: {len(all_matches)}\n")
+
     if not all_matches:
-        print("Gagal ambil list. Coba manual dengan match_id.")
-        return
+        print("⚠️  API list tidak ditemukan.")
+        print("Coba manual: edit MATCH_IDS di bawah.")
+        print()
+        # Fallback: hardcode match_id yang kamu tahu
+        MATCH_IDS = [
+            # ("soco-179093", "0"),
+            # ("soco-133277", "0"),
+        ]
+        for mid, sport in MATCH_IDS:
+            all_matches.append({
+                "match_id": mid, "title": mid,
+                "sport": sport, "date_ms": 0,
+            })
+        if not all_matches:
+            return
+
+    print("Step 2: Fetch stream per match (paralel)...")
     build_m3u(all_matches)
 
 if __name__ == "__main__":
