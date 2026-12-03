@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
 M3U Playlist Generator - thuckhuyatv1.com
-+ curl_cffi (bypass Cloudflare)
-+ ThreadPoolExecutor (parallel fetch)
++ curl_cffi + ThreadPool
++ getMatchVideoUrl API (decode base64 chain)
 """
 
 import re
 import time
+import json
+import base64
 import html as html_mod
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse, urljoin
@@ -17,21 +19,20 @@ from curl_cffi import requests as cffi_requests
 
 # ===================== KONFIG =====================
 BASE = "https://thuckhuyatv1.com"
+VIDEO_API = "https://video.footballvn.cc/videoInfo/getMatchVideoUrl"
 WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 MAX_PAGES = 20
 DELAY = 0.5
-MAX_WORKERS = 5  # concurrent detail fetch
+MAX_WORKERS = 5
+IMPERSONATE = "chrome120"
 
 HEADERS = {
     "user-agent": (
         "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36"
     ),
-    "accept": (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,"
-        "image/avif,image/webp,*/*;q=0.8"
-    ),
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "accept-language": "id-ID,id;q=0.5",
     "cache-control": "max-age=0",
     "upgrade-insecure-requests": "1",
@@ -44,8 +45,20 @@ HEADERS = {
     "sec-fetch-user": "?1",
 }
 
-# TLS impersonation (Chrome 120)
-IMPERSONATE = "chrome120"
+HEADERS_API = {
+    "user-agent": HEADERS["user-agent"],
+    "accept": "application/json, text/javascript, */*; q=0.01",
+    "sec-ch-ua": HEADERS["sec-ch-ua"],
+    "sec-ch-ua-mobile": "?1",
+    "sec-gpc": "1",
+    "origin": BASE,
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-language": "id-ID,id;q=0.7",
+}
+
+_session = cffi_requests.Session()
 
 
 # ===================== UTILS =====================
@@ -65,6 +78,19 @@ def get_user_agent() -> str:
     return HEADERS["user-agent"]
 
 
+def b64_decode(s: str) -> str:
+    """Base64 decode dengan padding fix."""
+    s = s.strip()
+    pad = 4 - len(s) % 4
+    if pad != 4:
+        s += "=" * pad
+    return base64.b64decode(s).decode("utf-8", errors="ignore")
+
+
+def b64_encode(s: str) -> str:
+    return base64.b64encode(s.encode()).decode()
+
+
 def parse_match_time_vn(time_str: str) -> str:
     now = datetime.now(tz=WIB)
     m = re.match(
@@ -77,7 +103,6 @@ def parse_match_time_vn(time_str: str) -> str:
     if day_word == "Hôm nay":
         dt = now.replace(hour=h, minute=mi, second=0, microsecond=0)
     elif day_word == "Ngày mai":
-        from datetime import timedelta
         dt = (now + timedelta(days=1)).replace(
             hour=h, minute=mi, second=0, microsecond=0
         )
@@ -91,37 +116,214 @@ def sort_key(s: dict):
     return (1 if ts == 0 else 0, ts)
 
 
-# ===================== FETCH (curl_cffi) =====================
+# ===================== FETCH =====================
 
-_session = cffi_requests.Session()
-
-
-def fetch_page(url: str, retries: int = 3) -> str:
+def fetch_page(url: str, headers=None, retries: int = 3) -> str:
+    h = headers or HEADERS
     for attempt in range(retries):
         try:
             r = _session.get(
-                url,
-                headers=HEADERS,
-                impersonate=IMPERSONATE,
-                timeout=30,
+                url, headers=h, impersonate=IMPERSONATE, timeout=30
             )
             if r.status_code == 200:
                 return r.text
             elif r.status_code == 429:
-                wait = (attempt + 1) * 3
-                print(f"        [!] Rate limited, tunggu {wait}s")
-                time.sleep(wait)
+                time.sleep((attempt + 1) * 3)
                 continue
             else:
-                print(f"        [!] HTTP {r.status_code}: {url}")
                 return ""
-        except Exception as e:
+        except Exception:
             if attempt < retries - 1:
                 time.sleep(2 * (attempt + 1))
             else:
-                print(f"        [!] Gagal: {e}")
                 return ""
     return ""
+
+
+# ===================== DECODE STREAM URL =====================
+
+def decode_video_response(resp_json: dict) -> list:
+    """
+    Decode response getMatchVideoUrl.
+    url field → base64 → JSON → .vul → base64 → URL stream
+    """
+    urls = []
+    url_field = resp_json.get("url", "")
+    if not url_field:
+        return urls
+
+    try:
+        # Layer 1: base64 decode
+        inner_json_str = b64_decode(url_field)
+        inner = json.loads(inner_json_str)
+
+        # Layer 2: vul field (video URL) - juga base64
+        vul = inner.get("vul", "")
+        if vul:
+            try:
+                decoded_url = b64_decode(vul)
+                if decoded_url.startswith("http"):
+                    urls.append(decoded_url)
+            except Exception:
+                # Mungkin sudah plain URL
+                if vul.startswith("http"):
+                    urls.append(vul)
+
+        # Layer 2b: mvu field (mobile video URL)
+        mvu = inner.get("mvu", "")
+        if mvu:
+            try:
+                decoded_mvu = b64_decode(mvu)
+                if decoded_mvu.startswith("http") and decoded_mvu not in urls:
+                    urls.append(decoded_mvu)
+            except Exception:
+                if mvu.startswith("http") and mvu not in urls:
+                    urls.append(mvu)
+
+    except Exception as e:
+        print(f"        [!] Decode error: {e}")
+
+    return urls
+
+
+def fetch_stream_via_api(match_id: int, detail_html: str) -> list:
+    """
+    Call getMatchVideoUrl API untuk match tertentu.
+    """
+    # Build data parameter
+    now_ms = int(time.time() * 1000)
+    host_b64 = b64_encode("thuckhuyatv1.com")
+
+    data_obj = {
+        "time": now_ms,
+        "sign": "",
+        "tc": "",
+        "ac": "",
+        "host": host_b64,
+        "matchId": match_id,
+        "lang": "vi",
+        "md5key": "superkey-123456",
+        "platform": "pc",
+        "sportType": 0,
+    }
+
+    # Coba extract sign/tc/ac dari JavaScript di detail page
+    # (mungkin ada di variable atau function)
+    sign_match = re.search(
+        r'sign\s*[:=]\s*["\']([^"\']+)["\']', detail_html
+    )
+    tc_match = re.search(
+        r'\btc\s*[:=]\s*["\']([^"\']+)["\']', detail_html
+    )
+    ac_match = re.search(
+        r'\bac\s*[:=]\s*["\']([^"\']+)["\']', detail_html
+    )
+    if sign_match:
+        data_obj["sign"] = sign_match.group(1)
+    if tc_match:
+        data_obj["tc"] = tc_match.group(1)
+    if ac_match:
+        data_obj["ac"] = ac_match.group(1)
+
+    data_b64 = b64_encode(json.dumps(data_obj, separators=(",", ":")))
+    url = f"{VIDEO_API}?data={data_b64}"
+
+    try:
+        r = _session.get(
+            url, headers=HEADERS_API,
+            impersonate=IMPERSONATE, timeout=30
+        )
+        if r.status_code == 200:
+            resp = r.json()
+            return decode_video_response(resp)
+    except Exception as e:
+        print(f"        [!] API error: {e}")
+
+    return []
+
+
+# ===================== SCRAPE DETAIL =====================
+
+def extract_match_info(detail_html: str) -> dict:
+    """Extract matchInfo JSON dari detail page."""
+    m = re.search(
+        r'let\s+matchInfo\s*=\s*(\{.*?\})\s*;',
+        detail_html, re.DOTALL
+    )
+    if not m:
+        # Coba pattern alternatif
+        m = re.search(
+            r'matchInfo\s*=\s*(\{"id".*?\})\s*;',
+            detail_html, re.DOTALL
+        )
+    if not m:
+        return {}
+
+    try:
+        # JSON di JS mungkin ada trailing content, ambil sampai } terakhir
+        raw = m.group(1)
+        # Fix: JSON mungkin di-escape
+        raw = raw.replace("\\/", "/")
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        # Coba parse manual - ambil field penting
+        info = {}
+        id_m = re.search(r'"id"\s*:\s*(\d+)', raw)
+        if id_m:
+            info["id"] = int(id_m.group(1))
+        time_m = re.search(r'"matchTime"\s*:\s*"([^"]+)"', raw)
+        if time_m:
+            info["matchTime"] = time_m.group(1)
+        home_m = re.search(r'"homeName"\s*:\s*"([^"]+)"', raw)
+        if home_m:
+            info["homeName"] = home_m.group(1)
+        guest_m = re.search(r'"guestName"\s*:\s*"([^"]+)"', raw)
+        if guest_m:
+            info["guestName"] = guest_m.group(1)
+        leg_m = re.search(r'"legName"\s*:\s*"([^"]+)"', raw)
+        if leg_m:
+            info["legName"] = leg_m.group(1)
+        home_img = re.search(r'"hoTeamImg"\s*:\s*"([^"]+)"', raw)
+        if home_img:
+            info["hoTeamImg"] = home_img.group(1).replace("\\/", "/")
+        guest_img = re.search(r'"guTeamImg"\s*:\s*"([^"]+)"', raw)
+        if guest_img:
+            info["guTeamImg"] = guest_img.group(1).replace("\\/", "/")
+        return info
+    return {}
+
+
+def fetch_stream_urls(detail_url: str) -> list:
+    """Fetch detail page → extract matchInfo → call video API."""
+    if not detail_url:
+        return []
+
+    detail_html = fetch_page(detail_url)
+    if not detail_html:
+        return []
+
+    # 1. Coba langsung regex m3u8/flv di HTML
+    urls = []
+    patterns = [
+        r'(https?://[^"\'\s\\]+\.m3u8[^"\'\s\\]*)',
+        r'(https?://[^"\'\s\\]+\.flv[^"\'\s\\]*)',
+    ]
+    for pat in patterns:
+        for u in re.findall(pat, detail_html):
+            u = html_mod.unescape(u).strip()
+            if u.startswith("http") and u not in urls:
+                urls.append(u)
+
+    # 2. Call video API
+    info = extract_match_info(detail_html)
+    match_id = info.get("id", 0)
+    if match_id:
+        api_urls = fetch_stream_via_api(match_id, detail_html)
+        for u in api_urls:
+            if u not in urls:
+                urls.append(u)
+
+    return urls
 
 
 # ===================== SCRAPE LISTING =====================
@@ -148,7 +350,6 @@ def fetch_all_matches() -> list:
 
             print(f"    -> Page {page}: {len(items)} match")
 
-            # Cek total
             tips = soup.find("div", id="pageTips")
             if tips:
                 m = re.search(r"of\s+(\d+)\s+items", tips.get_text())
@@ -226,78 +427,12 @@ def parse_match_item(item) -> dict:
         return None
 
 
-# ===================== SCRAPE DETAIL (PARALLEL) =====================
+# ===================== WORKER (THREAD) =====================
 
-def fetch_stream_urls(detail_url: str) -> list:
-    if not detail_url:
-        return []
-    try:
-        html = fetch_page(detail_url)
-    except Exception:
-        return []
-    if not html:
-        return []
-
-    urls = []
-    soup = BeautifulSoup(html, "html.parser")
-
-    # <video src>
-    for v in soup.find_all("video"):
-        src = v.get("src", "")
-        if src and (".m3u8" in src or ".flv" in src or ".mp4" in src):
-            urls.append(src)
-        for s in v.find_all("source"):
-            src = s.get("src", "")
-            if src and (".m3u8" in src or ".flv" in src or ".mp4" in src):
-                urls.append(src)
-
-    # <source>
-    for s in soup.find_all("source"):
-        src = s.get("src", "")
-        if src and (".m3u8" in src or ".flv" in src):
-            urls.append(src)
-
-    # <iframe>
-    for f in soup.find_all("iframe"):
-        src = f.get("src", "")
-        if src and (".m3u8" in src or ".flv" in src or "player" in src):
-            urls.append(src)
-
-    # Regex di HTML/JS
-    patterns = [
-        r'(https?://[^"\'\s\\]+\.m3u8[^"\'\s\\]*)',
-        r'(https?://[^"\'\s\\]+\.flv[^"\'\s\\]*)',
-        r'(https?://[^"\'\s\\]+\.mp4[^"\'\s\\]*)',
-        r'src\s*[:=]\s*["\']([^"\']+\.m3u8[^"\']*)["\']',
-        r'src\s*[:=]\s*["\']([^"\']+\.flv[^"\']*)["\']',
-    ]
-    for pat in patterns:
-        for url in re.findall(pat, html):
-            url = html_mod.unescape(url).strip()
-            if url.startswith("http") and url not in urls:
-                urls.append(url)
-
-    # Fetch iframe player
-    for f in soup.find_all("iframe"):
-        src = f.get("src", "")
-        if src and not src.startswith("http"):
-            src = urljoin(detail_url, src)
-        if src and src.startswith("http") and "player" in src.lower():
-            try:
-                iframe_html = fetch_page(src)
-                for pat in patterns:
-                    for url in re.findall(pat, iframe_html):
-                        url = html_mod.unescape(url).strip()
-                        if url.startswith("http") and url not in urls:
-                            urls.append(url)
-            except Exception:
-                pass
-
-    return urls
+total_matches = 0
 
 
 def worker(idx: int, match: dict) -> list:
-    """Worker untuk 1 match (dipanggil di thread)."""
     title = (
         f"{match['league']} {match['home']} "
         f"VS {match['away']} [{match['time_label']}]"
@@ -317,7 +452,6 @@ def worker(idx: int, match: dict) -> list:
                 "time_sort": match["time_sort"],
             })
     else:
-        # Fallback: URL detail page
         entries.append({
             "title": clean(title),
             "logo": logo,
@@ -326,10 +460,9 @@ def worker(idx: int, match: dict) -> list:
             "time_sort": match["time_sort"],
         })
 
-    done = len(entries)
     print(f"  [{idx}/{total_matches}] "
           f"{match['home']} vs {match['away']} "
-          f"-> {done} stream")
+          f"-> {len(entries)} stream")
     return entries
 
 
@@ -364,22 +497,17 @@ def generate_m3u(all_entries: list) -> str:
 
 # ===================== MAIN =====================
 
-total_matches = 0  # global untuk progress
-
-
 def main():
     global total_matches
 
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
-    print("  curl_cffi + ThreadPool")
+    print("  curl_cffi + ThreadPool + Video API")
     print("=" * 45)
 
-    # 1. Listing
     matches = fetch_all_matches()
     total_matches = len(matches)
 
-    # 2. Detail (parallel)
     all_entries = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {
@@ -388,14 +516,12 @@ def main():
         }
         for fut in as_completed(futures):
             try:
-                result = fut.result()
-                all_entries.extend(result)
+                all_entries.extend(fut.result())
             except Exception as e:
                 print(f"  [!] Error: {e}")
 
     print(f"\n[*] Total entry: {len(all_entries)}")
 
-    # 3. Generate
     m3u = generate_m3u(all_entries)
     out = Path(OUTPUT_FILE)
     out.write_text(m3u, encoding="utf-8")
