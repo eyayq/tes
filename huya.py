@@ -2,7 +2,7 @@
 """
 M3U Generator - thuckhuyatv1.com
 + curl_cffi + SeleniumBase UC + Camoufox + Playwright
-+ Residential Proxy + ThreadPool
++ Residential Proxy + ThreadPool + Stream Intercept
 """
 
 import re
@@ -35,11 +35,17 @@ MAX_WORKERS = 5
 IMPERSONATE = "chrome"
 DEBUG = False
 
+HEADERS_UA = (
+    "Mozilla/5.0 (Linux; Android 10; K) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/158.0.0.0 Mobile Safari/537.36"
+)
+
 # --- PROXY RESIDENTIAL ---
-PROXY_HOST = "104.207.56.172"
-PROXY_PORT = "3129"
-PROXY_USER = "fz9k6u2ct9z0"
-PROXY_PASS = "bq2e2bjsa7w657l"
+PROXY_HOST = "198.23.243.226"
+PROXY_PORT = "6361"
+PROXY_USER = "svr000000"
+PROXY_PASS = "bhns0000"
 PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
 PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
 PROXY_PW = {
@@ -51,12 +57,6 @@ seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
 EXTRA_HEADERS = {
     "accept-language": "id-ID,id;q=0.5",
-}
-
-EXTRA_HEADERS_API = {
-    "accept": "application/json, text/javascript, */*; q=0.01",
-    "origin": BASE,
-    "accept-language": "id-ID,id;q=0.7",
 }
 
 # ===================== SESSIONS =====================
@@ -144,15 +144,13 @@ def pw_warmup(url=None):
             with sync_playwright() as p:
                 browser = p.chromium.launch(
                     headless=True,
-                    args=[
-                        "--disable-blink-features=AutomationControlled",
-                        "--no-sandbox",
-                    ],
+                    args=["--no-sandbox"],
                     proxy=PROXY_PW,
                 )
                 ctx = browser.new_context(
+                    user_agent=HEADERS_UA,
                     locale="id-ID",
-                    viewport={"width": 1920, "height": 1080},
+                    viewport={"width": 390, "height": 844},
                 )
                 ctx.add_init_script("""
                     Object.defineProperty(navigator, 'webdriver',
@@ -285,7 +283,7 @@ def fetch_page(url, retries=3):
     return ""
 
 
-# ===================== VIDEO API =====================
+# ===================== VIDEO DECODE =====================
 
 def decode_video_response(resp_json):
     urls = []
@@ -310,77 +308,67 @@ def decode_video_response(resp_json):
     return urls
 
 
-def fetch_stream_via_api(match_id, detail_html):
-    m = re.search(
-        r'getMatchVideoUrl\?data=([A-Za-z0-9+/=]+)',
-        detail_html
-    )
-    if m:
-        data_b64 = m.group(1)
-        print("        [i] Data param found in HTML")
-    else:
-        now_ms = int(time.time() * 1000)
-        data_obj = {
-            "time": now_ms,
-            "sign": "",
-            "tc": "",
-            "ac": "",
-            "host": b64_encode("thuckhuyatv1.com"),
-            "matchId": match_id,
-            "lang": "vi",
-            "md5key": "superkey-123456",
-            "platform": "pc",
-            "sportType": 0,
-        }
-        for key, pat in [
-            ("sign", r'["\']sign["\']\s*[:=]\s*["\']([^"\']+)["\']'),
-            ("tc", r'["\']tc["\']\s*[:=]\s*["\']([^"\']+)["\']'),
-            ("ac", r'["\']ac["\']\s*[:=]\s*["\']([^"\']+)["\']'),
-        ]:
-            mm = re.search(pat, detail_html)
-            if mm:
-                data_obj[key] = mm.group(1)
-        data_b64 = b64_encode(
-            json.dumps(data_obj, separators=(",", ":"))
-        )
-        print("        [i] Data param built manually")
+# ===================== STREAM INTERCEPT =====================
 
-    url = f"{VIDEO_API}?data={data_b64}"
-    h = inject_cookies(EXTRA_HEADERS_API)
-    try:
-        r = _session.get(
-            url, headers=h,
-            impersonate=IMPERSONATE,
-            proxies=PROXIES,
-            timeout=30
-        )
-        if r.status_code == 200:
-            resp = r.json()
-            urls = decode_video_response(resp)
-            if urls:
-                print(f"        [i] API OK: {len(urls)} URL")
-            return urls
-        elif r.status_code == 403:
-            print(f"        [!] API 403, refresh cookie")
-            refresh_cookies(url)
-            h = inject_cookies(EXTRA_HEADERS_API)
-            r = _session.get(
-                url, headers=h,
-                impersonate=IMPERSONATE,
-                proxies=PROXIES,
-                timeout=30
-            )
-            if r.status_code == 200:
-                resp = r.json()
-                urls = decode_video_response(resp)
-                if urls:
-                    print(f"        [i] API OK (retry): {len(urls)} URL")
-                return urls
-            else:
-                print(f"        [!] API retry HTTP {r.status_code}")
-    except Exception as e:
-        print(f"        [!] API: {e}")
-    return []
+def _intercept_all(matches):
+    """Buka semua detail page di 1 browser, intercept API response."""
+    results = {}
+    print("\n[*] Intercepting streams via Playwright...")
+    with _pw_lock:
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    headless=True,
+                    args=["--no-sandbox"],
+                    proxy=PROXY_PW,
+                )
+                ctx = browser.new_context(
+                    user_agent=HEADERS_UA,
+                    locale="id-ID",
+                    viewport={"width": 390, "height": 844},
+                    extra_http_headers={
+                        "accept-language": "id-ID,id;q=0.5",
+                    },
+                )
+                ctx.add_init_script("""
+                    Object.defineProperty(navigator, 'webdriver',
+                        {get: () => undefined});
+                    window.chrome = { runtime: {} };
+                """)
+                page = ctx.new_page()
+
+                for i, m in enumerate(matches):
+                    du = m["detail_url"]
+                    if not du:
+                        results[du] = []
+                        continue
+
+                    captured = []
+
+                    def on_response(resp, _c=captured):
+                        if "getMatchVideoUrl" in resp.url:
+                            try:
+                                _c.extend(decode_video_response(resp.json()))
+                            except Exception:
+                                pass
+
+                    page.on("response", on_response)
+                    try:
+                        page.goto(du, wait_until="networkidle", timeout=30000)
+                        page.wait_for_timeout(2000)
+                    except Exception:
+                        pass
+                    page.remove_listener("response", on_response)
+
+                    results[du] = captured
+                    status = f"{len(captured)} stream" if captured else "NO stream"
+                    print(f"  [{i+1}/{len(matches)}] "
+                          f"{m['home']} vs {m['away']}: {status}")
+
+                browser.close()
+        except Exception as e:
+            print(f"  [!] Intercept all: {e}")
+    return results
 
 
 # ===================== SCRAPE DETAIL =====================
@@ -390,40 +378,6 @@ def extract_match_id(detail_html):
     if m:
         return int(m.group(1))
     return 0
-
-
-def fetch_stream_urls(detail_url):
-    if not detail_url:
-        return []
-
-    detail_html = fetch_page(detail_url)
-    if not detail_html:
-        return []
-
-    if DEBUG:
-        mid = extract_match_id(detail_html)
-        dbg = Path(f"/tmp/debug_{mid}.html")
-        dbg.write_text(detail_html, encoding="utf-8")
-        print(f"        [DEBUG] {dbg}")
-
-    urls = []
-    for pat in [
-        r'(https?://[^"\'\s\\]+\.m3u8[^"\'\s\\]*)',
-        r'(https?://[^"\'\s\\]+\.flv[^"\'\s\\]*)',
-    ]:
-        for u in re.findall(pat, detail_html):
-            u = html_mod.unescape(u).strip()
-            if u.startswith("http") and u not in urls:
-                urls.append(u)
-
-    match_id = extract_match_id(detail_html)
-    if match_id:
-        api_urls = fetch_stream_via_api(match_id, detail_html)
-        for u in api_urls:
-            if u not in urls:
-                urls.append(u)
-
-    return urls
 
 
 # ===================== LISTING =====================
@@ -512,42 +466,33 @@ def parse_match_item(item):
         return None
 
 
-# ===================== WORKER =====================
+# ===================== M3U =====================
 
-total_matches = 0
-
-def worker(idx, match):
-    title = (f"{match['league']} {match['home']} "
-             f"VS {match['away']} [{match['time_label']}]")
-    logo = match["home_logo"] or match["away_logo"]
+def generate_m3u(matches, stream_map):
     entries = []
-    stream_urls = fetch_stream_urls(match["detail_url"])
-    if stream_urls:
-        for u in stream_urls:
+    for m in matches:
+        title = (f"{m['league']} {m['home']} "
+                 f"VS {m['away']} [{m['time_label']}]")
+        logo = m["home_logo"] or m["away_logo"]
+        urls = stream_map.get(m["detail_url"], [])
+        if urls:
+            for u in urls:
+                entries.append({
+                    "title": clean(title),
+                    "logo": logo,
+                    "league": m["league"],
+                    "url": u,
+                    "time_sort": m["time_sort"],
+                })
+        else:
             entries.append({
                 "title": clean(title),
                 "logo": logo,
-                "league": match["league"],
-                "url": u,
-                "time_sort": match["time_sort"],
+                "league": m["league"],
+                "url": m["detail_url"],
+                "time_sort": m["time_sort"],
             })
-    else:
-        entries.append({
-            "title": clean(title),
-            "logo": logo,
-            "league": match["league"],
-            "url": match["detail_url"],
-            "time_sort": match["time_sort"],
-        })
-    print(f"  [{idx}/{total_matches}] "
-          f"{match['home']} vs {match['away']} "
-          f"-> {len(entries)} stream")
-    return entries
 
-
-# ===================== M3U =====================
-
-def generate_m3u(entries):
     entries.sort(key=sort_key)
     lines = ["#EXTM3U"]
     seen = set()
@@ -571,7 +516,7 @@ def generate_m3u(entries):
 # ===================== MAIN =====================
 
 def main():
-    global total_matches, DEBUG
+    global DEBUG
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--debug", action="store_true")
@@ -585,32 +530,28 @@ def main():
     print("  curl_cffi(chrome) + SB + Camoufox + PW")
     print("=" * 45)
 
+    # 1. Warmup cookie
     refresh_cookies()
 
+    # 2. Ambil listing
     matches = fetch_all_matches()
-    total_matches = len(matches)
 
-    all_entries = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {
-            pool.submit(worker, i + 1, m): i
-            for i, m in enumerate(matches)
-        }
-        for f in as_completed(futs):
-            try:
-                all_entries.extend(f.result())
-            except Exception as e:
-                print(f"  [!] {e}")
+    # 3. Intercept semua stream via 1 browser session
+    stream_map = _intercept_all(matches)
 
-    print(f"\n[*] Total: {len(all_entries)}")
-    m3u = generate_m3u(all_entries)
+    # 4. Generate M3U
+    total_streams = sum(len(v) for v in stream_map.values())
+    print(f"\n[*] Total matches: {len(matches)}")
+    print(f"    Total streams: {total_streams}")
+
+    m3u = generate_m3u(matches, stream_map)
     out = Path(OUTPUT_FILE)
     out.write_text(m3u, encoding="utf-8")
     print(f"[OK] {out.resolve()}")
     print(f"     {out.stat().st_size / 1024:.1f} KB")
 
     if DEBUG:
-        print(f"\n[DEBUG] File di /tmp/debug_*.html")
+        print(f"\n[DEBUG] Stream map saved.")
 
 
 if __name__ == "__main__":
