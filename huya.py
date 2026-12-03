@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 M3U Generator - thuckhuyatv1.com
-+ curl_cffi + SeleniumBase UC fallback + Residential Proxy + ThreadPool
++ curl_cffi + SeleniumBase UC + Playwright + Residential Proxy + ThreadPool
 """
 
 import re
@@ -19,6 +19,7 @@ import seleniumbase
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
 from seleniumbase import Driver
+from playwright.sync_api import sync_playwright
 
 # ===================== KONFIG =====================
 BASE = "https://thuckhuyatv1.com"
@@ -32,13 +33,12 @@ IMPERSONATE = "chrome120"
 DEBUG = True
 
 # --- PROXY RESIDENTIAL ---
-PROXY_HOST = "198.23.243.226"
-PROXY_PORT = "6361"
-PROXY_USER = "svr000000"
-PROXY_PASS = "bhns0000"
+PROXY_HOST = "104.207.56.172"
+PROXY_PORT = "3129"
+PROXY_USER = "fz9k6u2ct9z0"
+PROXY_PASS = "bq2e2bjsa7w657l"
 PROXY_URL = f"http://{PROXY_USER}:{PROXY_PASS}@{PROXY_HOST}:{PROXY_PORT}"
 PROXIES = {"http": PROXY_URL, "https": PROXY_URL}
-# SeleniumBase proxy format
 seleniumbase.config.proxy_string = f"{PROXY_HOST}:{PROXY_PORT}"
 
 HEADERS = {
@@ -75,6 +75,7 @@ HEADERS_API = {
 # ===================== SESSIONS =====================
 _session = cffi_requests.Session()
 _sb_lock = threading.Lock()
+_pw_lock = threading.Lock()
 _cf_cookies = {}
 
 
@@ -97,13 +98,75 @@ def sb_warmup(url=None):
             for c in cookies:
                 _cf_cookies[c["name"]] = c["value"]
             if "cf_clearance" in _cf_cookies:
-                print("[i] cf_clearance acquired")
+                print("[i] cf_clearance acquired (SB)")
             else:
-                print("[!] cf_clearance NOT found")
+                print("[!] cf_clearance NOT found (SB)")
         except Exception as e:
             print(f"[!] SeleniumBase: {e}")
         finally:
             driver.quit()
+    return _cf_cookies
+
+
+# ===================== PLAYWRIGHT WARMUP =====================
+
+def pw_warmup(url=None):
+    """Fallback Playwright jika SeleniumBase gagal."""
+    global _cf_cookies
+    url = url or f"{BASE}/today"
+    with _pw_lock:
+        print("[*] Playwright warmup (proxy)...")
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    headless=True,
+                    args=[
+                        "--disable-blink-features=AutomationControlled",
+                        "--no-sandbox",
+                    ],
+                    proxy={
+                        "server": f"http://{PROXY_HOST}:{PROXY_PORT}",
+                        "username": PROXY_USER,
+                        "password": PROXY_PASS,
+                    },
+                )
+                ctx = browser.new_context(
+                    user_agent=HEADERS["user-agent"],
+                    locale="id-ID",
+                    viewport={"width": 390, "height": 844},
+                    extra_http_headers={
+                        "sec-ch-ua": HEADERS["sec-ch-ua"],
+                        "sec-ch-ua-mobile": "?1",
+                        "sec-ch-ua-platform": '"Android"',
+                    },
+                )
+                # Anti-detect
+                ctx.add_init_script("""
+                    Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
+                    Object.defineProperty(navigator, 'languages', {get: () => ['id-ID', 'id']});
+                    Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
+                    window.chrome = { runtime: {} };
+                """)
+                page = ctx.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+
+                # Tunggu cf_clearance
+                for _ in range(20):
+                    cookies = ctx.cookies()
+                    if any(c["name"] == "cf_clearance" for c in cookies):
+                        break
+                    time.sleep(1)
+
+                cookies = ctx.cookies()
+                for c in cookies:
+                    _cf_cookies[c["name"]] = c["value"]
+                if "cf_clearance" in _cf_cookies:
+                    print("[i] cf_clearance acquired (PW)")
+                else:
+                    print("[!] cf_clearance NOT found (PW)")
+                browser.close()
+        except Exception as e:
+            print(f"[!] Playwright: {e}")
     return _cf_cookies
 
 
@@ -188,13 +251,16 @@ def fetch_page(url, headers=None, retries=3):
                 time.sleep((attempt + 1) * 3)
                 continue
             elif r.status_code == 403:
-                print(f"    [!] 403, refresh cookie via SB")
+                print(f"    [!] 403, refresh via SB")
                 sb_warmup(url)
+                if "cf_clearance" not in _cf_cookies:
+                    print(f"    [!] SB gagal, coba Playwright")
+                    pw_warmup(url)
                 h = inject_cookies(headers or HEADERS)
                 continue
             else:
                 return ""
-        except Exception as e:
+        except Exception:
             if attempt < retries - 1:
                 time.sleep(2 * (attempt + 1))
             else:
@@ -278,8 +344,11 @@ def fetch_stream_via_api(match_id, detail_html):
                 print(f"        [i] API OK: {len(urls)} URL")
             return urls
         elif r.status_code == 403:
-            print(f"        [!] API 403, refresh cookie via SB")
+            print(f"        [!] API 403, refresh via SB")
             sb_warmup(url)
+            if "cf_clearance" not in _cf_cookies:
+                print(f"        [!] SB gagal, coba Playwright")
+                pw_warmup(url)
             h = inject_cookies(HEADERS_API)
             r = _session.get(
                 url, headers=h,
@@ -494,10 +563,12 @@ def main():
     print("=" * 45)
     print("  M3U Generator - thuckhuyatv1.com")
     print(f"  Proxy: {PROXY_HOST}:{PROXY_PORT}")
-    print("  curl_cffi + SeleniumBase UC")
+    print("  curl_cffi + SB UC + Playwright")
     print("=" * 45)
 
     sb_warmup()
+    if "cf_clearance" not in _cf_cookies:
+        pw_warmup()
 
     matches = fetch_all_matches()
     total_matches = len(matches)
