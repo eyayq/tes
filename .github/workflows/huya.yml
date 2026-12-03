@@ -21,20 +21,14 @@ jobs:
       - name: ✓
         uses: actions/setup-python@v7
         with:
-          python-version: '3.14'
+          python-version: '3.15'
           cache: 'pip'
-
-      - name: ✓
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
-        with:
-          packages: xvfb
 
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
           playwright install chromium --with-deps
-          playwright install chrome firefox
-          python -m camoufox fetch
+          playwright install chrome
 
       - name: Install Google Chrome
         run: |
@@ -48,35 +42,8 @@ jobs:
 
           google-chrome --version
 
-      - name: Install ChromeDriver
-        run: |
-
-          CHROME_VERSION=$(google-chrome --version | awk '{print $3}')
-
-          CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d '.' -f1)
-
-          echo "CHROME VERSION: $CHROME_VERSION"
-          echo "CHROME MAJOR: $CHROME_MAJOR"
-
-          DRIVER_VERSION=$(curl -s \
-            "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_${CHROME_MAJOR}")
-
-          echo "DRIVER VERSION: $DRIVER_VERSION"
-
-          wget -q -O chromedriver.zip \
-            "https://storage.googleapis.com/chrome-for-testing-public/${DRIVER_VERSION}/linux64/chromedriver-linux64.zip"
-
-          unzip chromedriver.zip
-
-          sudo mv chromedriver-linux64/chromedriver \
-            /usr/local/bin/chromedriver
-
-          sudo chmod +x /usr/local/bin/chromedriver
-
-          chromedriver --version
-
       - name: ✓
-        run: xvfb-run python huya.py --debug
+        run: python huya.py --debug
 
       - name: ✓
         run: |
