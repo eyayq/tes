@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-M3U Playlist Generator - smzb365.com
-Scrape semua kategori & streaming (m3u8/flv),
-urutkan per waktu WIB, generate playlist.m3u
+M3U Playlist Generator v2 - smzb365.com
++ touristListTabList (kategori)
++ getMatchAnchorLiveList (logo tim)
++ tvg-logo fix (homeLogo/awayLogo full URL)
 """
 
 import requests
@@ -18,7 +19,7 @@ BASE = "https://smzb365.com"
 WIB = timezone(timedelta(hours=7))
 OUTPUT_FILE = "playlist.m3u"
 PAGE_SIZE = 100
-MAX_PAGES = 20  # safety limit
+MAX_PAGES = 20
 
 HEADERS = {
     "sec-ch-ua-platform": '"Android"',
@@ -32,7 +33,7 @@ HEADERS = {
     "device": "IM90sqARSunv3k3jkG2v",
     "deviceid": "IM90sqARSunv3k3jkG2v",
     "accept": "application/json, text/plain, */*",
-    "countryareaid": "27753",
+    "countryareaid": "25420",
     "brand": "Android",
     "devicename": "h5",
     "domain": BASE,
@@ -51,35 +52,41 @@ HEADERS = {
     "sec-fetch-mode": "cors",
     "sec-fetch-dest": "empty",
     "referer": f"{BASE}/live",
-    "accept-language": "id-ID,id;q=0.6",
+    "accept-language": "id-ID,id;q=0.9",
     "priority": "u=1, i",
 }
 
-# Cookie (ganti jika expired)
 COOKIE = {
     "_vid_t": (
         "VOAfk072UtieM7/utd73+eLN7mk/Mqx8cT3RqdN7IbX9ISej8pojiLU/"
         "O8oQXoPyrXmdOpmKgjTPCQ=="
-    )
+    ),
+    "p_h5_u": "A58DF6A6-3552-42AC-8CE0-B3D702D4C65C",
 }
 
 
 # ===================== UTILS =====================
 
 def ts_to_wib(ts_ms: int) -> str:
-    """Convert ms timestamp ke string WIB."""
     dt = datetime.fromtimestamp(ts_ms / 1000, tz=WIB)
     return dt.strftime("%Y-%m-%d %H:%M")
 
 
+def str_time_to_wib(s: str) -> str:
+    """Convert '2026-12-03 22:40:00' (server time = WIB) ke label."""
+    try:
+        dt = datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+        return dt.strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return s
+
+
 def get_domain_referrer(url: str) -> str:
-    """Ambil referrer dari domain URL stream."""
     p = urlparse(url)
     return f"{p.scheme}://{p.netloc}/"
 
 
 def get_user_agent() -> str:
-    """User-agent default untuk EXVLCOPT."""
     return (
         "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36"
@@ -87,15 +94,22 @@ def get_user_agent() -> str:
 
 
 def clean_title(t: str) -> str:
-    """Bersihkan karakter yang bisa merusak M3U."""
     t = t.replace(",", " ").replace('"', "'").strip()
     return re.sub(r"\s+", " ", t)
+
+
+def full_url(path: str) -> str:
+    """Prefix BASE jika path relatif."""
+    if not path:
+        return ""
+    if path.startswith("http"):
+        return path
+    return f"{BASE}{path}"
 
 
 # ===================== FETCH =====================
 
 def api_get(path: str, params: dict = None) -> dict:
-    """GET request ke API."""
     url = f"{BASE}{path}"
     r = requests.get(url, headers=HEADERS, cookies=COOKIE,
                      params=params, timeout=30)
@@ -104,7 +118,6 @@ def api_get(path: str, params: dict = None) -> dict:
 
 
 def api_post(path: str, body: dict) -> dict:
-    """POST request ke API."""
     url = f"{BASE}{path}"
     h = {**HEADERS, "content-type": "application/json",
          "origin": BASE}
@@ -116,57 +129,30 @@ def api_post(path: str, body: dict) -> dict:
 
 # ===================== SCRAPE =====================
 
-def fetch_categories() -> dict:
-    """Ambil semua kategori (tag group)."""
-    print("[*] Mengambil kategori...")
+def fetch_tab_categories() -> dict:
+    """
+    Ambil kategori dari touristListTabList.
+    Return: {tagGroupId: groupName}
+    """
+    print("[*] Mengambil kategori (touristListTabList)...")
     try:
         data = api_get(
-            "/userManager/api/c/tagGroup/getALLTagGroup/anchor",
-            {"parentId": "4000001260", "searchTag": "1"}
+            "/liveServer/api/c/liveNewInfo/touristListTabList",
+            {"sysId": 120}
         )
         cats = {}
-        for g in data.get("data", []):
-            gid = g.get("tagGroupId", "")
-            name = g.get("groupName", "Other").strip()
-            cats[gid] = name
+        tab_list = data.get("data", {}).get("tabList", [])
+        for tab in tab_list:
+            for tg in tab.get("tagList", []):
+                gid = tg.get("tagGroupId", "")
+                name = tg.get("groupName", "Other").strip()
+                if gid and gid not in cats:
+                    cats[gid] = name
         print(f"    -> {len(cats)} kategori")
         return cats
     except Exception as e:
         print(f"    [!] Gagal: {e}")
         return {}
-
-
-def fetch_sports_matches() -> list:
-    """Scrape semua match olahraga (paginated)."""
-    print("[*] Mengambil match olahraga...")
-    matches = []
-    for page in range(1, MAX_PAGES + 1):
-        try:
-            data = api_get(
-                "/sports/api/c/live/getMatchStreamPages",
-                {
-                    "page": page,
-                    "pageSize": PAGE_SIZE,
-                    "type": 0,
-                    "lang": "en",
-                    "sysId": 120,
-                }
-            )
-            items = data.get("data", {}).get("list", [])
-            if not items:
-                break
-            matches.extend(items)
-            total = data["data"].get("total", 0)
-            print(f"    -> Page {page}: {len(items)} items "
-                  f"(total: {total})")
-            if len(matches) >= total:
-                break
-            time.sleep(0.5)
-        except Exception as e:
-            print(f"    [!] Page {page}: {e}")
-            break
-    print(f"    Total match: {len(matches)}")
-    return matches
 
 
 def fetch_live_rooms() -> list:
@@ -189,8 +175,7 @@ def fetch_live_rooms() -> list:
                 break
             rooms.extend(items)
             total = data["data"].get("total", 0)
-            print(f"    -> Page {page}: {len(items)} items "
-                  f"(total: {total})")
+            print(f"    -> Page {page}: {len(items)} (total: {total})")
             if len(rooms) >= total:
                 break
             time.sleep(0.5)
@@ -201,142 +186,220 @@ def fetch_live_rooms() -> list:
     return rooms
 
 
-# ===================== PARSE STREAMS =====================
-
-def parse_sports_streams(match: dict, cats: dict) -> list:
+def fetch_anchor_matches(anchor_ids: list) -> list:
     """
-    Parse streamLives dari match olahraga.
-    Return list of dicts: {title, logo, category, time, urls}
+    Ambil detail match + logo tim dari getMatchAnchorLiveList.
+    Return: list of match dicts
     """
-    streams = []
-    stream_lives_raw = match.get("streamLives", "")
-    if not stream_lives_raw:
-        return streams
-
+    if not anchor_ids:
+        return []
+    print(f"[*] Mengambil anchor matches ({len(anchor_ids)} anchors)...")
     try:
-        stream_lives = json.loads(stream_lives_raw)
-    except (json.JSONDecodeError, TypeError):
-        return streams
-
-    home = match.get("homeName", "?")
-    away = match.get("awayName", "?")
-    comp = match.get("competitionName", "")
-    match_time = int(match.get("matchTime", 0))
-    logo = match.get("competitionLogo", "")
-    tag_gid = match.get("tagGroupId", "")
-    category = cats.get(tag_gid, "Sports")
-
-    # Time label
-    if match_time:
-        time_label = ts_to_wib(match_time)
-    else:
-        time_label = "LIVE"
-
-    title_base = f"{comp} {home} VS {away}"
-    title = f"{title_base} [{time_label}]"
-
-    for idx, s in enumerate(stream_lives):
-        if not s.get("status"):
-            continue
-        m3u8 = s.get("m3u8", "")
-        flv = s.get("flv", "")
-        resolution = s.get("resolution", "")
-        quality_label = f" {resolution}" if resolution else ""
-
-        for url in [u for u in [m3u8, flv] if u]:
-            streams.append({
-                "title": clean_title(title + quality_label),
-                "logo": logo,
-                "category": category,
-                "time_ms": match_time,
-                "url": url,
-                "referrer": get_domain_referrer(url),
-            })
-
-    return streams
+        data = api_post(
+            "/sports/api/c/anchorMatch/getMatchAnchorLiveList",
+            {"anchorIds": anchor_ids, "sysId": 120, "lang": "en"}
+        )
+        matches = data.get("data", [])
+        print(f"    -> {len(matches)} match detail")
+        return matches
+    except Exception as e:
+        print(f"    [!] Gagal: {e}")
+        return []
 
 
-def parse_live_room_streams(room: dict, cats: dict) -> list:
+def fetch_sports_streams() -> list:
+    """Scrape semua stream olahraga (paginated)."""
+    print("[*] Mengambil sports stream pages...")
+    matches = []
+    for page in range(1, MAX_PAGES + 1):
+        try:
+            data = api_get(
+                "/sports/api/c/live/getMatchStreamPages",
+                {
+                    "page": page,
+                    "pageSize": PAGE_SIZE,
+                    "type": 0,
+                    "lang": "en",
+                    "sysId": 120,
+                }
+            )
+            items = data.get("data", {}).get("list", [])
+            if not items:
+                break
+            matches.extend(items)
+            total = data["data"].get("total", 0)
+            print(f"    -> Page {page}: {len(items)} (total: {total})")
+            if len(matches) >= total:
+                break
+            time.sleep(0.5)
+        except Exception as e:
+            print(f"    [!] Page {page}: {e}")
+            break
+    print(f"    Total sports streams: {len(matches)}")
+    return matches
+
+
+# ===================== PARSE =====================
+
+def parse_sports_streams(sports_list: list, cats: dict,
+                         anchor_match_map: dict) -> list:
     """
-    Parse pullUrlRsp dari live room.
-    Return list of dicts.
+    Parse streamLives dari getMatchStreamPages.
+    anchor_match_map: {matchId: anchor_match_dict} untuk logo.
     """
     streams = []
-    pull = room.get("pullUrlRsp", {})
-    lines = pull.get("lines", [])
-    if not lines:
-        return streams
+    for m in sports_list:
+        stream_lives_raw = m.get("streamLives", "")
+        if not stream_lives_raw:
+            continue
 
-    title_raw = room.get("roomTitle", "")
-    # Coba ambil English title
-    title_json = room.get("roomTitleJson", {})
-    if title_json:
-        default = title_json.get("default", {})
-        title_raw = default.get("en", title_raw)
+        try:
+            stream_lives = json.loads(stream_lives_raw)
+        except (json.JSONDecodeError, TypeError):
+            continue
 
-    # Category dari newLiveType "groupId-tagId"
-    new_live_type = room.get("newLiveType", "")
-    tag_gid = new_live_type.split("-")[0] if "-" in new_live_type else ""
-    category = cats.get(tag_gid, "Live")
+        home = m.get("homeName", "?")
+        away = m.get("awayName", "?")
+        comp = m.get("competitionName", "")
+        match_id = m.get("matchId", "")
+        match_time = int(m.get("matchTime", 0))
 
-    # Logo: pakai roomCover
-    cover = room.get("roomCover", "")
-    if cover and cover.startswith("/"):
-        cover = f"{BASE}{cover}"
+        # === FIX TVG-LOGO ===
+        # Prioritas: homeLogo dari anchor_match_map (full URL tim)
+        # Fallback: competitionLogo
+        logo = ""
+        am = anchor_match_map.get(match_id)
+        if am:
+            logo = am.get("homeLogo", "") or am.get("awayLogo", "")
+        if not logo:
+            logo = m.get("competitionLogo", "")
+        # Pastikan full URL
+        logo = full_url(logo)
 
-    # Live room tidak punya matchTime, pakai "LIVE"
-    time_label = "LIVE"
-    title = f"{title_raw} [{time_label}]"
+        # Category
+        tag_gid = m.get("tagGroupId", "")
+        category = cats.get(tag_gid, "Sports")
 
-    for line in lines:
-        play_urls = line.get("playUrlList", {})
-        for quality, qdata in play_urls.items():
-            if isinstance(qdata, dict):
-                m3u8 = qdata.get("M3U8", "") or qdata.get("m3u8", "")
-                flv = qdata.get("FLV", "") or qdata.get("flv", "")
-                for url in [u for u in [m3u8, flv] if u]:
-                    streams.append({
-                        "title": clean_title(title),
-                        "logo": cover,
-                        "category": category,
-                        "time_ms": 0,  # LIVE
-                        "url": url,
-                        "referrer": get_domain_referrer(url),
-                    })
+        # Time
+        if match_time:
+            time_label = ts_to_wib(match_time)
+        else:
+            time_label = "LIVE"
 
-        # Juga cek subDataMap (untuk TRTC streams yang punya
-        # playUrlList di subDataMap)
-        sub_data = line.get("subDataMap", {})
-        for q, qd in sub_data.items():
-            if isinstance(qd, dict):
-                m3u8 = qd.get("M3U8", "") or qd.get("m3u8", "")
-                flv = qd.get("FLV", "") or qd.get("flv", "")
-                for url in [u for u in [m3u8, flv] if u]:
-                    streams.append({
-                        "title": clean_title(title),
-                        "logo": cover,
-                        "category": category,
-                        "time_ms": 0,
-                        "url": url,
-                        "referrer": get_domain_referrer(url),
-                    })
+        title_base = f"{comp} {home} VS {away}"
+        title = f"{title_base} [{time_label}]"
+
+        for idx, s in enumerate(stream_lives):
+            if not s.get("status"):
+                continue
+            m3u8 = s.get("m3u8", "")
+            flv = s.get("flv", "")
+            resolution = s.get("resolution", "")
+            qlabel = f" {resolution}" if resolution else ""
+
+            for url in [u for u in [m3u8, flv] if u]:
+                streams.append({
+                    "title": clean_title(title + qlabel),
+                    "logo": logo,
+                    "category": category,
+                    "time_ms": match_time,
+                    "url": url,
+                    "referrer": get_domain_referrer(url),
+                })
 
     return streams
+
+
+def parse_live_room_streams(rooms: list, cats: dict,
+                            anchor_match_map: dict) -> list:
+    """
+    Parse pullUrlRsp dari live rooms.
+    """
+    streams = []
+    for room in rooms:
+        pull = room.get("pullUrlRsp", {})
+        lines = pull.get("lines", [])
+        if not lines:
+            continue
+
+        # Title
+        title_raw = room.get("roomTitle", "")
+        title_json = room.get("roomTitleJson", {})
+        if title_json:
+            d = title_json.get("default", {})
+            title_raw = d.get("en", title_raw)
+
+        # Category
+        new_live_type = room.get("newLiveType", "")
+        tag_gid = new_live_type.split("-")[0] if "-" in new_live_type else ""
+        category = cats.get(tag_gid, "Live")
+
+        # === FIX TVG-LOGO ===
+        # Coba ambil dari anchor_match_map (homeLogo = tim)
+        user_id = room.get("userId", "")
+        logo = ""
+        am = anchor_match_map_by_anchor.get(user_id)
+        if am:
+            logo = am.get("homeLogo", "") or am.get("awayLogo", "")
+        if not logo:
+            # Fallback: roomCover (relative -> full)
+            cover = room.get("roomCover", "")
+            logo = full_url(cover)
+
+        # Time: live room = LIVE
+        time_label = "LIVE"
+        title = f"{title_raw} [{time_label}]"
+
+        for line in lines:
+            # playUrlList (untuk stream HTTP)
+            play_urls = line.get("playUrlList", {})
+            for quality, qdata in play_urls.items():
+                if isinstance(qdata, dict):
+                    m3u8 = qdata.get("M3U8", "") or qdata.get("m3u8", "")
+                    flv = qdata.get("FLV", "") or qdata.get("flv", "")
+                    for url in [u for u in [m3u8, flv] if u]:
+                        streams.append({
+                            "title": clean_title(title),
+                            "logo": logo,
+                            "category": category,
+                            "time_ms": 0,
+                            "url": url,
+                            "referrer": get_domain_referrer(url),
+                        })
+
+            # subDataMap (TRTC - biasanya rtmp push, skip)
+            sub_data = line.get("subDataMap", {})
+            for q, qd in sub_data.items():
+                if isinstance(qd, dict):
+                    m3u8 = qd.get("M3U8", "") or qd.get("m3u8", "")
+                    flv = qd.get("FLV", "") or qd.get("flv", "")
+                    for url in [u for u in [m3u8, flv] if u]:
+                        streams.append({
+                            "title": clean_title(title),
+                            "logo": logo,
+                            "category": category,
+                            "time_ms": 0,
+                            "url": url,
+                            "referrer": get_domain_referrer(url),
+                        })
+
+    return streams
+
+
+# Global untuk parse_live_room_streams
+anchor_match_map_by_anchor = {}
 
 
 # ===================== GENERATE M3U =====================
 
 def generate_m3u(all_streams: list) -> str:
-    """Generate konten M3U dari list streams."""
-    # Urutkan: LIVE dulu (time_ms=0) di akhir,
-    # sisanya urut ascending per time_ms
     sorted_streams = sorted(
         all_streams,
         key=lambda x: (x["time_ms"] == 0, x["time_ms"])
     )
 
     lines = ["#EXTM3U"]
-    seen = set()  # dedup URL
+    seen = set()
 
     for s in sorted_streams:
         url = s["url"]
@@ -350,7 +413,6 @@ def generate_m3u(all_streams: list) -> str:
         referrer = s["referrer"]
         ua = get_user_agent()
 
-        # #EXTINF line
         extinf = (
             f'#EXTINF:-1 '
             f'tvg-id="" '
@@ -360,8 +422,6 @@ def generate_m3u(all_streams: list) -> str:
         )
         lines.append(extinf)
         lines.append(url)
-
-        # EXVLCOPT
         lines.append(f"#EXTVLCOPT:http-referrer={referrer}")
         lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
 
@@ -372,38 +432,50 @@ def generate_m3u(all_streams: list) -> str:
 
 def main():
     print("=" * 50)
-    print("  M3U Playlist Generator - smzb365.com")
+    print("  M3U Playlist Generator v2 - smzb365.com")
     print("=" * 50)
 
-    # 1. Ambil kategori
-    cats = fetch_categories()
+    # 1. Kategori
+    cats = fetch_tab_categories()
 
-    # 2. Ambil sports matches
-    matches = fetch_sports_matches()
-
-    # 3. Ambil live rooms
+    # 2. Live rooms
     rooms = fetch_live_rooms()
 
-    # 4. Parse semua streams
+    # 3. Extract anchorIds dari rooms
+    anchor_ids = list({r.get("userId", "") for r in rooms if r.get("userId")})
+
+    # 4. Anchor matches (untuk logo tim)
+    anchor_matches = fetch_anchor_matches(anchor_ids)
+
+    # Build maps
+    global anchor_match_map_by_anchor
+    anchor_match_map_by_anchor = {}
+    anchor_match_map = {}  # matchId -> match
+    for am in anchor_matches:
+        mid = am.get("id", "")
+        aid = am.get("anchorId", "")
+        anchor_match_map[mid] = am
+        anchor_match_map_by_anchor[aid] = am
+
+    # 5. Sports streams (getMatchStreamPages)
+    sports_list = fetch_sports_streams()
+
+    # 6. Parse semua
     all_streams = []
-
-    for m in matches:
-        all_streams.extend(parse_sports_streams(m, cats))
-
-    for r in rooms:
-        all_streams.extend(parse_live_room_streams(r, cats))
+    all_streams.extend(parse_sports_streams(sports_list, cats,
+                                            anchor_match_map))
+    all_streams.extend(parse_live_room_streams(rooms, cats,
+                                               anchor_match_map))
 
     print(f"\n[*] Total stream URL: {len(all_streams)}")
 
-    # 5. Generate M3U
+    # 7. Generate & save
     m3u_content = generate_m3u(all_streams)
-
-    # 6. Simpan
     out = Path(OUTPUT_FILE)
     out.write_text(m3u_content, encoding="utf-8")
-    print(f"[✓] Tersimpan: {out.resolve()}")
-    print(f"    Ukuran: {out.stat().st_size / 1024:.1f} KB")
-    print(f"    Entry:  {len(all_streams)} stream")
+    print(f"[OK] Tersimpan: {out.resolve()}")
+    print(f"     Ukuran: {out.stat().st_size / 1024:.1f} KB")
+    print(f"     Entry:  {len(all_streams)} stream")
 
 
 if __name__ == "__main__":
