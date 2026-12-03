@@ -26,7 +26,6 @@ HEADERS = {
                    "AppleWebKit/537.36 (KHTML, like Gecko) "
                    "Chrome/158.0.0.0 Mobile Safari/537.36"),
     "accept": "*",
-    "content-type": "application/x-www-form-urlencoded",
     "systype": "PC",
     "referer": f"{BASE}/home/home",
     "accept-language": "id-ID,id;q=0.5",
@@ -60,6 +59,7 @@ def fetch_json(url: str, method: str = "GET", body: dict = None,
                referer: str = None):
     h = get_headers(referer)
     if method == "POST":
+        h["content-type"] = "application/json"
         r = cffi_requests.post(
             url, json=body, headers=h,
             impersonate="chrome", timeout=15
@@ -98,7 +98,6 @@ def get_match_summary(game_id: int) -> dict:
 
 
 def get_matches_page(game_id: int, page: int, size: int) -> tuple:
-    """Return (records, total)."""
     data = fetch_json(
         f"{BASE}/v3/match/getPCGameMatchByCondition",
         method="POST",
@@ -106,13 +105,10 @@ def get_matches_page(game_id: int, page: int, size: int) -> tuple:
               "gameId": [game_id], "flag": 0}
     )
     result = data.get("result") or {}
-    records = result.get("records", [])
-    total = result.get("total", 0)
-    return records, total
+    return result.get("records", []), result.get("total", 0)
 
 
 def get_all_matches(game_id: int) -> list:
-    """Fetch all pages for a category."""
     all_records = []
     page = 0
     while True:
@@ -120,8 +116,7 @@ def get_all_matches(game_id: int) -> list:
         if not records:
             break
         all_records.extend(records)
-        print(f"     Page {page + 1}: {len(records)} "
-              f"(total: {total})")
+        print(f"     Page {page + 1}: {len(records)} (total: {total})")
         if len(all_records) >= total:
             break
         page += 1
@@ -189,11 +184,9 @@ def main():
         name = tab["tabName"]
         print(f"\n⏳ [{name}] (gameId={gid})")
 
-        # League list
         leagues = get_leagues(gid)
         print(f"   Liga: {len(leagues)}")
 
-        # Match summary
         summary = get_match_summary(gid)
         live_total = summary.get("liveMatchTotal", 0)
         all_total = summary.get("allMatchTotal", 0)
@@ -203,14 +196,12 @@ def main():
             print(f"   ⚠️ Skip (tidak ada match live)")
             continue
 
-        # Fetch all pages
         print(f"   Mengambil match (paginated)...")
         records = get_all_matches(gid)
         if not records:
             print(f"   ⚠️ Tidak ada match")
             continue
 
-        # Process each match
         for m in records:
             if not m.get("liveUrls"):
                 continue
@@ -241,31 +232,22 @@ def main():
                 url_m3u8 = lu.get("liveUrl", "")
                 if url_m3u8:
                     all_matches.append({
-                        "ts": start_ts,
-                        "time_wib": time_wib,
+                        "ts": start_ts, "time_wib": time_wib,
                         "name": f"{match_title} ({league})",
-                        "title": match_title,
-                        "group": group,
-                        "logo": logo,
-                        "url": url_m3u8,
+                        "title": match_title, "group": group,
+                        "logo": logo, "url": url_m3u8,
                     })
-
                 url_flv = lu.get("liveUrlFlv", "")
                 if url_flv:
                     all_matches.append({
-                        "ts": start_ts,
-                        "time_wib": time_wib,
+                        "ts": start_ts, "time_wib": time_wib,
                         "name": f"{match_title} ({league}) [FLV]",
                         "title": f"{match_title} [FLV]",
-                        "group": group,
-                        "logo": logo,
-                        "url": url_flv,
+                        "group": group, "logo": logo, "url": url_flv,
                     })
 
-    # ─── Sort by time ──────────────────────────────────────
     all_matches.sort(key=lambda x: x["ts"])
 
-    # ─── Write ─────────────────────────────────────────────
     content = build_m3u(all_matches)
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(content)
