@@ -483,13 +483,13 @@ def process_match(match, fallback_md5):
 
     # === STEP B: match detail ===
     path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
-            f"?matchId={match_id}&sportType={sport_type}"
+            f"?matchId={match_id}&sportType=1"
             f"&language={LANGUAGE}&stream=true")
     resp = safe_get_multi(path, label=f"detail id={match_id}")
     if resp is None:
         if detail_md5 != fallback_md5:
             path2 = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
-                     f"?matchId={match_id}&sportType={sport_type}"
+                     f"?matchId={match_id}&sportType=1"
                      f"&language={LANGUAGE}&stream=true")
             resp = safe_get_multi(path2, label=f"detail id={match_id} fb")
         if resp is None:
