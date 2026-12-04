@@ -447,7 +447,7 @@ def get_signing_key(match_id=None, sport_type=None):
 
 
 def get_live_matches(md5):
-    path = (f"/sfver{md5}/api/match/live"
+    path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/live"
             f"?sportType={SPORT_TYPE}&language={LANGUAGE}&stream=true")
     # FIX: instant=True → tanpa delay (sfver masih fresh)
     resp = safe_get_multi(path, label="match/live", instant=True)
@@ -494,14 +494,14 @@ def process_match(match, fallback_md5):
         return None
 
     # STEP B: match detail (FIX: instant + origin detail)
-    path = (f"/sfver{detail_md5}/api/match/detail"
+    path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
             f"?matchId={match_id}&sportType={sport_type}"
             f"&language={LANGUAGE}&stream=true")
     resp = safe_get_multi(path, label=f"detail id={match_id}",
                           use_detail=True, instant=True)
     if resp is None:
         if detail_md5 != fallback_md5:
-            path2 = (f"/sfver{fallback_md5}/api/match/detail"
+            path2 = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
                      f"?matchId={match_id}&sportType={sport_type}"
                      f"&language={LANGUAGE}&stream=true")
             resp = safe_get_multi(path2, label=f"detail fb id={match_id}",
