@@ -12,7 +12,11 @@ from curl_cffi import requests
 
 # ==================== CONFIG ====================
 
-DATA_URL = "https://apis-data10.tcpwe138stya.ru"
+DATA_URLS = [
+    "https://apis-data10.tcpwe138stya.ru",
+    "https://apis-data-defra10.tcpwe138stya.ru",
+]
+
 MAX_MATCHES = 50
 TIMEOUT = 20
 SPORT_TYPE = 0
@@ -21,16 +25,15 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 2
+MAX_WORKERS = 5
 
-REQUEST_DELAY = (5.0, 6.0)
+REQUEST_DELAY = (4.0, 6.0)
 MAX_RETRIES = 2
-RETRY_BACKOFF = 2
+RETRY_BACKOFF = 8
 
 USE_PROXY = True
 PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
 
-# TOKEN HARDCODED (IP-bound ke proxy di atas)
 HARDCODED_TOKEN = (
     "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFT"
     "ApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
@@ -72,7 +75,7 @@ if USE_PROXY:
     session.proxies = {"http": PROXY, "https": PROXY}
 
 
-# ==================== RATE-LIMITED REQUEST ====================
+# ==================== SAFE GET ====================
 
 def safe_get(url, label=""):
     for attempt in range(MAX_RETRIES):
@@ -92,11 +95,8 @@ def safe_get(url, label=""):
             print(f"    [NET] {label}: HTTP {resp.status_code} "
                   f"(att {attempt+1}/{MAX_RETRIES})", flush=True)
 
-        if resp.status_code == 429:
-            time.sleep(RETRY_BACKOFF * (attempt + 1))
-            continue
-        if resp.status_code == 503:
-            time.sleep(RETRY_BACKOFF * (attempt + 1) * 2)
+        if resp.status_code in (423, 429, 503):
+            time.sleep(RETRY_BACKOFF * 2 * (attempt + 1))
             continue
         if resp.status_code == 403:
             time.sleep(RETRY_BACKOFF * 3 * (attempt + 1))
@@ -110,11 +110,21 @@ def safe_get(url, label=""):
     return None
 
 
-# ==================== PROTOBUF PARSER ====================
+def safe_get_multi(path, label=""):
+    """Coba semua DATA_URLS sampai dapat 200."""
+    for base in DATA_URLS:
+        url = f"{base}{path}"
+        short_host = base.split("//")[1].split(".")[0]
+        resp = safe_get(url, label=f"{label} [{short_host}]")
+        if resp:
+            return resp
+    return None
+
+
+# ==================== PROTOBUF ====================
 
 def read_varint(data, i):
-    result = 0
-    shift = 0
+    result, shift = 0, 0
     while i < len(data) and shift < 35:
         b = data[i]
         result |= (b & 0x7F) << shift
@@ -128,34 +138,32 @@ def read_varint(data, i):
 def parse_message(data, start=0, end=None):
     if end is None:
         end = len(data)
-    fields = []
-    i = start
+    fields, i = [], start
     while i < end:
         tag, i = read_varint(data, i)
         if tag is None or tag == 0 or i >= end:
             break
-        field_num = tag >> 3
-        wire_type = tag & 0x07
-        if wire_type == 0:
+        fnum, wtype = tag >> 3, tag & 0x07
+        if wtype == 0:
             val, i = read_varint(data, i)
             if val is None:
                 break
-            fields.append((field_num, 0, val))
-        elif wire_type == 1:
+            fields.append((fnum, 0, val))
+        elif wtype == 1:
             if i + 8 > end:
                 break
-            fields.append((field_num, 1, data[i:i+8]))
+            fields.append((fnum, 1, data[i:i+8]))
             i += 8
-        elif wire_type == 2:
+        elif wtype == 2:
             length, i = read_varint(data, i)
             if length is None or length < 0 or i + length > end:
                 break
-            fields.append((field_num, 2, data[i:i+length]))
+            fields.append((fnum, 2, data[i:i+length]))
             i += length
-        elif wire_type == 5:
+        elif wtype == 5:
             if i + 4 > end:
                 break
-            fields.append((field_num, 5, data[i:i+4]))
+            fields.append((fnum, 5, data[i:i+4]))
             i += 4
         else:
             break
@@ -166,52 +174,43 @@ def find_vs_name(data):
     m = re.search(rb'[\x20-\x7e]{2,} vs [\x20-\x7e]{2,}', data)
     if m:
         name = m.group().decode('utf-8', errors='replace').strip()
-        name = re.sub(r'^[^a-zA-Z\u00c0-\u024f]+', '', name)
-        return name
+        return re.sub(r'^[^a-zA-Z\u00c0-\u024f]+', '', name)
     return None
 
 
 def extract_matches_from_protobuf(data):
     top_fields = parse_message(data)
-    field10_data = None
+    field10 = None
     for fnum, wtype, val in top_fields:
         if fnum == 10 and wtype == 2 and len(val) > 500:
-            field10_data = val
+            field10 = val
             break
-    if not field10_data:
-        candidates = [(fnum, val) for fnum, wtype, val in top_fields
-                      if wtype == 2 and len(val) > 500]
-        if candidates:
-            candidates.sort(key=lambda x: len(x[1]), reverse=True)
-            field10_data = candidates[0][1]
-    if not field10_data:
+    if not field10:
+        cands = [(f, v) for f, w, v in top_fields if w == 2 and len(v) > 500]
+        if cands:
+            cands.sort(key=lambda x: len(x[1]), reverse=True)
+            field10 = cands[0][1]
+    if not field10:
         return []
 
-    inner_fields = parse_message(field10_data)
     matches = []
-    for fnum, wtype, val in inner_fields:
+    for fnum, wtype, val in parse_message(field10):
         if wtype != 2 or len(val) < 20:
             continue
-        match_fields = parse_message(val)
-        match_id = None
-        sport_type = None
-        timestamp = None
-        for mf_num, mf_wire, mf_val in match_fields:
-            if mf_wire == 0:
-                if mf_num == 1 and mf_val > 1000 and match_id is None:
-                    match_id = mf_val
-                elif mf_num == 2 and mf_val > 0 and mf_val < 200:
-                    sport_type = mf_val
-                elif mf_num == 3 and mf_val > 1_000_000_000_000:
-                    timestamp = mf_val
+        mid, stype, ts = None, None, None
+        for mf, mw, mv in parse_message(val):
+            if mw == 0:
+                if mf == 1 and mv > 1000 and mid is None:
+                    mid = mv
+                elif mf == 2 and 0 < mv < 200:
+                    stype = mv
+                elif mf == 3 and mv > 1_000_000_000_000:
+                    ts = mv
         name = find_vs_name(val)
-        if name and match_id:
-            matches.append({
-                "name": name,
-                "id": match_id,
-                "sport_type": sport_type or SPORT_TYPE,
-                "timestamp": timestamp,
-            })
+        if name and mid:
+            matches.append({"name": name, "id": mid,
+                            "sport_type": stype or SPORT_TYPE,
+                            "timestamp": ts})
     return matches
 
 
@@ -220,7 +219,6 @@ def extract_matches_from_protobuf(data):
 def extract_stream_id_and_logos(data, match_id=None):
     if not isinstance(data, bytes):
         return None, None
-
     fields = parse_message(data)
     if not fields:
         return None, None
@@ -261,7 +259,6 @@ def extract_stream_id_and_logos(data, match_id=None):
                                     break
                     if stream_id:
                         break
-
     return stream_id, logo_url
 
 
@@ -286,7 +283,7 @@ def _find_logo_in_raw(data):
     return None
 
 
-# ==================== CRYPTO (ROT47 only) ====================
+# ==================== CRYPTO (ROT47) ====================
 
 def rot47_decode(s):
     if isinstance(s, bytes):
@@ -336,23 +333,18 @@ def extract_obfuscated_url(data):
 
 
 def build_tokenized_url(obfuscated_url, rb_session):
-    """Token hardcoded (IP-bound), tidak perlu AES."""
     decoded = rot47_decode(obfuscated_url)
     idx = decoded.find("http")
     if idx == -1:
         return None
     decoded = decoded[idx:]
-
     m3u8_idx = decoded.find('.m3u8')
     if m3u8_idx != -1:
         decoded = decoded[:m3u8_idx + 5]
-
     parsed = urlparse(decoded)
     encoded_path = quote(parsed.path, safe='/')
-
     token_segment = f"token-{HARDCODED_TOKEN}"
     new_path = f"/{token_segment}{encoded_path}"
-
     return urlunparse(parsed._replace(path=new_path))
 
 
@@ -372,58 +364,82 @@ def try_json_or_protobuf(content):
     return ('protobuf', content)
 
 
+def extract_sfver_from_response(resp):
+    """Extract sfver key from API response."""
+    content = decode_api_response(resp)
+    m = re.search(rb'[a-g][a-f0-9]{32}', content)
+    if m:
+        return m.group().decode()
+    m = re.search(rb'[a-f0-9]{32}', content)
+    if m:
+        return m.group().decode()
+    return None
+
+
 # ==================== API ====================
 
 def get_signing_key(match_id=None, sport_type=None):
+    """
+    Coba semua rute (lama + baru) di semua endpoint.
+    """
     if match_id:
         # Rute 1: /api/common/bs/match
-        url = (f"{DATA_URL}/api/common/bs/match"
-               f"?matchId={match_id}&sportType={sport_type}")
-        resp = safe_get(url, label=f"bs/match id={match_id}")
+        resp = safe_get_multi(
+            f"/api/common/bs/match?matchId={match_id}"
+            f"&sportType={sport_type}",
+            label=f"bs/match id={match_id}")
         if resp:
-            content = decode_api_response(resp)
-            m = re.search(rb'[a-g][a-f0-9]{32}', content)
-            if m:
-                return m.group().decode()
-            m = re.search(rb'[a-f0-9]{32}', content)
-            if m:
-                return m.group().decode()
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
 
-        # Rute 2 (fallback): /api/common/bs?code=102...
-        url = (f"{DATA_URL}/api/common/bs"
-               f"?code=102&code=103&code=104&code=105"
-               f"&matchId={match_id}&sportType={sport_type}&stream=true")
-        resp = safe_get(url, label=f"bs?code=102 id={match_id}")
+        # Rute 2: /api/common/bs?code=102...
+        resp = safe_get_multi(
+            f"/api/common/bs?code=102&code=103&code=104&code=105"
+            f"&matchId={match_id}&sportType={sport_type}&stream=true",
+            label=f"bs?code=102 id={match_id}")
         if resp:
-            content = decode_api_response(resp)
-            m = re.search(rb'[a-g][a-f0-9]{32}', content)
-            if m:
-                return m.group().decode()
-            m = re.search(rb'[a-f0-9]{32}', content)
-            if m:
-                return m.group().decode()
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
+        # Rute 3 (baru): /api/common/bs/home?sportType=X&stream=true
+        resp = safe_get_multi(
+            f"/api/common/bs/home?sportType={sport_type}&stream=true",
+            label=f"bs/home stream=true id={match_id}")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
         return None
     else:
-        # Live list
-        url = (f"{DATA_URL}/api/common/bs"
-               f"?code=100&sportType={sport_type or 0}&stream=true")
-        resp = safe_get(url, label="bs?code=100")
-        if resp is None:
-            return None
-        content = decode_api_response(resp)
-        m = re.search(rb'[a-g][a-f0-9]{32}', content)
-        if m:
-            return m.group().decode()
-        m = re.search(rb'[a-f0-9]{32}', content)
-        if m:
-            return m.group().decode()
+        # Rute 1: /api/common/bs?code=100
+        resp = safe_get_multi(
+            f"/api/common/bs?code=100"
+            f"&sportType={sport_type or 0}&stream=true",
+            label="bs?code=100")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
+        # Rute 2 (baru): /api/common/bs/home?sportType=0
+        resp = safe_get_multi(
+            f"/api/common/bs/home?sportType={sport_type or 0}",
+            label="bs/home")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
         return None
 
 
 def get_live_matches(md5):
-    url = (f"{DATA_URL}/sfver{md5}/api/match/live"
-           f"?sportType={SPORT_TYPE}&language={LANGUAGE}&stream=true")
-    resp = safe_get(url, label="match/live")
+    path = (f"/sfver{md5}/api/match/live"
+            f"?sportType={SPORT_TYPE}&language={LANGUAGE}&stream=true")
+    resp = safe_get_multi(path, label="match/live")
     if resp is None:
         return []
     content = decode_api_response(resp)
@@ -457,25 +473,25 @@ def process_match(match, fallback_md5):
     timestamp = match.get("timestamp")
     short = name[:40]
 
-    # === STEP A: signing key ===
+    # === STEP A: sfver per-match ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
     if not detail_md5:
-        print(f"  [A] {short}: no key", flush=True)
+        print(f"  [A] {short}: no sfver", flush=True)
         return None
 
     # === STEP B: match detail ===
-    url = (f"{DATA_URL}/sfver{detail_md5}/api/match/detail"
-           f"?matchId={match_id}&sportType={sport_type}"
-           f"&language={LANGUAGE}&stream=true")
-    resp = safe_get(url, label=f"detail id={match_id}")
+    path = (f"/sfver{detail_md5}/api/match/detail"
+            f"?matchId={match_id}&sportType={sport_type}"
+            f"&language={LANGUAGE}&stream=true")
+    resp = safe_get_multi(path, label=f"detail id={match_id}")
     if resp is None:
         if detail_md5 != fallback_md5:
-            url2 = (f"{DATA_URL}/sfver{fallback_md5}/api/match/detail"
-                    f"?matchId={match_id}&sportType={sport_type}"
-                    f"&language={LANGUAGE}&stream=true")
-            resp = safe_get(url2, label=f"detail id={match_id} fb_key")
+            path2 = (f"/sfver{fallback_md5}/api/match/detail"
+                     f"?matchId={match_id}&sportType={sport_type}"
+                     f"&language={LANGUAGE}&stream=true")
+            resp = safe_get_multi(path2, label=f"detail id={match_id} fb")
         if resp is None:
             print(f"  [B] {short}: FAIL", flush=True)
             return None
@@ -516,11 +532,11 @@ def process_match(match, fallback_md5):
         return None
 
     # === STEP D: stream detail ===
-    s_url = (f"{DATA_URL}/api/stream/detail"
-             f"?streamId={stream_id}&siteType={SITE_TYPE}"
-             f"&continent={CONTINENT}&country={COUNTRY}"
-             f"&digit={DIGIT}&matchId={match_id}&sportType={sport_type}")
-    s_resp = safe_get(s_url, label=f"stream/detail id={stream_id}")
+    s_path = (f"/api/stream/detail?streamId={stream_id}"
+              f"&siteType={SITE_TYPE}&continent={CONTINENT}"
+              f"&country={COUNTRY}&digit={DIGIT}"
+              f"&matchId={match_id}&sportType={sport_type}")
+    s_resp = safe_get_multi(s_path, label=f"stream/detail id={stream_id}")
     if s_resp is None:
         print(f"  [D] {short}: FAIL", flush=True)
         return None
@@ -550,7 +566,7 @@ def process_match(match, fallback_md5):
               f"len={len(s_content)})", flush=True)
         return None
 
-    # === STEP F: build tokenized URL (hardcoded token) ===
+    # === STEP F: build URL (hardcoded token) ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         print(f"  [F] {short}: build_url=None", flush=True)
@@ -616,7 +632,7 @@ def main():
     print("Step 1: Signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
     if not md5:
-        print("ERROR: no key", file=sys.stderr)
+        print("ERROR: no sfver", file=sys.stderr)
         sys.exit(1)
     print(f"  {md5}", flush=True)
 
@@ -631,7 +647,7 @@ def main():
     for m in matches[:5]:
         print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
-    print(f"Step 3: Streams ({MAX_WORKERS} threads, "
+    print(f"Step 3: Streams ({MAX_WORKERS} thread, "
           f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
           flush=True)
     entries = []
