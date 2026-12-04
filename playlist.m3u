@@ -1,41 +1,52 @@
 #EXTM3U
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099c31d919.png" group-title="دوري روشن السعودي",الخليج vs الاتحاد (20:55 04/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png" group-title="live yls [vip tes]",Basketball Attenas ASC vs Bigua [04 Dec 2026 05:15] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.m3u8?auth_key=1796428874-0-0-bd4eb04a2a63fb6ac5448ba1480bc8da
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099d0c6224.png" group-title="كأس العالم تحت 17 سنة",مالي vs فنزويلا (21:00 04/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png" group-title="live yls [vip tes]",Basketball Attenas ASC vs Bigua [svr2] [04 Dec 2026 05:15] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.flv?auth_key=1796428874-0-0-d211d0f07f566da9c7a1a14440ca7211
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099d03a24e.png" group-title="كأس العالم تحت 17 سنة",اليونان vs السنغال (22:00 04/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Amil vs Osasco Basket [04 Dec 2026 05:30] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.m3u8?auth_key=1796428874-0-0-0d88560494695799b4c7b938660553a0
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099cfec2ef.png" group-title="كأس العالم تحت 17 سنة",صربيا vs فرنسا (23:00 04/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Amil vs Osasco Basket [svr2] [04 Dec 2026 05:30] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.flv?auth_key=1796428874-0-0-3f1f274e1107bd6ce5728b639050b01c
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099c3a69f9.png" group-title="دوري روشن السعودي",الأهلي vs الفيصلي (23:15 04/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Pitagoras Minas vs Cruzeiro [04 Dec 2026 05:30] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.m3u8?auth_key=1796428874-0-0-cf985e3801b9f651528af4fdaabb9dbe
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099cf396f4.png" group-title="كأس العالم تحت 17 سنة",اليابان U17 vs كولومبيا (00:00 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Pitagoras Minas vs Cruzeiro [svr2] [04 Dec 2026 05:30] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.flv?auth_key=1796428874-0-0-94d25b2e0c444b41077d86ac170d2c0f
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099bb26212.png" group-title="الدوري التركي",غلطة سراي vs ريزه سبور (01:00 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png" group-title="live yls [vip tes]",Basketball Indiana vs Western Illinois [04 Dec 2026 06:00] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.m3u8?auth_key=1796428874-0-0-4d4044201e60de243cec7a8f315c5e92
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099c43fed6.png" group-title="دوري روشن السعودي",النصر vs القادسية (01:30 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
 
-#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png" group-title="live yls [vip tes]",Basketball Indiana vs Western Illinois [svr2] [04 Dec 2026 06:00] [vip tes]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.flv?auth_key=1796428874-0-0-e2f2174026bfc1e945bf159281a2fc7c
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099c97d676.png" group-title="دوري أبطال أفريقيا",مولودية الجزائر vs الزمالك (03:00 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
+
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099b865a0b.png" group-title="الدوري الألماني",بايرن ميونخ vs بادربورن (03:30 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
+
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099b6df58b.png" group-title="الدوري الفرنسي",تولوز vs باريس (03:45 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
+
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099b9ef65c.png" group-title="الدوري الإيطالي",بولونيا vs روما (03:45 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
+
+#EXTINF:-1 tvg-logo="https://yalla5.space/wp-content/uploads/2026/12/alba_img_6b1099b5bd80c.png" group-title="الدوري الإسباني",ألافيس vs إسبانيول (04:00 05/12 WIB) [0-0]
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://yalla5.space/
