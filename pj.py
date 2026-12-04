@@ -32,9 +32,9 @@ MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
 USE_PROXY = True
-PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
+PROXY = "http://fz9k6u2ct9z0:bq2e2bjsa7w657l@65.111.11.46:3129"
 
-HARDCODED_TOKEN = "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFTApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
+HARDCODED_TOKEN = "JRV6yOGRffOGvzYswfY5z26ElJrU1nvjZXH_lKAdFzag4bSfHUZfFIstrQtJXVIcQWPdxT1ml_9ye5FKChMM_8hlTEmwNg..b"
 
 LOGO_BASE = "https://logos1.tcpwe138stya.ru/aelogo"
 
@@ -622,7 +622,7 @@ def main():
     t0 = time.time()
     all_entries = []
 
-    for sport_type in [0, 90, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+    for sport_type in [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
