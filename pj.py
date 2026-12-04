@@ -1,5 +1,3 @@
-
-
 import json
 import re
 import sys
@@ -28,7 +26,7 @@ COUNTRY = "ID"
 DIGIT = "trd"
 MAX_WORKERS = 10
 
-REQUEST_DELAY = (10.0, 13.0)
+REQUEST_DELAY = (5.0, 5.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
@@ -625,8 +623,10 @@ def main():
     global SPORT_TYPE
     t0 = time.time()
     all_entries = []
+    pending = []
 
-    for sport_type in [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+    for sport_type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+                       11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
@@ -639,42 +639,98 @@ def main():
             continue
         print(f"  {md5}", flush=True)
 
+        # --- Retry pending dari sport_type sebelumnya ---
+        if pending:
+            print(f"  [RETRY] {len(pending)} match...", flush=True)
+            still_failed = []
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                futs = {ex.submit(process_match, m, md5): m
+                        for m in pending}
+                for f in as_completed(futs):
+                    m = futs[f]
+                    try:
+                        r = f.result()
+                        if r:
+                            all_entries.append(r)
+                            print(f"  [RETRY] {r['name'][:40]} OK",
+                                  flush=True)
+                        else:
+                            still_failed.append(m)
+                            print(f"  [RETRY] {m['name'][:40]} FAIL",
+                                  flush=True)
+                    except Exception as e:
+                        still_failed.append(m)
+                        print(f"  [RETRY] {m['name'][:40]} ERR: {e}",
+                              flush=True)
+            pending = still_failed
+
+        # --- Fetch matches baru ---
         print("Step 2: Live matches...", flush=True)
         matches = get_live_matches(md5)[:MAX_MATCHES]
         print(f"  {len(matches)} found", flush=True)
 
-        if not matches:
+        if not matches and not pending:
             continue
 
         for m in matches[:5]:
             print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
-        print(f"Step 3: Streams ({MAX_WORKERS} thread, "
-              f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
-              flush=True)
-        entries = []
-        completed = 0
-        total = len(matches)
+        if matches:
+            print(f"Step 3: Streams ({MAX_WORKERS} thread, "
+                  f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+                  flush=True)
+            entries = []
+            completed = 0
+            total = len(matches)
 
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-            futs = {ex.submit(process_match, m, md5): m for m in matches}
-            for f in as_completed(futs):
-                completed += 1
-                m = futs[f]
-                try:
-                    r = f.result()
-                    if r:
-                        entries.append(r)
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                futs = {ex.submit(process_match, m, md5): m
+                        for m in matches}
+                for f in as_completed(futs):
+                    completed += 1
+                    m = futs[f]
+                    try:
+                        r = f.result()
+                        if r:
+                            entries.append(r)
+                            print(f"  [{completed}/{total}] "
+                                  f"{r['name'][:40]} OK", flush=True)
+                        else:
+                            pending.append(m)
+                            print(f"  [{completed}/{total}] "
+                                  f"{m['name'][:40]} FAIL", flush=True)
+                    except Exception as e:
+                        pending.append(m)
                         print(f"  [{completed}/{total}] "
-                              f"{r['name'][:40]} OK", flush=True)
-                    else:
-                        print(f"  [{completed}/{total}] "
-                              f"{m['name'][:40]} FAIL", flush=True)
-                except Exception as e:
-                    print(f"  [{completed}/{total}] "
-                          f"{m['name'][:40]} ERR: {e}", flush=True)
+                              f"{m['name'][:40]} ERR: {e}", flush=True)
 
-        all_entries.extend(entries)
+            all_entries.extend(entries)
+
+    # --- Final retry: sisa pending coba sportType=0 ---
+    if pending:
+        print(f"\n{'='*50}", flush=True)
+        print(f"[FINAL] {len(pending)} match, sportType=0", flush=True)
+        print(f"{'='*50}", flush=True)
+        SPORT_TYPE = 0
+        md5 = get_signing_key(sport_type=0)
+        if md5:
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                futs = {ex.submit(process_match, m, md5): m
+                        for m in pending}
+                for f in as_completed(futs):
+                    m = futs[f]
+                    try:
+                        r = f.result()
+                        if r:
+                            all_entries.append(r)
+                            print(f"  [FINAL] {r['name'][:40]} OK",
+                                  flush=True)
+                        else:
+                            print(f"  [FINAL] {m['name'][:40]} FAIL",
+                                  flush=True)
+                    except Exception as e:
+                        print(f"  [FINAL] {m['name'][:40]} ERR: {e}",
+                              flush=True)
 
     elapsed = time.time() - t0
     print(f"\n{'='*50}", flush=True)
@@ -682,7 +738,7 @@ def main():
           flush=True)
 
     m3u = build_m3u(all_entries)
-    open("playlist.m3u", "w").write(m3u)
+    open("a/fctv.gif", "w").write(m3u)
     print(m3u[:2000], flush=True)
     print(f"Saved: a/fctv.gif", flush=True)
 
