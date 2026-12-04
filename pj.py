@@ -1,5 +1,4 @@
 
-
 import json
 import re
 import sys
@@ -28,17 +27,14 @@ COUNTRY = "ID"
 DIGIT = "trd"
 MAX_WORKERS = 10
 
-REQUEST_DELAY = (1.0, 1.0)
+REQUEST_DELAY = (4.0, 5.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
 USE_PROXY = True
 PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
 
-HARDCODED_TOKEN = (
-    "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFT"
-    "ApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
-)
+HARDCODED_TOKEN = "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFTApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
 
 LOGO_BASE = "https://logos1.tcpwe138stya.ru/aelogo"
 
@@ -272,7 +268,7 @@ def _find_logo_in_raw(data, sport_type=None):
         team_ids = re.findall(rb'[a-f0-9]{32}', data)
         if team_ids:
             tid = team_ids[0].decode('ascii')
-            return f"{LOGO_BASE}/{sport_name}/team/{tid}.png!w80"
+            return f"{LOGO_BASE}/v2/team/{tid}.png!w80"
     urls = re.findall(rb'https?://[\x21-\x7e]{10,200}', data)
     for url in urls:
         try:
