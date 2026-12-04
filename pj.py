@@ -243,7 +243,7 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
                 if stream_id:
                     break
 
-    # FIX: Scan raw bytes for logo URL (more robust)
+    # FIX: scan raw bytes for logo URL
     logo_url = _find_logo_in_raw(data)
 
     # Fallback stream_id
@@ -269,7 +269,6 @@ def _find_logo_in_raw(data):
     """Scan raw protobuf bytes for image/logo URLs."""
     if not isinstance(data, bytes):
         return None
-    # Find all http(s) URLs in the binary data
     urls = re.findall(rb'https?://[\x21-\x7e]{10,200}', data)
     for url in urls:
         try:
@@ -277,16 +276,13 @@ def _find_logo_in_raw(data):
         except (UnicodeDecodeError, ValueError):
             continue
         lower = text.lower()
-        # Skip JS/CSS/HTML
-        if any(x in lower for x in ('.js', '.css', '.html', '.json', '.svg+xml')):
+        if any(x in lower for x in ('.js', '.css', '.html', '.json')):
             continue
-        # Match image URLs
         if any(ext in lower for ext in ('.png', '.jpg', '.jpeg', '.webp', '.gif')):
             return text
         if 'logo' in lower or 'team' in lower or 'icon' in lower:
             return text
-        # CDN/static image paths
-        if ('static' in lower or '/img/' in lower or '/logo/' in lower):
+        if '/img/' in lower or '/logo/' in lower or '/static/' in lower:
             return text
     return None
 
@@ -351,7 +347,6 @@ def build_tokenized_url(obfuscated_url, rb_session):
     """FIX: urlsafe_b64encode, no quote(), no extra 'a' suffix."""
     decoded = rot47_decode(obfuscated_url)
 
-    # Find http (robust, no hardcoded offset)
     idx = decoded.find("http")
     if idx == -1:
         return None
@@ -367,7 +362,6 @@ def build_tokenized_url(obfuscated_url, rb_session):
     try:
         cipher = AES.new(AES_KEY, AES.MODE_CBC, AES_IV)
         ciphertext = cipher.encrypt(pad(rb_session.encode(), 16))
-        # FIX: urlsafe base64 (uses -_ instead of +/)
         token_b64 = base64.urlsafe_b64encode(ciphertext).decode('ascii')
     except Exception:
         return None
@@ -375,7 +369,6 @@ def build_tokenized_url(obfuscated_url, rb_session):
     parsed = urlparse(decoded)
     encoded_path = quote(parsed.path, safe='/')
 
-    # FIX: no extra 'a' suffix
     token_segment = f"token-{token_b64}"
     new_path = f"/{token_segment}{encoded_path}"
 
@@ -403,10 +396,10 @@ def try_json_or_protobuf(content):
 # ==================== API ====================
 
 def get_signing_key(match_id=None, sport_type=None):
+    """FIX: per-match key via /api/common/bs/match"""
     if match_id:
-        url = (f"{DATA_URL}/api/common/bs"
-               f"?code=102&matchId={match_id}"
-               f"&sportType={sport_type}&stream=true")
+        url = (f"{DATA_URL}/api/common/bs/match"
+               f"?matchId={match_id}&sportType={sport_type}")
     else:
         url = (f"{DATA_URL}/api/common/bs"
                f"?code=100&sportType={sport_type or 0}&stream=true")
@@ -416,7 +409,6 @@ def get_signing_key(match_id=None, sport_type=None):
         return None
 
     content = decode_api_response(resp)
-    # FIX: match [a-g] prefix (e.g. "g4b8c33d...")
     m = re.search(rb'[a-g][a-f0-9]{32}', content)
     if m:
         return m.group().decode()
@@ -462,6 +454,7 @@ def process_match(match, fallback_md5):
     sport_type = match["sport_type"]
     timestamp = match.get("timestamp")
 
+    # Get per-match signing key
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
@@ -508,6 +501,7 @@ def process_match(match, fallback_md5):
     if not stream_id:
         return None
 
+    # Get stream detail
     s_url = (f"{DATA_URL}/api/stream/detail"
              f"?streamId={stream_id}"
              f"&siteType={SITE_TYPE}"
@@ -527,6 +521,7 @@ def process_match(match, fallback_md5):
 
     s_fmt, s_data = try_json_or_protobuf(s_content)
 
+    # Extract obfuscated URL
     obfuscated = None
     if isinstance(s_data, bytes):
         obfuscated = extract_obfuscated_url(s_data)
@@ -542,6 +537,7 @@ def process_match(match, fallback_md5):
     if not obfuscated:
         return None
 
+    # Build final URL
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         return None
@@ -592,8 +588,8 @@ def build_m3u(entries):
         lines.append(
             f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}" group-title="{group}",{full_title}'
         )
-        lines.append(f'#EXTVLCOPT:http-origin=https://morgan01cf.8l3duspoken587uclock.cfd')
-        lines.append(f'#EXTVLCOPT:http-referrer=https://morgan01cf.8l3duspoken587uclock.cfd/')
+        lines.append(f'#EXTVLCOPT:http-origin={cdn}')
+        lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36'
@@ -613,6 +609,7 @@ def main():
               file=sys.stderr, flush=True)
         sys.exit(1)
 
+    # Step 1: Signing key for live list
     print("Step 1: Getting signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
     if not md5:
@@ -622,6 +619,7 @@ def main():
         sys.exit(1)
     print(f"  Key: {md5}", flush=True)
 
+    # Step 2: Live matches
     print("Step 2: Getting live matches...", flush=True)
     matches = get_live_matches(md5)[:MAX_MATCHES]
     print(f"  Found {len(matches)} matches", flush=True)
@@ -636,6 +634,7 @@ def main():
         t = format_time_wib(m.get("timestamp"))
         print(f"    - {m['name']} (id={m['id']}, sport={m['sport_type']}, {t})", flush=True)
 
+    # Step 3: Process matches
     print(f"Step 3: Fetching stream URLs ({MAX_WORKERS} threads)...", flush=True)
     entries = []
     completed = 0
@@ -666,6 +665,7 @@ def main():
     elapsed = time.time() - t0
     print(f"\nGenerated {len(entries)} streams in {elapsed:.1f}s", flush=True)
 
+    # Build & save M3U
     m3u_content = build_m3u(entries)
     with open("playlist.m3u", "w") as f:
         f.write(m3u_content)
