@@ -10,18 +10,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from curl_cffi import requests
 
-try:
-    from Crypto.Cipher import AES
-    from Crypto.Util.Padding import pad
-    HAS_AES = True
-except ImportError:
-    try:
-        from Cryptodome.Cipher import AES
-        from Cryptodome.Util.Padding import pad
-        HAS_AES = True
-    except ImportError:
-        HAS_AES = False
-
 # ==================== CONFIG ====================
 
 DATA_URL = "https://apis-data10.tcpwe138stya.ru"
@@ -33,14 +21,20 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 2
+MAX_WORKERS = 5
 
-REQUEST_DELAY = (0.1,0.1)
-MAX_RETRIES = 1
-RETRY_BACKOFF = 1
+REQUEST_DELAY = (1.0, 2.0)
+MAX_RETRIES = 2
+RETRY_BACKOFF = 2
 
 USE_PROXY = True
 PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
+
+# TOKEN HARDCODED (IP-bound ke proxy di atas)
+HARDCODED_TOKEN = (
+    "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFT"
+    "ApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
+)
 
 HEADERS = {
     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -58,9 +52,6 @@ HEADERS = {
     "sec-fetch-mode": "cors",
     "sec-fetch-site": "cross-site",
 }
-
-AES_KEY = b"a7981cc9eb2f4d19dcfea57b101ecd89"
-AES_IV = b"8017d3a8f1400d2f"
 
 WIB = timezone(timedelta(hours=7))
 
@@ -295,7 +286,7 @@ def _find_logo_in_raw(data):
     return None
 
 
-# ==================== CRYPTO ====================
+# ==================== CRYPTO (ROT47 only) ====================
 
 def rot47_decode(s):
     if isinstance(s, bytes):
@@ -345,26 +336,23 @@ def extract_obfuscated_url(data):
 
 
 def build_tokenized_url(obfuscated_url, rb_session):
+    """Token hardcoded (IP-bound), tidak perlu AES."""
     decoded = rot47_decode(obfuscated_url)
     idx = decoded.find("http")
     if idx == -1:
         return None
     decoded = decoded[idx:]
+
     m3u8_idx = decoded.find('.m3u8')
     if m3u8_idx != -1:
         decoded = decoded[:m3u8_idx + 5]
-    if not HAS_AES:
-        return None
-    try:
-        cipher = AES.new(AES_KEY, AES.MODE_CBC, AES_IV)
-        ciphertext = cipher.encrypt(pad(rb_session.encode(), 16))
-        token_b64 = base64.urlsafe_b64encode(ciphertext).decode('ascii')
-    except Exception:
-        return None
+
     parsed = urlparse(decoded)
     encoded_path = quote(parsed.path, safe='/')
-    token_segment = f"token-{token_b64}"
+
+    token_segment = f"token-{HARDCODED_TOKEN}"
     new_path = f"/{token_segment}{encoded_path}"
+
     return urlunparse(parsed._replace(path=new_path))
 
 
@@ -562,7 +550,7 @@ def process_match(match, fallback_md5):
               f"len={len(s_content)})", flush=True)
         return None
 
-    # === STEP F: build tokenized URL ===
+    # === STEP F: build tokenized URL (hardcoded token) ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         print(f"  [F] {short}: build_url=None", flush=True)
@@ -624,9 +612,6 @@ def build_m3u(entries):
 
 def main():
     t0 = time.time()
-    if not HAS_AES:
-        print("ERROR: pip install pycryptodome", file=sys.stderr)
-        sys.exit(1)
 
     print("Step 1: Signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
