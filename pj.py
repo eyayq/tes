@@ -1,3 +1,5 @@
+
+
 import json
 import re
 import sys
@@ -13,7 +15,6 @@ from curl_cffi import requests
 # ==================== CONFIG ====================
 
 DATA_URLS = [
-    "https://apis-data10.tcpwe138stya.ru",
     "https://apis-data-defra10.tcpwe138stya.ru",
 ]
 
@@ -25,9 +26,9 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 5
+MAX_WORKERS = 10
 
-REQUEST_DELAY = (0.5, 1.0)
+REQUEST_DELAY = (10.0, 13.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
@@ -47,8 +48,8 @@ HEADERS = {
                   "Chrome/120.0.0.0 Safari/537.36",
     "accept": "application/json, text/plain, */*",
     "accept-language": "id-ID,id;q=0.6,en-US;q=0.9",
-    "origin": "https://www.rbtvplus.ws",
-    "referer": "https://www.rbtvplus.ws/",
+    "origin": "https://www.fctv33go.quest",
+    "referer": "https://www.fctv33go.quest/",
     "sec-ch-ua": '"Not_A Brand";v="8", "Chromium";v="120", '
                  '"Google Chrome";v="120"',
     "sec-ch-ua-mobile": "?0",
