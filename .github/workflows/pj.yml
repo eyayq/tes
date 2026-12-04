@@ -30,7 +30,7 @@ jobs:
           playwright install chromium --with-deps
 
       - name: ✓
-        run: python huya.py --debug
+        run: python pj.py --debug
 
       - name: ✓
         run: |
