@@ -3,4 +3,6 @@ curl-cffi<0.14
 playwright
 beautifulsoup4
 pycryptodome
+brotli
+zstandard
 httpx
