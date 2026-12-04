@@ -602,8 +602,8 @@ def build_m3u(entries):
         t = format_time_wib(e.get("timestamp"))
         title = f"{e['name']} {t}".strip()
         tid = re.sub(r'[^a-zA-Z0-9_]', '_', e["name"])
+        cdn = e.get("cdn_domain", "")
         logo = e.get("logo", "")
-        proxy_stream = to_proxy_url(e["url"])
         lines.append(
             f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" '
             f'group-title="{g}",{title}'
@@ -617,7 +617,7 @@ def build_m3u(entries):
             '#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
         lines.append(
             '#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
-        lines.append(proxy_stream)
+        lines.append(to_proxy_url(e["url"]))
     return "\n".join(lines) + "\n"
 
 
@@ -627,115 +627,61 @@ def main():
     global SPORT_TYPE
     t0 = time.time()
     all_entries = []
-    pending = []
 
-    # --- sportType=0: fetch semua match ---
-    SPORT_TYPE = 0
-    print(f"\n{'='*50}", flush=True)
-    print(f"=== sportType=0 (FETCH) ===", flush=True)
-    print(f"{'='*50}", flush=True)
-
-    print("Step 1: Signing key...", flush=True)
-    md5 = get_signing_key(sport_type=0)
-    if not md5:
-        print("  no sfver", file=sys.stderr)
-        sys.exit(1)
-    print(f"  {md5}", flush=True)
-
-    print("Step 2: Live matches...", flush=True)
-    all_matches = get_live_matches(md5)[:MAX_MATCHES]
-    now_s = int(time.time())
-    matches = []
-    for m in all_matches:
-        ts = m.get("timestamp")
-        if not ts:
-            continue
-        if ts > 10_000_000_000:
-            ts = ts // 1000
-        if ts <= now_s and ts > now_s - 3 * 3600:
-            matches.append(m)
-    print(f"  {len(all_matches)} total, {len(matches)} live", flush=True)
-
-    if not matches:
-        open("playlist.m3u", "w").write("#EXTM3U\n")
-        print("No live matches. Saved empty playlist.")
-        sys.exit(0)
-
-    for m in matches[:5]:
-        print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
-
-    print(f"Step 3: Streams ({MAX_WORKERS} thread, "
-          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
-          flush=True)
-    completed = 0
-    total = len(matches)
-
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futs = {ex.submit(process_match, m, md5): m for m in matches}
-        for f in as_completed(futs):
-            completed += 1
-            m = futs[f]
-            try:
-                r = f.result()
-                if r:
-                    all_entries.append(r)
-                    print(f"  [{completed}/{total}] "
-                          f"{r['name'][:40]} OK", flush=True)
-                else:
-                    pending.append(m)
-                    print(f"  [{completed}/{total}] "
-                          f"{m['name'][:40]} FAIL", flush=True)
-            except Exception as e:
-                pending.append(m)
-                print(f"  [{completed}/{total}] "
-                      f"{m['name'][:40]} ERR: {e}", flush=True)
-
-    print(f"\n  OK: {len(all_entries)}, Pending: {len(pending)}",
-          flush=True)
-
-    for sport_type in [0, 90, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-                       11, 12, 13, 14, 15, 16, 17, 18, 19]:
-        if not pending:
-            break
-
+    for sport_type in [0, 90, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
-        print(f"=== sportType={sport_type} "
-              f"(RETRY {len(pending)}) ===", flush=True)
+        print(f"=== sportType={sport_type} ===", flush=True)
         print(f"{'='*50}", flush=True)
 
+        print("Step 1: Signing key...", flush=True)
         md5 = get_signing_key(sport_type=sport_type)
         if not md5:
             print("  no sfver, skip", flush=True)
             continue
         print(f"  {md5}", flush=True)
 
-        still_failed = []
+        print("Step 2: Live matches...", flush=True)
+        matches = get_live_matches(md5)[:MAX_MATCHES]
+        print(f"  {len(matches)} found", flush=True)
+
+        if not matches:
+            continue
+
+        for m in matches[:5]:
+            print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
+
+        print(f"Step 3: Streams ({MAX_WORKERS} thread, "
+              f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+              flush=True)
+        entries = []
+        completed = 0
+        total = len(matches)
+
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-            futs = {ex.submit(process_match, m, md5): m
-                    for m in pending}
+            futs = {ex.submit(process_match, m, md5): m for m in matches}
             for f in as_completed(futs):
+                completed += 1
                 m = futs[f]
                 try:
                     r = f.result()
                     if r:
-                        all_entries.append(r)
-                        print(f"  [RETRY] {r['name'][:40]} OK",
-                              flush=True)
+                        entries.append(r)
+                        print(f"  [{completed}/{total}] "
+                              f"{r['name'][:40]} OK", flush=True)
                     else:
-                        still_failed.append(m)
-                        print(f"  [RETRY] {m['name'][:40]} FAIL",
-                              flush=True)
+                        print(f"  [{completed}/{total}] "
+                              f"{m['name'][:40]} FAIL", flush=True)
                 except Exception as e:
-                    still_failed.append(m)
-                    print(f"  [RETRY] {m['name'][:40]} ERR: {e}",
-                          flush=True)
-        pending = still_failed
+                    print(f"  [{completed}/{total}] "
+                          f"{m['name'][:40]} ERR: {e}", flush=True)
+
+        all_entries.extend(entries)
 
     elapsed = time.time() - t0
     print(f"\n{'='*50}", flush=True)
-    print(f"Total: {len(all_entries)} OK, "
-          f"{len(pending)} dropped, {elapsed:.1f}s", flush=True)
+    print(f"Total: {len(all_entries)} streams in {elapsed:.1f}s",
+          flush=True)
 
     m3u = build_m3u(all_entries)
     open("playlist.m3u", "w").write(m3u)
