@@ -396,26 +396,53 @@ def try_json_or_protobuf(content):
 # ==================== API ====================
 
 def get_signing_key(match_id=None, sport_type=None):
-    """FIX: per-match key via /api/common/bs/match"""
+    """
+    Per-match: coba /api/common/bs/match dulu, fallback /api/common/bs?code=102...
+    Live list: /api/common/bs?code=100
+    """
     if match_id:
+        # Rute 1: /api/common/bs/match
         url = (f"{DATA_URL}/api/common/bs/match"
                f"?matchId={match_id}&sportType={sport_type}")
+        resp = safe_get(url)
+        if resp:
+            content = decode_api_response(resp)
+            m = re.search(rb'[a-g][a-f0-9]{32}', content)
+            if m:
+                return m.group().decode()
+            m = re.search(rb'[a-f0-9]{32}', content)
+            if m:
+                return m.group().decode()
+
+        # Rute 2 (fallback): /api/common/bs?code=102...
+        url = (f"{DATA_URL}/api/common/bs"
+               f"?code=102&code=103&code=104&code=105"
+               f"&matchId={match_id}&sportType={sport_type}&stream=true")
+        resp = safe_get(url)
+        if resp:
+            content = decode_api_response(resp)
+            m = re.search(rb'[a-g][a-f0-9]{32}', content)
+            if m:
+                return m.group().decode()
+            m = re.search(rb'[a-f0-9]{32}', content)
+            if m:
+                return m.group().decode()
+        return None
     else:
+        # Live list
         url = (f"{DATA_URL}/api/common/bs"
                f"?code=100&sportType={sport_type or 0}&stream=true")
-
-    resp = safe_get(url)
-    if resp is None:
+        resp = safe_get(url)
+        if resp is None:
+            return None
+        content = decode_api_response(resp)
+        m = re.search(rb'[a-g][a-f0-9]{32}', content)
+        if m:
+            return m.group().decode()
+        m = re.search(rb'[a-f0-9]{32}', content)
+        if m:
+            return m.group().decode()
         return None
-
-    content = decode_api_response(resp)
-    m = re.search(rb'[a-g][a-f0-9]{32}', content)
-    if m:
-        return m.group().decode()
-    m = re.search(rb'[a-f0-9]{32}', content)
-    if m:
-        return m.group().decode()
-    return None
 
 
 def get_live_matches(md5):
@@ -454,7 +481,7 @@ def process_match(match, fallback_md5):
     sport_type = match["sport_type"]
     timestamp = match.get("timestamp")
 
-    # Get per-match signing key
+    # Get per-match signing key (coba bs/match, fallback bs?code=102)
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
@@ -588,8 +615,8 @@ def build_m3u(entries):
         lines.append(
             f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}" group-title="{group}",{full_title}'
         )
-        lines.append(f'#EXTVLCOPT:http-origin={cdn}')
-        lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
+        lines.append(f'#EXTVLCOPT:http-origin=https://morgan01cf.8l3duspoken587uclock.cfd')
+        lines.append(f'#EXTVLCOPT:http-referrer=https://morgan01cf.8l3duspoken587uclock.cfd/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36'
@@ -653,13 +680,13 @@ def main():
                 if result:
                     entries.append(result)
                     t = format_time_wib(result.get("timestamp"))
-                    print(f"  [{completed}/{total}] {result['name']} {t} → OK",
+                    print(f"  [{completed}/{total}] {result['name']} {t} \u2192 OK",
                           flush=True)
                 else:
-                    print(f"  [{completed}/{total}] {match['name']} → FAIL",
+                    print(f"  [{completed}/{total}] {match['name']} \u2192 FAIL",
                           flush=True)
             except Exception as ex:
-                print(f"  [{completed}/{total}] {match['name']} → ERROR: {ex}",
+                print(f"  [{completed}/{total}] {match['name']} \u2192 ERROR: {ex}",
                       flush=True)
 
     elapsed = time.time() - t0
