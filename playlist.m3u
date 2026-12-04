@@ -1,51 +1,41 @@
 #EXTM3U
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/202ef46798e93f98e9f189cc0a38ef7cb20.png",group-title="Football - Divisi Primera PAR",tvg-name="Rubio nu vs Cerro Porteno (Divisi Primera PAR)",Rubio nu vs Cerro Porteno [04 Dec 2026 05:00]
-https://yallavoide.yalla-shoot-zhubo.com/sport/202_5743966_1.m3u8?auth_key=1796428254-0-0-019f17a518d4bc25f268bc815898840a
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png" group-title="live yls [vip tes]",Basketball Attenas ASC vs Bigua [04 Dec 2026 05:15] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.m3u8?auth_key=1796428874-0-0-bd4eb04a2a63fb6ac5448ba1480bc8da
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/202ef46798e93f98e9f189cc0a38ef7cb20.png",group-title="Football - Divisi Primera PAR",tvg-name="Rubio nu vs Cerro Porteno (Divisi Primera PAR) [FLV]",Rubio nu vs Cerro Porteno [FLV] [04 Dec 2026 05:00]
-https://yallavoide.yalla-shoot-zhubo.com/sport/202_5743966_1.flv?auth_key=1796428254-0-0-52ab3e8607877c7841c8b4b2d97eb6fe
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png" group-title="live yls [vip tes]",Basketball Attenas ASC vs Bigua [svr2] [04 Dec 2026 05:15] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.flv?auth_key=1796428874-0-0-d211d0f07f566da9c7a1a14440ca7211
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png",group-title="Basketball - Liga Uruguaya",tvg-name="Attenas ASC vs Bigua (Liga Uruguaya)",Attenas ASC vs Bigua [04 Dec 2026 05:15]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.m3u8?auth_key=1796428014-0-0-10b76adc8406b264bf53c157f36d4192
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Amil vs Osasco Basket [04 Dec 2026 05:30] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.m3u8?auth_key=1796428874-0-0-0d88560494695799b4c7b938660553a0
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2013527833765486b6f3eddb5f29a82d1a6.png",group-title="Basketball - Liga Uruguaya",tvg-name="Attenas ASC vs Bigua (Liga Uruguaya) [FLV]",Attenas ASC vs Bigua [FLV] [04 Dec 2026 05:15]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6100005_1.flv?auth_key=1796428014-0-0-9439b4c6382dc95f4eaaf2fdc0348e63
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Amil vs Osasco Basket [svr2] [04 Dec 2026 05:30] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.flv?auth_key=1796428874-0-0-3f1f274e1107bd6ce5728b639050b01c
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png",group-title="Basketball - Brasil NBB",tvg-name="Amil vs Osasco Basket (Brasil NBB)",Amil vs Osasco Basket [04 Dec 2026 05:30]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.m3u8?auth_key=1796428014-0-0-16d023270457fd5c1f27765d4e5f0d4a
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Pitagoras Minas vs Cruzeiro [04 Dec 2026 05:30] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.m3u8?auth_key=1796428874-0-0-cf985e3801b9f651528af4fdaabb9dbe
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png",group-title="Basketball - Brasil NBB",tvg-name="Amil vs Osasco Basket (Brasil NBB) [FLV]",Amil vs Osasco Basket [FLV] [04 Dec 2026 05:30]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5783874_1.flv?auth_key=1796428014-0-0-2bbe0f4d4b464fc4ffa53c0d195bfc78
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png" group-title="live yls [vip tes]",Basketball Pitagoras Minas vs Cruzeiro [svr2] [04 Dec 2026 05:30] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.flv?auth_key=1796428874-0-0-94d25b2e0c444b41077d86ac170d2c0f
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png",group-title="Basketball - Brasil NBB",tvg-name="Pitagoras Minas vs Cruzeiro (Brasil NBB)",Pitagoras Minas vs Cruzeiro [04 Dec 2026 05:30]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.m3u8?auth_key=1796428014-0-0-100032ce8dece7b8b0b57de765466051
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png" group-title="live yls [vip tes]",Basketball Indiana vs Western Illinois [04 Dec 2026 06:00] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.m3u8?auth_key=1796428874-0-0-4d4044201e60de243cec7a8f315c5e92
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
 
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/2014b0f2f7f6c850ce6b67b3bb8875fd20a.png",group-title="Basketball - Brasil NBB",tvg-name="Pitagoras Minas vs Cruzeiro (Brasil NBB) [FLV]",Pitagoras Minas vs Cruzeiro [FLV] [04 Dec 2026 05:30]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_6127925_1.flv?auth_key=1796428014-0-0-5ec3f228a54027654469fb2a6657aa44
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
-
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png",group-title="Basketball - Asosiasi Atletik Kolese Nasional",tvg-name="Indiana vs Western Illinois (Asosiasi Atletik Kolese Nasional)",Indiana vs Western Illinois [04 Dec 2026 06:00]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.m3u8?auth_key=1796428014-0-0-07b91697ec27f68067525e2193777714
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
-
-#EXTINF:-1,tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png",group-title="Basketball - Asosiasi Atletik Kolese Nasional",tvg-name="Indiana vs Western Illinois (Asosiasi Atletik Kolese Nasional) [FLV]",Indiana vs Western Illinois [FLV] [04 Dec 2026 06:00]
-https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.flv?auth_key=1796428014-0-0-4f54e288f9ef72ab60ee4502de3a00ed
+#EXTINF:-1 tvg-logo="https://oss.yalla-shoot-admin.com/league/201bc2a89bfc1615c1f592323b3895b0ce9.png" group-title="live yls [vip tes]",Basketball Indiana vs Western Illinois [svr2] [04 Dec 2026 06:00] [vip tes]
+https://yallavoide.yalla-shoot-zhubo.com/sport/201_5962888_1.flv?auth_key=1796428874-0-0-e2f2174026bfc1e945bf159281a2fc7c
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://yallavoide.yalla-shoot-zhubo.com/
