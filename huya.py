@@ -1,6 +1,7 @@
+
 #!/usr/bin/env python3
 """
-Scrape yalla-shoot.xin → playlist.m3u
+Scrape yalla-shoot.xin → a/yls.gif
 pip install curl_cffi
 """
 
@@ -157,11 +158,10 @@ def build_m3u(entries: list) -> str:
     for e in entries:
         dom = stream_domain(e["url"])
         extinf = (
-            f'#EXTINF:-1,'
-            f'tvg-logo="{e["logo"]}",'
-            f'group-title="{e["group"]}",'
-            f'tvg-name="{e["name"]}",'
-            f'{e["title"]} [{e["time_wib"]}]'
+            f'#EXTINF:-1 '
+            f'tvg-logo="{e["logo"]}" '
+            f'group-title="live yls [vip tes]",'
+            f'{e["group"]} {e["title"]} [{e["time_wib"]}] [vip tes]'
         )
         lines.append(extinf)
         lines.append(e["url"])
@@ -234,7 +234,7 @@ def main():
             logo = (detail.get("leagueLogo", "")
                     or detail.get("homeLogo", ""))
             match_title = f"{home} vs {away}"
-            group = f"{name} - {league}"
+            group = f"{name}"
 
             for lu in live_urls:
                 url_m3u8 = lu.get("liveUrl", "")
@@ -249,8 +249,8 @@ def main():
                 if url_flv:
                     all_matches.append({
                         "ts": start_ts, "time_wib": time_wib,
-                        "name": f"{match_title} ({league}) [FLV]",
-                        "title": f"{match_title} [FLV]",
+                        "name": f"{match_title} ({league}) [svr2]",
+                        "title": f"{match_title} [svr2]",
                         "group": group, "logo": logo, "url": url_flv,
                     })
 
@@ -265,3 +265,10 @@ def main():
 
 if __name__ == "__main__":
     main()   
+
+
+
+
+
+
+
