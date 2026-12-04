@@ -17,7 +17,7 @@ DATA_URLS = [
     "https://apis-data-defra10.tcpwe138stya.ru",
 ]
 
-MAX_MATCHES = 50
+MAX_MATCHES = 100
 TIMEOUT = 20
 SPORT_TYPE = 0
 LANGUAGE = 34
@@ -25,7 +25,7 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 4
+MAX_WORKERS = 5
 
 REQUEST_DELAY = (1.0, 3.0)
 MAX_RETRIES = 3
@@ -617,7 +617,7 @@ def main():
     t0 = time.time()
     all_entries = []
 
-    for sport_type in [0, 1, 2, 3, 4, 5]:
+    for sport_type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
