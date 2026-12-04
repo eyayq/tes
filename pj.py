@@ -26,7 +26,7 @@ COUNTRY = "ID"
 DIGIT = "trd"
 MAX_WORKERS = 10
 
-REQUEST_DELAY = (5.0, 5.0)
+REQUEST_DELAY = (10.0, 13.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
@@ -625,117 +625,109 @@ def main():
     all_entries = []
     pending = []
 
-    for sport_type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    # --- sportType=0: fetch semua match ---
+    SPORT_TYPE = 0
+    print(f"\n{'='*50}", flush=True)
+    print(f"=== sportType=0 (FETCH) ===", flush=True)
+    print(f"{'='*50}", flush=True)
+
+    print("Step 1: Signing key...", flush=True)
+    md5 = get_signing_key(sport_type=0)
+    if not md5:
+        print("  no sfver", file=sys.stderr)
+        sys.exit(1)
+    print(f"  {md5}", flush=True)
+
+    print("Step 2: Live matches...", flush=True)
+    all_matches = get_live_matches(md5)[:MAX_MATCHES]
+    now_ms = int(time.time() * 1000)
+    matches = [m for m in all_matches
+               if m.get("timestamp")
+               and m["timestamp"] <= now_ms
+               and m["timestamp"] > now_ms - 2 * 3600 * 1000]
+    print(f"  {len(all_matches)} total, {len(matches)} live", flush=True)
+
+    if not matches:
+        open("a/fctv.gif", "w").write("#EXTM3U\n")
+        print("No live matches. Saved empty playlist.")
+        sys.exit(0)
+
+    for m in matches[:5]:
+        print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
+
+    print(f"Step 3: Streams ({MAX_WORKERS} thread, "
+          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+          flush=True)
+    completed = 0
+    total = len(matches)
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+        futs = {ex.submit(process_match, m, md5): m for m in matches}
+        for f in as_completed(futs):
+            completed += 1
+            m = futs[f]
+            try:
+                r = f.result()
+                if r:
+                    all_entries.append(r)
+                    print(f"  [{completed}/{total}] "
+                          f"{r['name'][:40]} OK", flush=True)
+                else:
+                    pending.append(m)
+                    print(f"  [{completed}/{total}] "
+                          f"{m['name'][:40]} FAIL", flush=True)
+            except Exception as e:
+                pending.append(m)
+                print(f"  [{completed}/{total}] "
+                      f"{m['name'][:40]} ERR: {e}", flush=True)
+
+    print(f"\n  OK: {len(all_entries)}, Pending: {len(pending)}",
+          flush=True)
+
+    # --- sportType 1-19: HANYA retry pending ---
+    for sport_type in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
                        11, 12, 13, 14, 15, 16, 17, 18, 19]:
+        if not pending:
+            break
+
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
-        print(f"=== sportType={sport_type} ===", flush=True)
+        print(f"=== sportType={sport_type} "
+              f"(RETRY {len(pending)}) ===", flush=True)
         print(f"{'='*50}", flush=True)
 
-        print("Step 1: Signing key...", flush=True)
         md5 = get_signing_key(sport_type=sport_type)
         if not md5:
             print("  no sfver, skip", flush=True)
             continue
         print(f"  {md5}", flush=True)
 
-        # --- Retry pending dari sport_type sebelumnya ---
-        if pending:
-            print(f"  [RETRY] {len(pending)} match...", flush=True)
-            still_failed = []
-            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-                futs = {ex.submit(process_match, m, md5): m
-                        for m in pending}
-                for f in as_completed(futs):
-                    m = futs[f]
-                    try:
-                        r = f.result()
-                        if r:
-                            all_entries.append(r)
-                            print(f"  [RETRY] {r['name'][:40]} OK",
-                                  flush=True)
-                        else:
-                            still_failed.append(m)
-                            print(f"  [RETRY] {m['name'][:40]} FAIL",
-                                  flush=True)
-                    except Exception as e:
+        still_failed = []
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+            futs = {ex.submit(process_match, m, md5): m
+                    for m in pending}
+            for f in as_completed(futs):
+                m = futs[f]
+                try:
+                    r = f.result()
+                    if r:
+                        all_entries.append(r)
+                        print(f"  [RETRY] {r['name'][:40]} OK",
+                              flush=True)
+                    else:
                         still_failed.append(m)
-                        print(f"  [RETRY] {m['name'][:40]} ERR: {e}",
+                        print(f"  [RETRY] {m['name'][:40]} FAIL",
                               flush=True)
-            pending = still_failed
-
-        # --- Fetch matches baru ---
-        print("Step 2: Live matches...", flush=True)
-        matches = get_live_matches(md5)[:MAX_MATCHES]
-        print(f"  {len(matches)} found", flush=True)
-
-        if not matches and not pending:
-            continue
-
-        for m in matches[:5]:
-            print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
-
-        if matches:
-            print(f"Step 3: Streams ({MAX_WORKERS} thread, "
-                  f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
-                  flush=True)
-            entries = []
-            completed = 0
-            total = len(matches)
-
-            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-                futs = {ex.submit(process_match, m, md5): m
-                        for m in matches}
-                for f in as_completed(futs):
-                    completed += 1
-                    m = futs[f]
-                    try:
-                        r = f.result()
-                        if r:
-                            entries.append(r)
-                            print(f"  [{completed}/{total}] "
-                                  f"{r['name'][:40]} OK", flush=True)
-                        else:
-                            pending.append(m)
-                            print(f"  [{completed}/{total}] "
-                                  f"{m['name'][:40]} FAIL", flush=True)
-                    except Exception as e:
-                        pending.append(m)
-                        print(f"  [{completed}/{total}] "
-                              f"{m['name'][:40]} ERR: {e}", flush=True)
-
-            all_entries.extend(entries)
-
-    # --- Final retry: sisa pending coba sportType=0 ---
-    if pending:
-        print(f"\n{'='*50}", flush=True)
-        print(f"[FINAL] {len(pending)} match, sportType=0", flush=True)
-        print(f"{'='*50}", flush=True)
-        SPORT_TYPE = 0
-        md5 = get_signing_key(sport_type=0)
-        if md5:
-            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-                futs = {ex.submit(process_match, m, md5): m
-                        for m in pending}
-                for f in as_completed(futs):
-                    m = futs[f]
-                    try:
-                        r = f.result()
-                        if r:
-                            all_entries.append(r)
-                            print(f"  [FINAL] {r['name'][:40]} OK",
-                                  flush=True)
-                        else:
-                            print(f"  [FINAL] {m['name'][:40]} FAIL",
-                                  flush=True)
-                    except Exception as e:
-                        print(f"  [FINAL] {m['name'][:40]} ERR: {e}",
-                              flush=True)
+                except Exception as e:
+                    still_failed.append(m)
+                    print(f"  [RETRY] {m['name'][:40]} ERR: {e}",
+                          flush=True)
+        pending = still_failed
 
     elapsed = time.time() - t0
     print(f"\n{'='*50}", flush=True)
-    print(f"Total: {len(all_entries)} streams in {elapsed:.1f}s",
-          flush=True)
+    print(f"Total: {len(all_entries)} OK, "
+          f"{len(pending)} dropped, {elapsed:.1f}s", flush=True)
 
     m3u = build_m3u(all_entries)
     open("a/fctv.gif", "w").write(m3u)
