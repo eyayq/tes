@@ -33,20 +33,25 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 2
+MAX_WORKERS = 5
 
-REQUEST_DELAY = (2.0, 4.0)
-MAX_RETRIES = 5
-RETRY_BACKOFF = 10
+REQUEST_DELAY = (0.1)
+MAX_RETRIES = 1
+RETRY_BACKOFF = 1
+
+USE_PROXY = True
+PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
 
 HEADERS = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/120.0.0.0 Safari/537.36",
     "accept": "application/json, text/plain, */*",
     "accept-language": "id-ID,id;q=0.6,en-US;q=0.9",
     "origin": "https://www.rbtvplus.ws",
     "referer": "https://www.rbtvplus.ws/",
-    "sec-ch-ua": '"Not_A Brand";v="8", "Chromium";v="120", "Google Chrome";v="120"',
+    "sec-ch-ua": '"Not_A Brand";v="8", "Chromium";v="120", '
+                 '"Google Chrome";v="120"',
     "sec-ch-ua-mobile": "?0",
     "sec-ch-ua-platform": '"Windows"',
     "sec-fetch-dest": "empty",
@@ -72,6 +77,8 @@ SPORT_NAMES = {
 
 session = requests.Session(impersonate="chrome")
 session.headers.update(HEADERS)
+if USE_PROXY:
+    session.proxies = {"http": PROXY, "https": PROXY}
 
 
 # ==================== RATE-LIMITED REQUEST ====================
@@ -90,10 +97,9 @@ def safe_get(url, label=""):
             print(f"    [NET] {label}: EXC {e}", flush=True)
             return None
 
-        # LOG STATUS CODE
         if resp.status_code != 200:
             print(f"    [NET] {label}: HTTP {resp.status_code} "
-                  f"(attempt {attempt+1}/{MAX_RETRIES})", flush=True)
+                  f"(att {attempt+1}/{MAX_RETRIES})", flush=True)
 
         if resp.status_code == 429:
             time.sleep(RETRY_BACKOFF * (attempt + 1))
@@ -102,7 +108,6 @@ def safe_get(url, label=""):
             time.sleep(RETRY_BACKOFF * (attempt + 1) * 2)
             continue
         if resp.status_code == 403:
-            # CF challenge - wait longer
             time.sleep(RETRY_BACKOFF * 3 * (attempt + 1))
             continue
         if resp.status_code != 200:
@@ -411,6 +416,7 @@ def get_signing_key(match_id=None, sport_type=None):
                 return m.group().decode()
         return None
     else:
+        # Live list
         url = (f"{DATA_URL}/api/common/bs"
                f"?code=100&sportType={sport_type or 0}&stream=true")
         resp = safe_get(url, label="bs?code=100")
@@ -445,10 +451,12 @@ def get_live_matches(md5):
             if isinstance(m, dict):
                 matches.append({
                     "name": m.get("name") or m.get("matchName")
-                            or m.get("homeTeam", "?") + " vs " + m.get("awayTeam", "?"),
+                            or m.get("homeTeam", "?") + " vs "
+                            + m.get("awayTeam", "?"),
                     "id": m.get("id") or m.get("matchId") or m.get("match_id"),
                     "sport_type": m.get("sportType") or m.get("sport_type") or 0,
-                    "timestamp": m.get("timestamp") or m.get("startTime") or m.get("kickOffTime"),
+                    "timestamp": m.get("timestamp") or m.get("startTime")
+                                 or m.get("kickOffTime"),
                 })
         return matches
     return extract_matches_from_protobuf(content)
@@ -461,7 +469,7 @@ def process_match(match, fallback_md5):
     timestamp = match.get("timestamp")
     short = name[:40]
 
-    # === STEP A ===
+    # === STEP A: signing key ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
@@ -469,30 +477,30 @@ def process_match(match, fallback_md5):
         print(f"  [A] {short}: no key", flush=True)
         return None
 
-    # === STEP B ===
+    # === STEP B: match detail ===
     url = (f"{DATA_URL}/sfver{detail_md5}/api/match/detail"
            f"?matchId={match_id}&sportType={sport_type}"
            f"&language={LANGUAGE}&stream=true")
     resp = safe_get(url, label=f"detail id={match_id}")
     if resp is None:
-        # Fallback: coba pakai fallback_md5 (key live list)
         if detail_md5 != fallback_md5:
             url2 = (f"{DATA_URL}/sfver{fallback_md5}/api/match/detail"
                     f"?matchId={match_id}&sportType={sport_type}"
                     f"&language={LANGUAGE}&stream=true")
-            resp = safe_get(url2, label=f"detail(id={match_id}) fallback_key")
+            resp = safe_get(url2, label=f"detail id={match_id} fb_key")
         if resp is None:
-            print(f"  [B] {short}: FAIL (all keys tried)", flush=True)
+            print(f"  [B] {short}: FAIL", flush=True)
             return None
 
     content = decode_api_response(resp)
     fmt, data = try_json_or_protobuf(content)
 
-    # === STEP C ===
+    # === STEP C: extract stream_id ===
     stream_id = None
     logo_url = None
     if fmt == "protobuf" and isinstance(data, bytes):
-        stream_id, logo_url = extract_stream_id_and_logos(data, match_id=match_id)
+        stream_id, logo_url = extract_stream_id_and_logos(
+            data, match_id=match_id)
     elif fmt == "json" and isinstance(data, dict):
         def _find(d, keys, depth=0):
             if depth > 5:
@@ -515,10 +523,11 @@ def process_match(match, fallback_md5):
         logo_url = _find(data, ["logo", "logoUrl", "teamLogo", "homeLogo"])
 
     if not stream_id:
-        print(f"  [C] {short}: no stream_id (len={len(content)})", flush=True)
+        print(f"  [C] {short}: no stream_id (len={len(content)})",
+              flush=True)
         return None
 
-    # === STEP D ===
+    # === STEP D: stream detail ===
     s_url = (f"{DATA_URL}/api/stream/detail"
              f"?streamId={stream_id}&siteType={SITE_TYPE}"
              f"&continent={CONTINENT}&country={COUNTRY}"
@@ -534,7 +543,7 @@ def process_match(match, fallback_md5):
         print(f"  [D] {short}: no rb-session", flush=True)
         return None
 
-    # === STEP E ===
+    # === STEP E: extract obfuscated URL ===
     s_fmt, s_data = try_json_or_protobuf(s_content)
     obfuscated = None
     if isinstance(s_data, bytes):
@@ -549,11 +558,11 @@ def process_match(match, fallback_md5):
             obfuscated = extract_obfuscated_url(s_data)
 
     if not obfuscated:
-        print(f"  [E] {short}: no obf URL (fmt={s_fmt} len={len(s_content)})",
-              flush=True)
+        print(f"  [E] {short}: no obf (fmt={s_fmt} "
+              f"len={len(s_content)})", flush=True)
         return None
 
-    # === STEP F ===
+    # === STEP F: build tokenized URL ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         print(f"  [F] {short}: build_url=None", flush=True)
@@ -596,12 +605,16 @@ def build_m3u(entries):
         tid = re.sub(r'[^a-zA-Z0-9_]', '_', e["name"])
         cdn = e.get("cdn_domain", "")
         logo = e.get("logo", "")
-        lines.append(f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" group-title="{g}",{title}')
+        lines.append(
+            f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" '
+            f'group-title="{g}",{title}'
+        )
         lines.append(f'#EXTVLCOPT:http-origin={cdn}')
         lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
-            'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36'
+            'AppleWebKit/537.36 (KHTML, like Gecko) '
+            'Chrome/158.0.0.0 Mobile Safari/537.36'
         )
         lines.append(e["url"])
     return "\n".join(lines) + "\n"
@@ -634,7 +647,8 @@ def main():
         print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
     print(f"Step 3: Streams ({MAX_WORKERS} threads, "
-          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...", flush=True)
+          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+          flush=True)
     entries = []
     completed = 0
     total = len(matches)
@@ -648,17 +662,18 @@ def main():
                 r = f.result()
                 if r:
                     entries.append(r)
-                    print(f"  [{completed}/{total}] {r['name'][:40]} OK",
-                          flush=True)
+                    print(f"  [{completed}/{total}] "
+                          f"{r['name'][:40]} OK", flush=True)
                 else:
-                    print(f"  [{completed}/{total}] {m['name'][:40]} FAIL",
-                          flush=True)
+                    print(f"  [{completed}/{total}] "
+                          f"{m['name'][:40]} FAIL", flush=True)
             except Exception as e:
-                print(f"  [{completed}/{total}] {m['name'][:40]} ERR: {e}",
-                      flush=True)
+                print(f"  [{completed}/{total}] "
+                      f"{m['name'][:40]} ERR: {e}", flush=True)
 
     elapsed = time.time() - t0
-    print(f"\n{len(entries)}/{total} streams in {elapsed:.1f}s", flush=True)
+    print(f"\n{len(entries)}/{total} streams in {elapsed:.1f}s",
+          flush=True)
 
     m3u = build_m3u(entries)
     open("playlist.m3u", "w").write(m3u)
