@@ -111,7 +111,6 @@ def safe_get(url, label=""):
 
 
 def safe_get_multi(path, label=""):
-    """Coba semua DATA_URLS sampai dapat 200."""
     for base in DATA_URLS:
         url = f"{base}{path}"
         short_host = base.split("//")[1].split(".")[0]
@@ -365,7 +364,6 @@ def try_json_or_protobuf(content):
 
 
 def extract_sfver_from_response(resp):
-    """Extract sfver key from API response."""
     content = decode_api_response(resp)
     m = re.search(rb'[a-g][a-f0-9]{32}', content)
     if m:
@@ -379,11 +377,7 @@ def extract_sfver_from_response(resp):
 # ==================== API ====================
 
 def get_signing_key(match_id=None, sport_type=None):
-    """
-    Coba semua rute (lama + baru) di semua endpoint.
-    """
     if match_id:
-        # Rute 1: /api/common/bs/match
         resp = safe_get_multi(
             f"/api/common/bs/match?matchId={match_id}"
             f"&sportType={sport_type}",
@@ -393,7 +387,6 @@ def get_signing_key(match_id=None, sport_type=None):
             if key:
                 return key
 
-        # Rute 2: /api/common/bs?code=102...
         resp = safe_get_multi(
             f"/api/common/bs?code=102&code=103&code=104&code=105"
             f"&matchId={match_id}&sportType={sport_type}&stream=true",
@@ -403,7 +396,6 @@ def get_signing_key(match_id=None, sport_type=None):
             if key:
                 return key
 
-        # Rute 3 (baru): /api/common/bs/home?sportType=X&stream=true
         resp = safe_get_multi(
             f"/api/common/bs/home?sportType={sport_type}&stream=true",
             label=f"bs/home stream=true id={match_id}")
@@ -414,7 +406,6 @@ def get_signing_key(match_id=None, sport_type=None):
 
         return None
     else:
-        # Rute 1: /api/common/bs?code=100
         resp = safe_get_multi(
             f"/api/common/bs?code=100"
             f"&sportType={sport_type or 0}&stream=true",
@@ -424,7 +415,6 @@ def get_signing_key(match_id=None, sport_type=None):
             if key:
                 return key
 
-        # Rute 2 (baru): /api/common/bs/home?sportType=0
         resp = safe_get_multi(
             f"/api/common/bs/home?sportType={sport_type or 0}",
             label="bs/home")
@@ -473,7 +463,6 @@ def process_match(match, fallback_md5):
     timestamp = match.get("timestamp")
     short = name[:40]
 
-    # === STEP A: sfver per-match ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
@@ -481,15 +470,14 @@ def process_match(match, fallback_md5):
         print(f"  [A] {short}: no sfver", flush=True)
         return None
 
-    # === STEP B: match detail ===
     path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
-            f"?matchId={match_id}&sportType=1"
+            f"?matchId={match_id}&sportType={sport_type}"
             f"&language={LANGUAGE}&stream=true")
     resp = safe_get_multi(path, label=f"detail id={match_id}")
     if resp is None:
         if detail_md5 != fallback_md5:
             path2 = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
-                     f"?matchId={match_id}&sportType=1"
+                     f"?matchId={match_id}&sportType={sport_type}"
                      f"&language={LANGUAGE}&stream=true")
             resp = safe_get_multi(path2, label=f"detail id={match_id} fb")
         if resp is None:
@@ -499,7 +487,6 @@ def process_match(match, fallback_md5):
     content = decode_api_response(resp)
     fmt, data = try_json_or_protobuf(content)
 
-    # === STEP C: extract stream_id ===
     stream_id = None
     logo_url = None
     if fmt == "protobuf" and isinstance(data, bytes):
@@ -531,7 +518,6 @@ def process_match(match, fallback_md5):
               flush=True)
         return None
 
-    # === STEP D: stream detail ===
     s_path = (f"/api/stream/detail?streamId={stream_id}"
               f"&siteType={SITE_TYPE}&continent={CONTINENT}"
               f"&country={COUNTRY}&digit={DIGIT}"
@@ -547,7 +533,6 @@ def process_match(match, fallback_md5):
         print(f"  [D] {short}: no rb-session", flush=True)
         return None
 
-    # === STEP E: extract obfuscated URL ===
     s_fmt, s_data = try_json_or_protobuf(s_content)
     obfuscated = None
     if isinstance(s_data, bytes):
@@ -566,7 +551,6 @@ def process_match(match, fallback_md5):
               f"len={len(s_content)})", flush=True)
         return None
 
-    # === STEP F: build URL (hardcoded token) ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         print(f"  [F] {short}: build_url=None", flush=True)
@@ -613,8 +597,10 @@ def build_m3u(entries):
             f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" '
             f'group-title="{g}",{title}'
         )
-        lines.append(f'#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
-        lines.append(f'#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
+        lines.append(
+            f'#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
+        lines.append(
+            f'#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) '
@@ -627,56 +613,66 @@ def build_m3u(entries):
 # ==================== MAIN ====================
 
 def main():
+    global SPORT_TYPE
     t0 = time.time()
+    all_entries = []
 
-    print("Step 1: Signing key...", flush=True)
-    md5 = get_signing_key(sport_type=SPORT_TYPE)
-    if not md5:
-        print("ERROR: no sfver", file=sys.stderr)
-        sys.exit(1)
-    print(f"  {md5}", flush=True)
+    for sport_type in [0, 1, 2, 3, 4, 5]:
+        SPORT_TYPE = sport_type
+        print(f"\n{'='*50}", flush=True)
+        print(f"=== sportType={sport_type} ===", flush=True)
+        print(f"{'='*50}", flush=True)
 
-    print("Step 2: Live matches...", flush=True)
-    matches = get_live_matches(md5)[:MAX_MATCHES]
-    print(f"  {len(matches)} found", flush=True)
+        print("Step 1: Signing key...", flush=True)
+        md5 = get_signing_key(sport_type=sport_type)
+        if not md5:
+            print("  no sfver, skip", flush=True)
+            continue
+        print(f"  {md5}", flush=True)
 
-    if not matches:
-        open("playlist.m3u", "w").write("#EXTM3U\n")
-        sys.exit(0)
+        print("Step 2: Live matches...", flush=True)
+        matches = get_live_matches(md5)[:MAX_MATCHES]
+        print(f"  {len(matches)} found", flush=True)
 
-    for m in matches[:5]:
-        print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
+        if not matches:
+            continue
 
-    print(f"Step 3: Streams ({MAX_WORKERS} thread, "
-          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
-          flush=True)
-    entries = []
-    completed = 0
-    total = len(matches)
+        for m in matches[:5]:
+            print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futs = {ex.submit(process_match, m, md5): m for m in matches}
-        for f in as_completed(futs):
-            completed += 1
-            m = futs[f]
-            try:
-                r = f.result()
-                if r:
-                    entries.append(r)
+        print(f"Step 3: Streams ({MAX_WORKERS} thread, "
+              f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+              flush=True)
+        entries = []
+        completed = 0
+        total = len(matches)
+
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+            futs = {ex.submit(process_match, m, md5): m for m in matches}
+            for f in as_completed(futs):
+                completed += 1
+                m = futs[f]
+                try:
+                    r = f.result()
+                    if r:
+                        entries.append(r)
+                        print(f"  [{completed}/{total}] "
+                              f"{r['name'][:40]} OK", flush=True)
+                    else:
+                        print(f"  [{completed}/{total}] "
+                              f"{m['name'][:40]} FAIL", flush=True)
+                except Exception as e:
                     print(f"  [{completed}/{total}] "
-                          f"{r['name'][:40]} OK", flush=True)
-                else:
-                    print(f"  [{completed}/{total}] "
-                          f"{m['name'][:40]} FAIL", flush=True)
-            except Exception as e:
-                print(f"  [{completed}/{total}] "
-                      f"{m['name'][:40]} ERR: {e}", flush=True)
+                          f"{m['name'][:40]} ERR: {e}", flush=True)
+
+        all_entries.extend(entries)
 
     elapsed = time.time() - t0
-    print(f"\n{len(entries)}/{total} streams in {elapsed:.1f}s",
+    print(f"\n{'='*50}", flush=True)
+    print(f"Total: {len(all_entries)} streams in {elapsed:.1f}s",
           flush=True)
 
-    m3u = build_m3u(entries)
+    m3u = build_m3u(all_entries)
     open("playlist.m3u", "w").write(m3u)
     print(m3u[:2000], flush=True)
     print(f"Saved: playlist.m3u", flush=True)
