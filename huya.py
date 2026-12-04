@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 Scraper M3U Yalla Shoot — yalla5.space
+Scrape SEMUA match (termasuk finished)
 curl_cffi + Playwright (1 thread) + ThreadPool
-Hanya output m3u8/flv/mpd
 """
 
 import re
+import sys
 import time
 import threading
 import queue
@@ -20,12 +21,15 @@ UA = ("Mozilla/5.0 (Linux; Android 10; K) "
       "AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/158.0.0.0 Mobile Safari/537.36")
 BASE_URL = "https://yalla5.space"
-MATCHES_URL = f"{BASE_URL}/matches-today/"
+MATCHES_URLS = [
+    f"{BASE_URL}/matches-today/",
+    f"{BASE_URL}/matches-tomorrow/",
+]
 OUTPUT = "playlist.m3u"
 DELAY = 1.0
 MAX_WORKERS = 4
+LOOP_SECONDS = 0
 
-# Cairo = UTC+2, WIB = UTC+7
 CAIRO_TZ = timezone(timedelta(hours=2))
 WIB_TZ = timezone(timedelta(hours=7))
 
@@ -48,7 +52,7 @@ session.headers.update({
 })
 
 # ═══════════════════════════════════════════════════════════
-# PLAYWRIGHT — 1 THREAD DEDICATED VIA QUEUE
+# PLAYWRIGHT — 1 THREAD VIA QUEUE
 # ═══════════════════════════════════════════════════════════
 _pw_queue = queue.Queue()
 _pw_ready = threading.Event()
@@ -114,7 +118,7 @@ def fetch(url: str, referer: str = None) -> str:
         return fetch_playwright(url, referer)
 
 
-# ─── Parse waktu (24h Cairo → WIB) ───────────────────────
+# ─── Parse waktu ──────────────────────────────────────────
 def parse_waktu(time_str: str) -> datetime:
     time_str = time_str.strip()
     try:
@@ -128,8 +132,8 @@ def parse_waktu(time_str: str) -> datetime:
 
 
 # ─── Scrape match ─────────────────────────────────────────
-def scrape_matches() -> list[dict]:
-    html = fetch(MATCHES_URL, referer=BASE_URL + "/")
+def scrape_halaman(url: str) -> list[dict]:
+    html = fetch(url, referer=BASE_URL + "/")
     soup = BeautifulSoup(html, "html.parser")
     matches = []
 
@@ -152,7 +156,15 @@ def scrape_matches() -> list[dict]:
                 status = cls
                 break
 
-        # Tournament dari MT_Info
+        # Skor
+        skor = ""
+        result_el = card.select_one("span.MT_Result")
+        if result_el:
+            goals = result_el.select("span.RS-goals")
+            if len(goals) == 2:
+                skor = f"{goals[0].get_text(strip=True)}-{goals[1].get_text(strip=True)}"
+
+        # Tournament
         liga = "Lainnya"
         info_div = card.select_one("div.MT_Info")
         if info_div:
@@ -167,7 +179,6 @@ def scrape_matches() -> list[dict]:
         # Player link
         link_el = card.select_one("a[href]")
         player_url = link_el["href"] if link_el else ""
-        has_stream = bool(player_url) and player_url != "/"
 
         matches.append({
             "tim1": teams[0].get_text(strip=True),
@@ -176,10 +187,29 @@ def scrape_matches() -> list[dict]:
             "dt": parse_waktu(time_str),
             "liga": liga,
             "status": status,
+            "skor": skor,
             "player_url": player_url,
-            "has_stream": has_stream,
         })
     return matches
+
+
+def scrape_matches() -> list[dict]:
+    all_matches = []
+    seen_keys = set()
+
+    for url in MATCHES_URLS:
+        print(f"   Fetch: {url}")
+        try:
+            page_matches = scrape_halaman(url)
+            for m in page_matches:
+                key = f"{m['tim1']}_{m['tim2']}"
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    all_matches.append(m)
+        except Exception as e:
+            print(f"   [ERROR] {url}: {e}")
+
+    return all_matches
 
 
 # ─── Ekstrak stream dari HTML ─────────────────────────────
@@ -207,12 +237,11 @@ def ekstrak_stream(html: str, referrer: str,
             pass
 
 
-# ─── Ekstrak stream dari 1 match ──────────────────────────
+# ─── Ekstrak stream ───────────────────────────────────────
 def extract_streams(player_url: str) -> list[dict]:
     streams = []
     seen = set()
 
-    # Step 1: Fetch web player
     try:
         html = fetch(player_url, referer=BASE_URL + "/")
     except Exception as e:
@@ -221,7 +250,6 @@ def extract_streams(player_url: str) -> list[dict]:
 
     soup = BeautifulSoup(html, "html.parser")
 
-    # Step 2: Kumpulkan player URLs
     player_urls = []
     for iframe in soup.select("iframe[src]"):
         src = iframe.get("src", "")
@@ -232,7 +260,6 @@ def extract_streams(player_url: str) -> list[dict]:
         if href.startswith("http") and href not in player_urls:
             player_urls.append(href)
 
-    # Fallback: Playwright
     if not player_urls:
         print(f"    [PW] Tidak ada iframe, coba Playwright")
         try:
@@ -250,12 +277,10 @@ def extract_streams(player_url: str) -> list[dict]:
             print(f"    [PW GAGAL] {e}")
 
     if not player_urls:
-        print(f"    [SKIP] Tidak ada player URL")
         return streams
 
     print(f"    Players: {len(player_urls)}")
 
-    # Step 3: Fetch tiap player, ekstrak stream
     for p_url in player_urls:
         try:
             p_html = fetch(p_url, referer=player_url)
@@ -270,7 +295,6 @@ def extract_streams(player_url: str) -> list[dict]:
         print(f"    → {p_url} ({len(p_html)} bytes)")
         ekstrak_stream(p_html, referrer, seen, streams)
 
-        # ?serv=1..8
         base = p_url.split("?")[0]
         for serv in range(1, 9):
             serv_url = f"{base}?serv={serv}"
@@ -285,23 +309,39 @@ def extract_streams(player_url: str) -> list[dict]:
     return streams
 
 
-# ─── Proses 1 match (thread) ──────────────────────────────
+# ─── Proses 1 match ───────────────────────────────────────
 def proses_match(match: dict) -> list[dict]:
     nama = f"{match['tim1']} vs {match['tim2']}"
     dt = match["dt"]
     label = dt.strftime("%H:%M %d/%m")
-    judul = f"{nama} ({label} WIB)"
+    skor = f" [{match['skor']}]" if match["skor"] else ""
+    judul = f"{nama} ({label} WIB){skor}"
 
-    if not match["has_stream"]:
-        print(f"  [{nama}] → {match['status']} — SKIP")
-        return []
+    # Jika tidak ada player URL → tetap masuk M3U dengan URL kosong
+    if not match["player_url"] or match["player_url"] == "/":
+        print(f"  [{nama}] → {match['status']} — tanpa player URL")
+        return [{
+            "dt": dt,
+            "nama": judul,
+            "logo": match["logo"],
+            "grup": match["liga"],
+            "url": "",
+            "ref": BASE_URL + "/",
+        }]
 
     print(f"\n  [{nama}] → {match['status']}")
     streams = extract_streams(match["player_url"])
 
     if not streams:
-        print(f"    [KOSONG] Tidak ada m3u8/flv/mpd — SKIP")
-        return []
+        print(f"    [KOSONG] Tanpa stream")
+        return [{
+            "dt": dt,
+            "nama": judul,
+            "logo": match["logo"],
+            "grup": match["liga"],
+            "url": match["player_url"],
+            "ref": match["player_url"],
+        }]
 
     entries = []
     for i, s in enumerate(streams):
@@ -341,7 +381,8 @@ def generate_m3u(matches: list[dict]) -> str:
         )
         lines.append(f'#EXTVLCOPT:http-user-agent={UA}')
         lines.append(f'#EXTVLCOPT:http-referrer={e["ref"]}')
-        lines.append(e["url"])
+        if e["url"]:
+            lines.append(e["url"])
         lines.append("")
 
     return "\n".join(lines)
@@ -349,34 +390,47 @@ def generate_m3u(matches: list[dict]) -> str:
 
 # ─── Main ─────────────────────────────────────────────────
 def main():
-    print("=" * 45)
-    print("  YALLA SHOOT M3U SCRAPER")
-    print(f"  Domain: {BASE_URL}")
-    print("  curl_cffi + Playwright + ThreadPool")
-    print("=" * 45)
+    global LOOP_SECONDS
+    if "--loop" in sys.argv:
+        idx = sys.argv.index("--loop")
+        if idx + 1 < len(sys.argv):
+            LOOP_SECONDS = int(sys.argv[idx + 1])
 
-    print("\n🔍 Scraping match...")
-    matches = scrape_matches()
-    total = len(matches)
-    with_stream = sum(1 for m in matches if m["has_stream"])
-    print(f"   Ditemukan: {total} match")
-    print(f"   Bisa scrape: {with_stream} (live/comming)")
-    print(f"   Skip (finished): {total - with_stream}\n")
+    while True:
+        print("=" * 45)
+        print("  YALLA SHOOT M3U SCRAPER")
+        print(f"  Domain: {BASE_URL}")
+        print(f"  Waktu: {datetime.now(WIB_TZ).strftime('%H:%M WIB')}")
+        print("  Mode: SEMUA match (termasuk finished)")
+        print("=" * 45)
 
-    if with_stream == 0:
-        print("⚠️  Tidak ada match live/comming.")
-        print("   Jalankan ulang saat ada match live.")
-        return
+        print("\n🔍 Scraping match...")
+        matches = scrape_matches()
+        total = len(matches)
+        with_url = sum(1 for m in matches
+                       if m["player_url"] and m["player_url"] != "/")
+        print(f"   Total: {total} | Dengan player: {with_url}")
+        print(f"   Tanpa player: {total - with_url}\n")
 
-    print(f"📡 Ekstrak stream ({MAX_WORKERS} thread)...\n")
-    m3u = generate_m3u(matches)
+        print(f"📡 Proses match ({MAX_WORKERS} thread)...\n")
+        m3u = generate_m3u(matches)
 
-    with open(OUTPUT, "w", encoding="utf-8") as f:
-        f.write(m3u)
+        with open(OUTPUT, "w", encoding="utf-8") as f:
+            f.write(m3u)
 
-    jumlah = m3u.count("#EXTINF")
-    print(f"\n✅ Selesai! → {OUTPUT}")
-    print(f"   Total entry: {jumlah}")
+        jumlah = m3u.count("#EXTINF")
+        print(f"\n✅ Selesai! → {OUTPUT}")
+        print(f"   Total entry: {jumlah}")
+
+        if LOOP_SECONDS == 0:
+            break
+
+        print(f"\n⏳ Loop: {LOOP_SECONDS} detik... (Ctrl+C stop)")
+        try:
+            time.sleep(LOOP_SECONDS)
+        except KeyboardInterrupt:
+            print("\n👋 Stop.")
+            break
 
     _pw_queue.put(None)
     _pw_thread.join(timeout=5)
