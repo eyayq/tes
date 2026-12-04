@@ -17,7 +17,7 @@ DATA_URLS = [
     "https://apis-data-defra10.tcpwe138stya.ru",
 ]
 
-MAX_MATCHES = 100
+MAX_MATCHES = 50
 TIMEOUT = 20
 SPORT_TYPE = 0
 LANGUAGE = 34
@@ -25,11 +25,11 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 5
+MAX_WORKERS = 10
 
-REQUEST_DELAY = (1.0, 3.0)
-MAX_RETRIES = 3
-RETRY_BACKOFF = 3
+REQUEST_DELAY = (1.0, 2.0)
+MAX_RETRIES = 1
+RETRY_BACKOFF = 2
 
 USE_PROXY = True
 PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
@@ -598,14 +598,14 @@ def build_m3u(entries):
             f'group-title="{g}",{title}'
         )
         lines.append(
-            f'#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
-        lines.append(
-            f'#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
-        lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) '
             'Chrome/158.0.0.0 Mobile Safari/537.36'
         )
+        lines.append(
+            '#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
+        lines.append(
+            '#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
         lines.append(e["url"])
     return "\n".join(lines) + "\n"
 
@@ -617,7 +617,7 @@ def main():
     t0 = time.time()
     all_entries = []
 
-    for sport_type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+    for sport_type in [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
