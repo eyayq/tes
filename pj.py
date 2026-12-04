@@ -1,4 +1,3 @@
-import requests
 import json
 import re
 import sys
@@ -9,17 +8,7 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse, urlunparse, quote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-try:
-    from Crypto.Cipher import AES
-    from Crypto.Util.Padding import pad
-    HAS_AES = True
-except ImportError:
-    try:
-        from Cryptodome.Cipher import AES
-        from Cryptodome.Util.Padding import pad
-        HAS_AES = True
-    except ImportError:
-        HAS_AES = False
+from curl_cffi import requests
 
 # ==================== CONFIG ====================
 
@@ -29,46 +18,43 @@ DATA_URLS = [
 ]
 
 MAX_MATCHES = 50
-TIMEOUT = 15
+TIMEOUT = 20
 SPORT_TYPE = 0
 LANGUAGE = 34
 SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 3
+MAX_WORKERS = 4
 
-REQUEST_DELAY = (0.5, 1.5)
+REQUEST_DELAY = (1.0, 3.0)
 MAX_RETRIES = 3
-RETRY_BACKOFF = 5
+RETRY_BACKOFF = 3
 
-# FIX: Headers sesuai traffic (Android Brave)
+USE_PROXY = True
+PROXY = "http://svr00000:bhns0000@198.23.243.226:6361"
+
+HARDCODED_TOKEN = (
+    "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFT"
+    "ApQurwtKWE8GRXza3zVnmvlydJVJVUYX7Y8mT0y0MIU.b"
+)
+
 HEADERS = {
-    "user-agent": "Mozilla/5.0 (Linux; Android 10; K) "
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
-                  "Chrome/158.0.0.0 Mobile Safari/537.36",
+                  "Chrome/120.0.0.0 Safari/537.36",
     "accept": "application/json, text/plain, */*",
-    "sec-ch-ua": '"Chromium";v="158", "Not.A/Brand";v="24", "Brave";v="158"',
-    "sec-ch-ua-mobile": "?1",
-    "sec-ch-ua-platform": '"Android"',
-    "sec-gpc": "1",
-    "origin": "https://www.fctv33go.quest",
-    "sec-fetch-site": "cross-site",
-    "sec-fetch-mode": "cors",
+    "accept-language": "id-ID,id;q=0.6,en-US;q=0.9",
+    "origin": "https://www.rbtvplus.ws",
+    "referer": "https://www.rbtvplus.ws/",
+    "sec-ch-ua": '"Not_A Brand";v="8", "Chromium";v="120", '
+                 '"Google Chrome";v="120"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
     "sec-fetch-dest": "empty",
-    "referer": "https://www.fctv33go.quest/",
-    "accept-encoding": "gzip, deflate, br, zstd",
-    "accept-language": "id-ID,id;q=0.8",
-    "priority": "u=1, i",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
 }
-
-# FIX: Origin untuk detail (beda dari list)
-HEADERS_DETAIL = dict(HEADERS)
-HEADERS_DETAIL["origin"] = "https://nadia89bc.mp77g69ainei3gx2voxygen.ru"
-HEADERS_DETAIL["referer"] = "https://nadia89bc.mp77g69ainei3gx2voxygen.ru/"
-
-AES_KEY = b"a7981cc9eb2f4d19dcfea57b101ecd89"
-AES_IV = b"8017d3a8f1400d2f"
 
 WIB = timezone(timedelta(hours=7))
 
@@ -83,35 +69,23 @@ SPORT_NAMES = {
     29: "Weightlifting", 30: "Wrestling", 90: "Golf",
 }
 
-session = requests.Session()
+session = requests.Session(impersonate="chrome")
 session.headers.update(HEADERS)
+if USE_PROXY:
+    session.proxies = {"http": PROXY, "https": PROXY}
 
 
 # ==================== SAFE GET ====================
 
-def safe_get(url, label="", use_detail=False, instant=False):
-    """
-    FIX: instant=True → tanpa delay di request pertama.
-    use_detail=True → pakai headers detail (origin berbeda).
-    """
-    headers = HEADERS_DETAIL if use_detail else None
+def safe_get(url, label=""):
     for attempt in range(MAX_RETRIES):
-        # FIX: request pertama TANPA delay jika instant
-        if attempt == 0 and instant:
-            delay = 0
-        else:
-            delay = random.uniform(*REQUEST_DELAY)
-            if attempt > 0:
-                delay += RETRY_BACKOFF * attempt
-        if delay > 0:
-            time.sleep(delay)
-
+        delay = random.uniform(*REQUEST_DELAY)
+        if attempt > 0:
+            delay += RETRY_BACKOFF * attempt
+        time.sleep(delay)
         try:
-            if headers:
-                resp = session.get(url, timeout=TIMEOUT, headers=headers)
-            else:
-                resp = session.get(url, timeout=TIMEOUT)
-        except requests.exceptions.RequestException as e:
+            resp = session.get(url, timeout=TIMEOUT)
+        except Exception as e:
             if attempt < MAX_RETRIES - 1:
                 continue
             print(f"    [NET] {label}: EXC {e}", flush=True)
@@ -121,17 +95,11 @@ def safe_get(url, label="", use_detail=False, instant=False):
             print(f"    [NET] {label}: HTTP {resp.status_code} "
                   f"(att {attempt+1}/{MAX_RETRIES})", flush=True)
 
-        # FIX: 423 = sfver expired
-        if resp.status_code == 423:
-            print(f"    [423] sfver expired → re-fetch", flush=True)
-            time.sleep(1)
-            continue
-
-        if resp.status_code in (429, 503):
-            time.sleep(RETRY_BACKOFF * (attempt + 1) * 2)
+        if resp.status_code in (423, 429, 503):
+            time.sleep(RETRY_BACKOFF * 2 * (attempt + 1))
             continue
         if resp.status_code == 403:
-            time.sleep(RETRY_BACKOFF * (attempt + 1) * 3)
+            time.sleep(RETRY_BACKOFF * 3 * (attempt + 1))
             continue
         if resp.status_code != 200:
             if attempt < MAX_RETRIES - 1:
@@ -142,19 +110,18 @@ def safe_get(url, label="", use_detail=False, instant=False):
     return None
 
 
-def safe_get_multi(path, label="", use_detail=False, instant=False):
-    """Coba semua DATA_URLS."""
+def safe_get_multi(path, label=""):
+    """Coba semua DATA_URLS sampai dapat 200."""
     for base in DATA_URLS:
         url = f"{base}{path}"
-        short = base.split("//")[1].split(".")[0]
-        resp = safe_get(url, label=f"{label} [{short}]",
-                        use_detail=use_detail, instant=instant)
+        short_host = base.split("//")[1].split(".")[0]
+        resp = safe_get(url, label=f"{label} [{short_host}]")
         if resp:
             return resp
     return None
 
 
-# ==================== PROTOBUF PARSER ====================
+# ==================== PROTOBUF ====================
 
 def read_varint(data, i):
     result, shift = 0, 0
@@ -241,11 +208,9 @@ def extract_matches_from_protobuf(data):
                     ts = mv
         name = find_vs_name(val)
         if name and mid:
-            matches.append({
-                "name": name, "id": mid,
-                "sport_type": stype or SPORT_TYPE,
-                "timestamp": ts,
-            })
+            matches.append({"name": name, "id": mid,
+                            "sport_type": stype or SPORT_TYPE,
+                            "timestamp": ts})
     return matches
 
 
@@ -279,7 +244,7 @@ def extract_stream_id_and_logos(data, match_id=None):
                 if stream_id:
                     break
 
-    logo_url = _find_logo(data)
+    logo_url = _find_logo_in_raw(data)
 
     if not stream_id:
         for fnum, wtype, val in fields:
@@ -297,7 +262,9 @@ def extract_stream_id_and_logos(data, match_id=None):
     return stream_id, logo_url
 
 
-def _find_logo(data):
+def _find_logo_in_raw(data):
+    if not isinstance(data, bytes):
+        return None
     urls = re.findall(rb'https?://[\x21-\x7e]{10,200}', data)
     for url in urls:
         try:
@@ -311,10 +278,12 @@ def _find_logo(data):
             return text
         if 'logo' in lower or 'team' in lower or 'icon' in lower:
             return text
+        if '/img/' in lower or '/logo/' in lower or '/static/' in lower:
+            return text
     return None
 
 
-# ==================== CRYPTO ====================
+# ==================== CRYPTO (ROT47) ====================
 
 def rot47_decode(s):
     if isinstance(s, bytes):
@@ -369,32 +338,21 @@ def build_tokenized_url(obfuscated_url, rb_session):
     if idx == -1:
         return None
     decoded = decoded[idx:]
-
     m3u8_idx = decoded.find('.m3u8')
     if m3u8_idx != -1:
         decoded = decoded[:m3u8_idx + 5]
-
-    if not HAS_AES:
-        return None
-
-    try:
-        session_bytes = rb_session.encode('utf-8')
-        padded = pad(session_bytes, 16)
-        cipher = AES.new(AES_KEY, AES.MODE_CBC, AES_IV)
-        ciphertext = cipher.encrypt(padded)
-        token_b64 = base64.b64encode(ciphertext).decode('ascii')
-    except Exception:
-        return None
-
-    token_b64 = quote(token_b64, safe='')
     parsed = urlparse(decoded)
     encoded_path = quote(parsed.path, safe='/')
-    token_segment = f"token-{token_b64}a"
+    token_segment = f"token-{HARDCODED_TOKEN}"
     new_path = f"/{token_segment}{encoded_path}"
     return urlunparse(parsed._replace(path=new_path))
 
 
 # ==================== DECODE ====================
+
+def decode_api_response(resp) -> bytes:
+    return resp.content
+
 
 def try_json_or_protobuf(content):
     try:
@@ -406,55 +364,85 @@ def try_json_or_protobuf(content):
     return ('protobuf', content)
 
 
-# ==================== API ====================
-
-def extract_sfver(content):
-    """
-    FIX: sfver pattern = 'g' + 32 hex = 33 chars.
-    Contoh: g90bc116b3aabf2dc5574259bdc3934f08
-    """
-    # FIX: regex yang benar (g + 32 hex)
-    m = re.search(rb'g[a-f0-9]{32}', content)
+def extract_sfver_from_response(resp):
+    """Extract sfver key from API response."""
+    content = decode_api_response(resp)
+    m = re.search(rb'[a-g][a-f0-9]{32}', content)
     if m:
         return m.group().decode()
-    # Fallback: 32 hex tanpa prefix
     m = re.search(rb'[a-f0-9]{32}', content)
     if m:
         return m.group().decode()
     return None
 
 
+# ==================== API ====================
+
 def get_signing_key(match_id=None, sport_type=None):
     """
-    FIX: Endpoint sesuai traffic:
-    - List: /api/common/bs/home?sportType=X&stream=true
-    - Detail: /api/common/bs/match?matchId=X&sportType=Y
+    Coba semua rute (lama + baru) di semua endpoint.
     """
     if match_id:
-        path = (f"/api/common/bs/match"
-                f"?matchId={match_id}&sportType={sport_type}")
-        resp = safe_get_multi(path, label=f"bs/match id={match_id}",
-                              use_detail=True)
-    else:
-        # FIX: /api/common/bs/home (bukan /api/common/bs?code=100)
-        path = (f"/api/common/bs/home"
-                f"?sportType={sport_type or 0}&stream=true")
-        resp = safe_get_multi(path, label="bs/home")
+        # Rute 1: /api/common/bs/match
+        resp = safe_get_multi(
+            f"/api/common/bs/match?matchId={match_id}"
+            f"&sportType={sport_type}",
+            label=f"bs/match id={match_id}")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
 
-    if resp is None:
+        # Rute 2: /api/common/bs?code=102...
+        resp = safe_get_multi(
+            f"/api/common/bs?code=102&code=103&code=104&code=105"
+            f"&matchId={match_id}&sportType={sport_type}&stream=true",
+            label=f"bs?code=102 id={match_id}")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
+        # Rute 3 (baru): /api/common/bs/home?sportType=X&stream=true
+        resp = safe_get_multi(
+            f"/api/common/bs/home?sportType={sport_type}&stream=true",
+            label=f"bs/home stream=true id={match_id}")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
         return None
-    return extract_sfver(resp.content)
+    else:
+        # Rute 1: /api/common/bs?code=100
+        resp = safe_get_multi(
+            f"/api/common/bs?code=100"
+            f"&sportType={sport_type or 0}&stream=true",
+            label="bs?code=100")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
+        # Rute 2 (baru): /api/common/bs/home?sportType=0
+        resp = safe_get_multi(
+            f"/api/common/bs/home?sportType={sport_type or 0}",
+            label="bs/home")
+        if resp:
+            key = extract_sfver_from_response(resp)
+            if key:
+                return key
+
+        return None
 
 
 def get_live_matches(md5):
     path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/live"
             f"?sportType={SPORT_TYPE}&language={LANGUAGE}&stream=true")
-    # FIX: instant=True → tanpa delay (sfver masih fresh)
-    resp = safe_get_multi(path, label="match/live", instant=True)
+    resp = safe_get_multi(path, label="match/live")
     if resp is None:
         return []
-
-    content = resp.content
+    content = decode_api_response(resp)
     fmt, data = try_json_or_protobuf(content)
     if fmt == "json":
         if isinstance(data, dict):
@@ -485,7 +473,7 @@ def process_match(match, fallback_md5):
     timestamp = match.get("timestamp")
     short = name[:40]
 
-    # STEP A: sfver per-match (FIX: origin detail)
+    # === STEP A: sfver per-match ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
@@ -493,31 +481,30 @@ def process_match(match, fallback_md5):
         print(f"  [A] {short}: no sfver", flush=True)
         return None
 
-    # STEP B: match detail (FIX: instant + origin detail)
+    # === STEP B: match detail ===
     path = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
             f"?matchId={match_id}&sportType={sport_type}"
             f"&language={LANGUAGE}&stream=true")
-    resp = safe_get_multi(path, label=f"detail id={match_id}",
-                          use_detail=True, instant=True)
+    resp = safe_get_multi(path, label=f"detail id={match_id}")
     if resp is None:
         if detail_md5 != fallback_md5:
             path2 = (f"/sfverg00a4b5b34ef087a82c4d52c692ac81491/api/match/detail"
                      f"?matchId={match_id}&sportType={sport_type}"
                      f"&language={LANGUAGE}&stream=true")
-            resp = safe_get_multi(path2, label=f"detail fb id={match_id}",
-                                  use_detail=True, instant=True)
+            resp = safe_get_multi(path2, label=f"detail id={match_id} fb")
         if resp is None:
             print(f"  [B] {short}: FAIL", flush=True)
             return None
 
-    content = resp.content
+    content = decode_api_response(resp)
     fmt, data = try_json_or_protobuf(content)
 
-    # STEP C: extract stream_id
+    # === STEP C: extract stream_id ===
     stream_id = None
     logo_url = None
     if fmt == "protobuf" and isinstance(data, bytes):
-        stream_id, logo_url = extract_stream_id_and_logos(data, match_id)
+        stream_id, logo_url = extract_stream_id_and_logos(
+            data, match_id=match_id)
     elif fmt == "json" and isinstance(data, dict):
         def _find(d, keys, depth=0):
             if depth > 5:
@@ -540,26 +527,27 @@ def process_match(match, fallback_md5):
         logo_url = _find(data, ["logo", "logoUrl", "teamLogo", "homeLogo"])
 
     if not stream_id:
-        print(f"  [C] {short}: no stream_id", flush=True)
+        print(f"  [C] {short}: no stream_id (len={len(content)})",
+              flush=True)
         return None
 
-    # STEP D: stream detail
+    # === STEP D: stream detail ===
     s_path = (f"/api/stream/detail?streamId={stream_id}"
               f"&siteType={SITE_TYPE}&continent={CONTINENT}"
               f"&country={COUNTRY}&digit={DIGIT}"
               f"&matchId={match_id}&sportType={sport_type}")
-    s_resp = safe_get_multi(s_path, label=f"stream id={stream_id}")
+    s_resp = safe_get_multi(s_path, label=f"stream/detail id={stream_id}")
     if s_resp is None:
         print(f"  [D] {short}: FAIL", flush=True)
         return None
 
-    s_content = s_resp.content
+    s_content = decode_api_response(s_resp)
     rb_session = s_resp.headers.get("rb-session", "")
     if not rb_session:
         print(f"  [D] {short}: no rb-session", flush=True)
         return None
 
-    # STEP E: extract obfuscated URL
+    # === STEP E: extract obfuscated URL ===
     s_fmt, s_data = try_json_or_protobuf(s_content)
     obfuscated = None
     if isinstance(s_data, bytes):
@@ -574,10 +562,11 @@ def process_match(match, fallback_md5):
             obfuscated = extract_obfuscated_url(s_data)
 
     if not obfuscated:
-        print(f"  [E] {short}: no obf", flush=True)
+        print(f"  [E] {short}: no obf (fmt={s_fmt} "
+              f"len={len(s_content)})", flush=True)
         return None
 
-    # STEP F: build final URL
+    # === STEP F: build URL (hardcoded token) ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
         print(f"  [F] {short}: build_url=None", flush=True)
@@ -624,8 +613,8 @@ def build_m3u(entries):
             f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" '
             f'group-title="{g}",{title}'
         )
-        lines.append(f'#EXTVLCOPT:http-origin={cdn}')
-        lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
+        lines.append(f'#EXTVLCOPT:http-origin=https://morgan01bp.l3qeezeachv2i683fast.cfd')
+        lines.append(f'#EXTVLCOPT:http-referrer=https://morgan01bp.l3qeezeachv2i683fast.cfd/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) '
@@ -640,11 +629,6 @@ def build_m3u(entries):
 def main():
     t0 = time.time()
 
-    if not HAS_AES:
-        print("ERROR: pip install pycryptodome", file=sys.stderr)
-        sys.exit(1)
-
-    # Step 1
     print("Step 1: Signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
     if not md5:
@@ -652,7 +636,6 @@ def main():
         sys.exit(1)
     print(f"  {md5}", flush=True)
 
-    # Step 2
     print("Step 2: Live matches...", flush=True)
     matches = get_live_matches(md5)[:MAX_MATCHES]
     print(f"  {len(matches)} found", flush=True)
@@ -664,8 +647,9 @@ def main():
     for m in matches[:5]:
         print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
-    # Step 3
-    print(f"Step 3: Streams ({MAX_WORKERS} threads)...", flush=True)
+    print(f"Step 3: Streams ({MAX_WORKERS} thread, "
+          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...",
+          flush=True)
     entries = []
     completed = 0
     total = len(matches)
@@ -679,21 +663,21 @@ def main():
                 r = f.result()
                 if r:
                     entries.append(r)
-                    print(f"  [{completed}/{total}] {r['name'][:40]} OK",
-                          flush=True)
+                    print(f"  [{completed}/{total}] "
+                          f"{r['name'][:40]} OK", flush=True)
                 else:
-                    print(f"  [{completed}/{total}] {m['name'][:40]} FAIL",
-                          flush=True)
+                    print(f"  [{completed}/{total}] "
+                          f"{m['name'][:40]} FAIL", flush=True)
             except Exception as e:
-                print(f"  [{completed}/{total}] {m['name'][:40]} ERR: {e}",
-                      flush=True)
+                print(f"  [{completed}/{total}] "
+                      f"{m['name'][:40]} ERR: {e}", flush=True)
 
     elapsed = time.time() - t0
-    print(f"\n{len(entries)}/{total} in {elapsed:.1f}s", flush=True)
+    print(f"\n{len(entries)}/{total} streams in {elapsed:.1f}s",
+          flush=True)
 
     m3u = build_m3u(entries)
-    with open("playlist.m3u", "w") as f:
-        f.write(m3u)
+    open("playlist.m3u", "w").write(m3u)
     print(m3u[:2000], flush=True)
     print(f"Saved: playlist.m3u", flush=True)
 
