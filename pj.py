@@ -24,7 +24,7 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 7
+MAX_WORKERS = 10
 
 REQUEST_DELAY = (5.0, 7.0)
 MAX_RETRIES = 1
@@ -648,7 +648,7 @@ def main():
     print(f"  {len(all_matches)} total, {len(matches)} live", flush=True)
 
     if not matches:
-        open("a/fctv.gif", "w").write("#EXTM3U\n")
+        open("playlist.m3u", "w").write("#EXTM3U\n")
         print("No live matches. Saved empty playlist.")
         sys.exit(0)
 
@@ -732,7 +732,7 @@ def main():
     m3u = build_m3u(all_entries)
     open("playlist.m3u", "w").write(m3u)
     print(m3u[:2000], flush=True)
-    print(f"Saved: a/fctv.gif", flush=True)
+    print(f"Saved: playlist.m3u", flush=True)
 
 
 if __name__ == "__main__":
