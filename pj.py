@@ -220,7 +220,6 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
     stream_id = None
     logo_url = None
 
-    # Find container
     container = None
     for fnum, wtype, val in fields:
         if wtype == 2 and len(val) > 50:
@@ -243,10 +242,8 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
                 if stream_id:
                     break
 
-    # FIX: scan raw bytes for logo URL
     logo_url = _find_logo_in_raw(data)
 
-    # Fallback stream_id
     if not stream_id:
         for fnum, wtype, val in fields:
             if wtype == 2 and 5 < len(val) < 2000:
@@ -266,7 +263,6 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
 
 
 def _find_logo_in_raw(data):
-    """Scan raw protobuf bytes for image/logo URLs."""
     if not isinstance(data, bytes):
         return None
     urls = re.findall(rb'https?://[\x21-\x7e]{10,200}', data)
@@ -344,34 +340,26 @@ def extract_obfuscated_url(data):
 
 
 def build_tokenized_url(obfuscated_url, rb_session):
-    """FIX: urlsafe_b64encode, no quote(), no extra 'a' suffix."""
     decoded = rot47_decode(obfuscated_url)
-
     idx = decoded.find("http")
     if idx == -1:
         return None
     decoded = decoded[idx:]
-
     m3u8_idx = decoded.find('.m3u8')
     if m3u8_idx != -1:
         decoded = decoded[:m3u8_idx + 5]
-
     if not HAS_AES:
         return None
-
     try:
         cipher = AES.new(AES_KEY, AES.MODE_CBC, AES_IV)
         ciphertext = cipher.encrypt(pad(rb_session.encode(), 16))
         token_b64 = base64.urlsafe_b64encode(ciphertext).decode('ascii')
     except Exception:
         return None
-
     parsed = urlparse(decoded)
     encoded_path = quote(parsed.path, safe='/')
-
     token_segment = f"token-{token_b64}"
     new_path = f"/{token_segment}{encoded_path}"
-
     result = parsed._replace(path=new_path)
     return urlunparse(result)
 
@@ -396,10 +384,6 @@ def try_json_or_protobuf(content):
 # ==================== API ====================
 
 def get_signing_key(match_id=None, sport_type=None):
-    """
-    Per-match: coba /api/common/bs/match dulu, fallback /api/common/bs?code=102...
-    Live list: /api/common/bs?code=100
-    """
     if match_id:
         # Rute 1: /api/common/bs/match
         url = (f"{DATA_URL}/api/common/bs/match"
@@ -451,10 +435,8 @@ def get_live_matches(md5):
     resp = safe_get(url)
     if resp is None:
         return []
-
     content = decode_api_response(resp)
     fmt, data = try_json_or_protobuf(content)
-
     if fmt == "json":
         if isinstance(data, dict):
             raw = (data.get("data") or data.get("list")
@@ -481,23 +463,31 @@ def process_match(match, fallback_md5):
     sport_type = match["sport_type"]
     timestamp = match.get("timestamp")
 
-    # Get per-match signing key (coba bs/match, fallback bs?code=102)
+    # === STEP A: signing key ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
     if not detail_md5:
+        print(f"    [A] {name}: no key", flush=True)
         return None
+    print(f"    [A] {name}: key={detail_md5}", flush=True)
 
+    # === STEP B: match detail ===
     url = (f"{DATA_URL}/sfver{detail_md5}/api/match/detail"
            f"?matchId={match_id}&sportType={sport_type}"
            f"&language={LANGUAGE}&stream=true")
     resp = safe_get(url)
     if resp is None:
+        print(f"    [B] {name}: resp=None (status blocked?)", flush=True)
         return None
-
     content = decode_api_response(resp)
-    fmt, data = try_json_or_protobuf(content)
+    print(f"    [B] {name}: len={len(content)} "
+          f"head={content[:30]!r}", flush=True)
 
+    fmt, data = try_json_or_protobuf(content)
+    print(f"    [B] {name}: fmt={fmt}", flush=True)
+
+    # === STEP C: extract stream_id ===
     stream_id = None
     logo_url = None
 
@@ -521,14 +511,17 @@ def process_match(match, fallback_md5):
                     if r is not None:
                         return r
             return None
-
         stream_id = _find(data, ["streamId", "stream_id"])
         logo_url = _find(data, ["logo", "logoUrl", "teamLogo", "homeLogo"])
 
     if not stream_id:
+        print(f"    [C] {name}: no stream_id "
+              f"(raw_len={len(content) if isinstance(content, bytes) else 'N/A'})",
+              flush=True)
         return None
+    print(f"    [C] {name}: stream_id={stream_id}", flush=True)
 
-    # Get stream detail
+    # === STEP D: stream detail ===
     s_url = (f"{DATA_URL}/api/stream/detail"
              f"?streamId={stream_id}"
              f"&siteType={SITE_TYPE}"
@@ -539,22 +532,27 @@ def process_match(match, fallback_md5):
              f"&sportType={sport_type}")
     s_resp = safe_get(s_url)
     if s_resp is None:
+        print(f"    [D] {name}: resp=None", flush=True)
         return None
 
     s_content = decode_api_response(s_resp)
     rb_session = s_resp.headers.get("rb-session", "")
+    print(f"    [D] {name}: rb-session="
+          f"{'YES(' + rb_session[:20] + '...)' if rb_session else 'MISSING'} "
+          f"len={len(s_content)}", flush=True)
+
     if not rb_session:
+        print(f"    [D] {name}: no rb-session header", flush=True)
         return None
 
+    # === STEP E: extract obfuscated URL ===
     s_fmt, s_data = try_json_or_protobuf(s_content)
-
-    # Extract obfuscated URL
     obfuscated = None
     if isinstance(s_data, bytes):
         obfuscated = extract_obfuscated_url(s_data)
     elif isinstance(s_data, dict):
-        for key in ("url", "streamUrl", "playUrl", "hlsUrl", "src", "link",
-                    "obfuscatedUrl", "encodedUrl", "f4"):
+        for key in ("url", "streamUrl", "playUrl", "hlsUrl", "src",
+                    "link", "obfuscatedUrl", "encodedUrl", "f4"):
             if key in s_data and isinstance(s_data[key], str):
                 obfuscated = s_data[key]
                 break
@@ -562,12 +560,18 @@ def process_match(match, fallback_md5):
             obfuscated = extract_obfuscated_url(s_data)
 
     if not obfuscated:
+        print(f"    [E] {name}: no obfuscated URL "
+              f"fmt={s_fmt} len={len(s_content) if isinstance(s_content, bytes) else 'N/A'}",
+              flush=True)
         return None
+    print(f"    [E] {name}: obf={obfuscated[:40]}...", flush=True)
 
-    # Build final URL
+    # === STEP F: build tokenized URL ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
+        print(f"    [F] {name}: build_tokenized_url=None", flush=True)
         return None
+    print(f"    [F] {name}: OK -> {final_url[:60]}...", flush=True)
 
     parsed_url = urlparse(final_url)
     cdn_domain = f"{parsed_url.scheme}://{parsed_url.netloc}"
@@ -615,8 +619,8 @@ def build_m3u(entries):
         lines.append(
             f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}" group-title="{group}",{full_title}'
         )
-        lines.append(f'#EXTVLCOPT:http-origin=https://morgan01cf.8l3duspoken587uclock.cfd')
-        lines.append(f'#EXTVLCOPT:http-referrer=https://morgan01cf.8l3duspoken587uclock.cfd/')
+        lines.append(f'#EXTVLCOPT:http-origin={cdn}')
+        lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36'
@@ -632,36 +636,29 @@ def main():
     t0 = time.time()
 
     if not HAS_AES:
-        print("ERROR: pycryptodome not installed. Run: pip install pycryptodome",
-              file=sys.stderr, flush=True)
+        print("ERROR: pip install pycryptodome", file=sys.stderr)
         sys.exit(1)
 
-    # Step 1: Signing key for live list
     print("Step 1: Getting signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
     if not md5:
-        print("ERROR: Failed to get signing key", file=sys.stderr, flush=True)
-        with open("playlist.m3u", "w") as f:
-            f.write("#EXTM3U\n")
+        print("ERROR: Failed to get signing key", file=sys.stderr)
         sys.exit(1)
     print(f"  Key: {md5}", flush=True)
 
-    # Step 2: Live matches
     print("Step 2: Getting live matches...", flush=True)
     matches = get_live_matches(md5)[:MAX_MATCHES]
     print(f"  Found {len(matches)} matches", flush=True)
 
     if not matches:
-        print("  No live matches.", file=sys.stderr, flush=True)
-        with open("playlist.m3u", "w") as f:
-            f.write("#EXTM3U\n")
+        open("playlist.m3u", "w").write("#EXTM3U\n")
         sys.exit(0)
 
     for m in matches[:5]:
         t = format_time_wib(m.get("timestamp"))
-        print(f"    - {m['name']} (id={m['id']}, sport={m['sport_type']}, {t})", flush=True)
+        print(f"    - {m['name']} (id={m['id']}, sport={m['sport_type']}, {t})",
+              flush=True)
 
-    # Step 3: Process matches
     print(f"Step 3: Fetching stream URLs ({MAX_WORKERS} threads)...", flush=True)
     entries = []
     completed = 0
@@ -679,20 +676,18 @@ def main():
                 result = future.result()
                 if result:
                     entries.append(result)
-                    t = format_time_wib(result.get("timestamp"))
-                    print(f"  [{completed}/{total}] {result['name']} {t} \u2192 OK",
+                    print(f"  [{completed}/{total}] {result['name']} OK",
                           flush=True)
                 else:
-                    print(f"  [{completed}/{total}] {match['name']} \u2192 FAIL",
+                    print(f"  [{completed}/{total}] {match['name']} FAIL",
                           flush=True)
             except Exception as ex:
-                print(f"  [{completed}/{total}] {match['name']} \u2192 ERROR: {ex}",
+                print(f"  [{completed}/{total}] {match['name']} ERR: {ex}",
                       flush=True)
 
     elapsed = time.time() - t0
     print(f"\nGenerated {len(entries)} streams in {elapsed:.1f}s", flush=True)
 
-    # Build & save M3U
     m3u_content = build_m3u(entries)
     with open("playlist.m3u", "w") as f:
         f.write(m3u_content)
