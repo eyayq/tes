@@ -24,9 +24,9 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 10
+MAX_WORKERS = 7
 
-REQUEST_DELAY = (10.0, 13.0)
+REQUEST_DELAY = (5.0, 7.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
@@ -730,7 +730,7 @@ def main():
           f"{len(pending)} dropped, {elapsed:.1f}s", flush=True)
 
     m3u = build_m3u(all_entries)
-    open("a/fctv.gif", "w").write(m3u)
+    open("playlist.m3u", "w").write(m3u)
     print(m3u[:2000], flush=True)
     print(f"Saved: a/fctv.gif", flush=True)
 
