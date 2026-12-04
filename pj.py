@@ -26,18 +26,18 @@ except ImportError:
 
 DATA_URL = "https://apis-data10.tcpwe138stya.ru"
 MAX_MATCHES = 50
-TIMEOUT = 15
+TIMEOUT = 20
 SPORT_TYPE = 0
 LANGUAGE = 34
 SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 5
+MAX_WORKERS = 2
 
-REQUEST_DELAY = (0.5, 1.5)
-MAX_RETRIES = 3
-RETRY_BACKOFF = 5
+REQUEST_DELAY = (2.0, 4.0)
+MAX_RETRIES = 5
+RETRY_BACKOFF = 10
 
 HEADERS = {
     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -76,25 +76,39 @@ session.headers.update(HEADERS)
 
 # ==================== RATE-LIMITED REQUEST ====================
 
-def safe_get(url, **kwargs):
+def safe_get(url, label=""):
     for attempt in range(MAX_RETRIES):
         delay = random.uniform(*REQUEST_DELAY)
         if attempt > 0:
             delay += RETRY_BACKOFF * attempt
         time.sleep(delay)
         try:
-            resp = session.get(url, timeout=TIMEOUT, **kwargs)
-        except Exception:
+            resp = session.get(url, timeout=TIMEOUT)
+        except Exception as e:
             if attempt < MAX_RETRIES - 1:
                 continue
+            print(f"    [NET] {label}: EXC {e}", flush=True)
             return None
+
+        # LOG STATUS CODE
+        if resp.status_code != 200:
+            print(f"    [NET] {label}: HTTP {resp.status_code} "
+                  f"(attempt {attempt+1}/{MAX_RETRIES})", flush=True)
+
         if resp.status_code == 429:
             time.sleep(RETRY_BACKOFF * (attempt + 1))
             continue
         if resp.status_code == 503:
             time.sleep(RETRY_BACKOFF * (attempt + 1) * 2)
             continue
+        if resp.status_code == 403:
+            # CF challenge - wait longer
+            time.sleep(RETRY_BACKOFF * 3 * (attempt + 1))
+            continue
         if resp.status_code != 200:
+            if attempt < MAX_RETRIES - 1:
+                time.sleep(RETRY_BACKOFF)
+                continue
             return None
         return resp
     return None
@@ -205,11 +219,9 @@ def extract_matches_from_protobuf(data):
     return matches
 
 
-# ==================== STREAM ID + LOGO EXTRACTION ====================
+# ==================== STREAM ID + LOGO ====================
 
-def extract_stream_id_and_logos(data, match_id=None, _depth=0):
-    if _depth > 6:
-        return None, None
+def extract_stream_id_and_logos(data, match_id=None):
     if not isinstance(data, bytes):
         return None, None
 
@@ -218,8 +230,6 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
         return None, None
 
     stream_id = None
-    logo_url = None
-
     container = None
     for fnum, wtype, val in fields:
         if wtype == 2 and len(val) > 50:
@@ -230,14 +240,12 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
                 container = val
 
     if container:
-        container_fields = parse_message(container)
-        for fnum, wtype, val in container_fields:
+        for fnum, wtype, val in parse_message(container):
             if wtype == 2 and fnum == 2 and 10 < len(val) < 200:
-                stream_fields = parse_message(val)
-                for sf_num, sf_wire, sf_val in stream_fields:
-                    if sf_wire == 0 and sf_num == 1:
-                        if sf_val != match_id and 100 < sf_val < 999999999:
-                            stream_id = sf_val
+                for sf, sw, sv in parse_message(val):
+                    if sw == 0 and sf == 1:
+                        if sv != match_id and 100 < sv < 999999999:
+                            stream_id = sv
                             break
                 if stream_id:
                     break
@@ -247,17 +255,16 @@ def extract_stream_id_and_logos(data, match_id=None, _depth=0):
     if not stream_id:
         for fnum, wtype, val in fields:
             if wtype == 2 and 5 < len(val) < 2000:
-                sub_fields = parse_message(val)
-                if not sub_fields:
-                    continue
-                for sf_num, sf_wire, sf_val in sub_fields:
-                    if sf_wire == 0 and sf_num == 1:
-                        if sf_val != match_id and 100 < sf_val < 999999999:
-                            if len(sub_fields) >= 3:
-                                stream_id = sf_val
-                                break
-                if stream_id:
-                    break
+                sub = parse_message(val)
+                if sub:
+                    for sf, sw, sv in sub:
+                        if sw == 0 and sf == 1:
+                            if sv != match_id and 100 < sv < 999999999:
+                                if len(sub) >= 3:
+                                    stream_id = sv
+                                    break
+                    if stream_id:
+                        break
 
     return stream_id, logo_url
 
@@ -288,13 +295,10 @@ def _find_logo_in_raw(data):
 def rot47_decode(s):
     if isinstance(s, bytes):
         s = s.decode('ascii', errors='ignore')
-    result = []
-    for c in s:
-        code = ord(c)
-        if 33 <= code <= 126:
-            code = (code - 33 + 47) % 94 + 33
-        result.append(chr(code))
-    return ''.join(result)
+    return ''.join(
+        chr((ord(c) - 33 + 47) % 94 + 33) if 33 <= ord(c) <= 126 else c
+        for c in s
+    )
 
 
 def _check_rot47_url(raw):
@@ -310,32 +314,28 @@ def _check_rot47_url(raw):
 
 def extract_obfuscated_url(data):
     if isinstance(data, bytes):
-        fields = parse_message(data)
-        for fnum, wtype, val in fields:
+        for fnum, wtype, val in parse_message(data):
             if wtype == 2 and len(val) > 20:
-                candidate = _check_rot47_url(val)
-                if candidate:
-                    return candidate
-                sub_fields = parse_message(val)
-                for sf_num, sf_wire, sf_val in sub_fields:
-                    if sf_wire == 2 and len(sf_val) > 20:
-                        candidate = _check_rot47_url(sf_val)
-                        if candidate:
-                            return candidate
-        candidates = re.findall(rb'[\x21-\x7e]{20,}', data)
-        for c in sorted(candidates, key=len, reverse=True):
-            candidate = _check_rot47_url(c)
-            if candidate:
-                return candidate
+                c = _check_rot47_url(val)
+                if c:
+                    return c
+                for sf, sw, sv in parse_message(val):
+                    if sw == 2 and len(sv) > 20:
+                        c = _check_rot47_url(sv)
+                        if c:
+                            return c
+        for c in sorted(re.findall(rb'[\x21-\x7e]{20,}', data),
+                        key=len, reverse=True):
+            r = _check_rot47_url(c)
+            if r:
+                return r
         return None
     elif isinstance(data, (dict, list)):
-        json_str = json.dumps(data)
-        m = re.findall(r'"([^"]{20,})"', json_str)
-        for s in sorted(m, key=len, reverse=True):
-            candidate = _check_rot47_url(s.encode())
-            if candidate:
-                return candidate
-        return None
+        for s in sorted(re.findall(r'"([^"]{20,})"', json.dumps(data)),
+                        key=len, reverse=True):
+            r = _check_rot47_url(s.encode())
+            if r:
+                return r
     return None
 
 
@@ -360,8 +360,7 @@ def build_tokenized_url(obfuscated_url, rb_session):
     encoded_path = quote(parsed.path, safe='/')
     token_segment = f"token-{token_b64}"
     new_path = f"/{token_segment}{encoded_path}"
-    result = parsed._replace(path=new_path)
-    return urlunparse(result)
+    return urlunparse(parsed._replace(path=new_path))
 
 
 # ==================== DECODE ====================
@@ -372,9 +371,8 @@ def decode_api_response(resp) -> bytes:
 
 def try_json_or_protobuf(content):
     try:
-        text = content.decode('utf-8')
-        stripped = text.strip()
-        if stripped.startswith('{') or stripped.startswith('['):
+        text = content.decode('utf-8').strip()
+        if text[0] in '{[':
             return ('json', json.loads(text))
     except Exception:
         pass
@@ -388,7 +386,7 @@ def get_signing_key(match_id=None, sport_type=None):
         # Rute 1: /api/common/bs/match
         url = (f"{DATA_URL}/api/common/bs/match"
                f"?matchId={match_id}&sportType={sport_type}")
-        resp = safe_get(url)
+        resp = safe_get(url, label=f"bs/match id={match_id}")
         if resp:
             content = decode_api_response(resp)
             m = re.search(rb'[a-g][a-f0-9]{32}', content)
@@ -402,7 +400,7 @@ def get_signing_key(match_id=None, sport_type=None):
         url = (f"{DATA_URL}/api/common/bs"
                f"?code=102&code=103&code=104&code=105"
                f"&matchId={match_id}&sportType={sport_type}&stream=true")
-        resp = safe_get(url)
+        resp = safe_get(url, label=f"bs?code=102 id={match_id}")
         if resp:
             content = decode_api_response(resp)
             m = re.search(rb'[a-g][a-f0-9]{32}', content)
@@ -413,10 +411,9 @@ def get_signing_key(match_id=None, sport_type=None):
                 return m.group().decode()
         return None
     else:
-        # Live list
         url = (f"{DATA_URL}/api/common/bs"
                f"?code=100&sportType={sport_type or 0}&stream=true")
-        resp = safe_get(url)
+        resp = safe_get(url, label="bs?code=100")
         if resp is None:
             return None
         content = decode_api_response(resp)
@@ -432,7 +429,7 @@ def get_signing_key(match_id=None, sport_type=None):
 def get_live_matches(md5):
     url = (f"{DATA_URL}/sfver{md5}/api/match/live"
            f"?sportType={SPORT_TYPE}&language={LANGUAGE}&stream=true")
-    resp = safe_get(url)
+    resp = safe_get(url, label="match/live")
     if resp is None:
         return []
     content = decode_api_response(resp)
@@ -462,35 +459,38 @@ def process_match(match, fallback_md5):
     match_id = match["id"]
     sport_type = match["sport_type"]
     timestamp = match.get("timestamp")
+    short = name[:40]
 
-    # === STEP A: signing key ===
+    # === STEP A ===
     detail_md5 = get_signing_key(match_id=match_id, sport_type=sport_type)
     if not detail_md5:
         detail_md5 = fallback_md5
     if not detail_md5:
-        print(f"    [A] {name}: no key", flush=True)
+        print(f"  [A] {short}: no key", flush=True)
         return None
-    print(f"    [A] {name}: key={detail_md5}", flush=True)
 
-    # === STEP B: match detail ===
+    # === STEP B ===
     url = (f"{DATA_URL}/sfver{detail_md5}/api/match/detail"
            f"?matchId={match_id}&sportType={sport_type}"
            f"&language={LANGUAGE}&stream=true")
-    resp = safe_get(url)
+    resp = safe_get(url, label=f"detail id={match_id}")
     if resp is None:
-        print(f"    [B] {name}: resp=None (status blocked?)", flush=True)
-        return None
+        # Fallback: coba pakai fallback_md5 (key live list)
+        if detail_md5 != fallback_md5:
+            url2 = (f"{DATA_URL}/sfver{fallback_md5}/api/match/detail"
+                    f"?matchId={match_id}&sportType={sport_type}"
+                    f"&language={LANGUAGE}&stream=true")
+            resp = safe_get(url2, label=f"detail(id={match_id}) fallback_key")
+        if resp is None:
+            print(f"  [B] {short}: FAIL (all keys tried)", flush=True)
+            return None
+
     content = decode_api_response(resp)
-    print(f"    [B] {name}: len={len(content)} "
-          f"head={content[:30]!r}", flush=True)
-
     fmt, data = try_json_or_protobuf(content)
-    print(f"    [B] {name}: fmt={fmt}", flush=True)
 
-    # === STEP C: extract stream_id ===
+    # === STEP C ===
     stream_id = None
     logo_url = None
-
     if fmt == "protobuf" and isinstance(data, bytes):
         stream_id, logo_url = extract_stream_id_and_logos(data, match_id=match_id)
     elif fmt == "json" and isinstance(data, dict):
@@ -515,37 +515,26 @@ def process_match(match, fallback_md5):
         logo_url = _find(data, ["logo", "logoUrl", "teamLogo", "homeLogo"])
 
     if not stream_id:
-        print(f"    [C] {name}: no stream_id "
-              f"(raw_len={len(content) if isinstance(content, bytes) else 'N/A'})",
-              flush=True)
+        print(f"  [C] {short}: no stream_id (len={len(content)})", flush=True)
         return None
-    print(f"    [C] {name}: stream_id={stream_id}", flush=True)
 
-    # === STEP D: stream detail ===
+    # === STEP D ===
     s_url = (f"{DATA_URL}/api/stream/detail"
-             f"?streamId={stream_id}"
-             f"&siteType={SITE_TYPE}"
-             f"&continent={CONTINENT}"
-             f"&country={COUNTRY}"
-             f"&digit={DIGIT}"
-             f"&matchId={match_id}"
-             f"&sportType={sport_type}")
-    s_resp = safe_get(s_url)
+             f"?streamId={stream_id}&siteType={SITE_TYPE}"
+             f"&continent={CONTINENT}&country={COUNTRY}"
+             f"&digit={DIGIT}&matchId={match_id}&sportType={sport_type}")
+    s_resp = safe_get(s_url, label=f"stream/detail id={stream_id}")
     if s_resp is None:
-        print(f"    [D] {name}: resp=None", flush=True)
+        print(f"  [D] {short}: FAIL", flush=True)
         return None
 
     s_content = decode_api_response(s_resp)
     rb_session = s_resp.headers.get("rb-session", "")
-    print(f"    [D] {name}: rb-session="
-          f"{'YES(' + rb_session[:20] + '...)' if rb_session else 'MISSING'} "
-          f"len={len(s_content)}", flush=True)
-
     if not rb_session:
-        print(f"    [D] {name}: no rb-session header", flush=True)
+        print(f"  [D] {short}: no rb-session", flush=True)
         return None
 
-    # === STEP E: extract obfuscated URL ===
+    # === STEP E ===
     s_fmt, s_data = try_json_or_protobuf(s_content)
     obfuscated = None
     if isinstance(s_data, bytes):
@@ -560,21 +549,18 @@ def process_match(match, fallback_md5):
             obfuscated = extract_obfuscated_url(s_data)
 
     if not obfuscated:
-        print(f"    [E] {name}: no obfuscated URL "
-              f"fmt={s_fmt} len={len(s_content) if isinstance(s_content, bytes) else 'N/A'}",
+        print(f"  [E] {short}: no obf URL (fmt={s_fmt} len={len(s_content)})",
               flush=True)
         return None
-    print(f"    [E] {name}: obf={obfuscated[:40]}...", flush=True)
 
-    # === STEP F: build tokenized URL ===
+    # === STEP F ===
     final_url = build_tokenized_url(obfuscated, rb_session)
     if not final_url:
-        print(f"    [F] {name}: build_tokenized_url=None", flush=True)
+        print(f"  [F] {short}: build_url=None", flush=True)
         return None
-    print(f"    [F] {name}: OK -> {final_url[:60]}...", flush=True)
 
-    parsed_url = urlparse(final_url)
-    cdn_domain = f"{parsed_url.scheme}://{parsed_url.netloc}"
+    p = urlparse(final_url)
+    cdn_domain = f"{p.scheme}://{p.netloc}"
 
     return {
         "name": name,
@@ -586,7 +572,7 @@ def process_match(match, fallback_md5):
     }
 
 
-# ==================== M3U BUILDER ====================
+# ==================== M3U ====================
 
 def format_time_wib(ts_ms):
     if not ts_ms:
@@ -595,7 +581,7 @@ def format_time_wib(ts_ms):
         if ts_ms > 1_000_000_000_000:
             ts_ms = ts_ms // 1000
         dt = datetime.fromtimestamp(ts_ms, tz=WIB)
-        return f"[{dt.strftime('%H:%M')} WIB {dt.strftime('%d-%m-%Y')}]"
+        return f"[{dt:%H:%M} WIB {dt:%d-%m-%Y}]"
     except Exception:
         return ""
 
@@ -604,29 +590,20 @@ def build_m3u(entries):
     entries.sort(key=lambda x: x.get("timestamp") or 0)
     lines = ["#EXTM3U"]
     for e in entries:
-        name = e["name"]
-        url = e["url"]
+        g = SPORT_NAMES.get(e["sport_type"], f"Sport {e['sport_type']}")
+        t = format_time_wib(e.get("timestamp"))
+        title = f"{e['name']} {t}".strip()
+        tid = re.sub(r'[^a-zA-Z0-9_]', '_', e["name"])
         cdn = e.get("cdn_domain", "")
-        sport_type = e.get("sport_type", 0)
         logo = e.get("logo", "")
-        ts = e.get("timestamp")
-
-        group = SPORT_NAMES.get(sport_type, f"Sport {sport_type}")
-        time_str = format_time_wib(ts)
-        full_title = f"{name} {time_str}".strip()
-        tvg_id = re.sub(r'[^a-zA-Z0-9_]', '_', name)
-
-        lines.append(
-            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}" group-title="{group}",{full_title}'
-        )
+        lines.append(f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" group-title="{g}",{title}')
         lines.append(f'#EXTVLCOPT:http-origin={cdn}')
         lines.append(f'#EXTVLCOPT:http-referrer={cdn}/')
         lines.append(
             '#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) '
             'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36'
         )
-        lines.append(url)
-
+        lines.append(e["url"])
     return "\n".join(lines) + "\n"
 
 
@@ -634,70 +611,59 @@ def build_m3u(entries):
 
 def main():
     t0 = time.time()
-
     if not HAS_AES:
         print("ERROR: pip install pycryptodome", file=sys.stderr)
         sys.exit(1)
 
-    print("Step 1: Getting signing key...", flush=True)
+    print("Step 1: Signing key...", flush=True)
     md5 = get_signing_key(sport_type=SPORT_TYPE)
     if not md5:
-        print("ERROR: Failed to get signing key", file=sys.stderr)
+        print("ERROR: no key", file=sys.stderr)
         sys.exit(1)
-    print(f"  Key: {md5}", flush=True)
+    print(f"  {md5}", flush=True)
 
-    print("Step 2: Getting live matches...", flush=True)
+    print("Step 2: Live matches...", flush=True)
     matches = get_live_matches(md5)[:MAX_MATCHES]
-    print(f"  Found {len(matches)} matches", flush=True)
+    print(f"  {len(matches)} found", flush=True)
 
     if not matches:
         open("playlist.m3u", "w").write("#EXTM3U\n")
         sys.exit(0)
 
     for m in matches[:5]:
-        t = format_time_wib(m.get("timestamp"))
-        print(f"    - {m['name']} (id={m['id']}, sport={m['sport_type']}, {t})",
-              flush=True)
+        print(f"    - {m['name'][:50]} (id={m['id']})", flush=True)
 
-    print(f"Step 3: Fetching stream URLs ({MAX_WORKERS} threads)...", flush=True)
+    print(f"Step 3: Streams ({MAX_WORKERS} threads, "
+          f"delay {REQUEST_DELAY[0]}-{REQUEST_DELAY[1]}s)...", flush=True)
     entries = []
     completed = 0
     total = len(matches)
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {
-            executor.submit(process_match, m, md5): m
-            for m in matches
-        }
-        for future in as_completed(futures):
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+        futs = {ex.submit(process_match, m, md5): m for m in matches}
+        for f in as_completed(futs):
             completed += 1
-            match = futures[future]
+            m = futs[f]
             try:
-                result = future.result()
-                if result:
-                    entries.append(result)
-                    print(f"  [{completed}/{total}] {result['name']} OK",
+                r = f.result()
+                if r:
+                    entries.append(r)
+                    print(f"  [{completed}/{total}] {r['name'][:40]} OK",
                           flush=True)
                 else:
-                    print(f"  [{completed}/{total}] {match['name']} FAIL",
+                    print(f"  [{completed}/{total}] {m['name'][:40]} FAIL",
                           flush=True)
-            except Exception as ex:
-                print(f"  [{completed}/{total}] {match['name']} ERR: {ex}",
+            except Exception as e:
+                print(f"  [{completed}/{total}] {m['name'][:40]} ERR: {e}",
                       flush=True)
 
     elapsed = time.time() - t0
-    print(f"\nGenerated {len(entries)} streams in {elapsed:.1f}s", flush=True)
+    print(f"\n{len(entries)}/{total} streams in {elapsed:.1f}s", flush=True)
 
-    m3u_content = build_m3u(entries)
-    with open("playlist.m3u", "w") as f:
-        f.write(m3u_content)
-
-    print(f"\n{'='*60}", flush=True)
-    print(m3u_content[:3000], flush=True)
-    if len(m3u_content) > 3000:
-        print(f"... ({len(m3u_content)} chars total)", flush=True)
-    print(f"{'='*60}", flush=True)
-    print(f"\nSaved to: playlist.m3u", flush=True)
+    m3u = build_m3u(entries)
+    open("playlist.m3u", "w").write(m3u)
+    print(m3u[:2000], flush=True)
+    print(f"Saved: playlist.m3u", flush=True)
 
 
 if __name__ == "__main__":
