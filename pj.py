@@ -37,7 +37,7 @@ HARDCODED_TOKEN = "J0QvkuWTL6OGv20qy_Y5nW2AlJvUhiHjbSb-xvQfEzX37rSeHUFTApQurwtKW
 
 LOGO_BASE = "https://logos1.tcpwe138stya.ru/aelogo"
 
-PROXY_URL = "https://exsample.d-n-s.name/fctv.php"
+PROXY_URL = "https://exsample.d-n-s.name/fctv"
 
 HEADERS = {
     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
