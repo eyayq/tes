@@ -1,4 +1,5 @@
 
+
 import json
 import re
 import sys
@@ -25,9 +26,9 @@ SITE_TYPE = 2001
 CONTINENT = "AS"
 COUNTRY = "ID"
 DIGIT = "trd"
-MAX_WORKERS = 10
+MAX_WORKERS = 20
 
-REQUEST_DELAY = (5.0, 7.0)
+REQUEST_DELAY = (3.0, 3.0)
 MAX_RETRIES = 1
 RETRY_BACKOFF = 2
 
@@ -626,7 +627,7 @@ def main():
     t0 = time.time()
     all_entries = []
 
-    for sport_type in [0, 90]:
+    for sport_type in [0, 90, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
@@ -689,5 +690,9 @@ def main():
 
 if __name__ == "__main__":
     main()   
+
+
+
+
 
 
