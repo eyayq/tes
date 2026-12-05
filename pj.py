@@ -626,7 +626,7 @@ def main():
     t0 = time.time()
     all_entries = []
 
-    for sport_type in [0, 90, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+    for sport_type in [0, 90]:
         SPORT_TYPE = sport_type
         print(f"\n{'='*50}", flush=True)
         print(f"=== sportType={sport_type} ===", flush=True)
